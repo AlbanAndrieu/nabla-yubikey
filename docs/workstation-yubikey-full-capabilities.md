@@ -7,6 +7,10 @@
 > The two devices share a verified HMAC-SHA1 response. Other applications
 > (PIV, OpenPGP, FIDO2, OATH) are logically separate from OTP slot 2.
 
+> **Mise à jour du 29/11/2026 :** l'enrôlement du kill switch homelab a réécrit ce
+> slot 2 avec un secret distinct par clé. L'énoncé ci-dessus décrit l'état du 16/10 et
+> n'est plus vérifié. Voir [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey).
+
 ## Scope and original sources
 
 The original `nabla/env/linux/run-yubikey-ca.sh`,
@@ -32,6 +36,7 @@ clobbering PAM files, and `ssh-add -D`.
 | PAM login/sudo | pam_u2f enrollment; one key per registration | `pamu2fcfg` (enrollment), inspect `~/.config/Yubico/u2f_keys` | never edit PAM automatically; test backup login |
 | GNOME keyring | GNOME Keyring/libsecret (Seahorse) independent of token | `secret-tool`/Seahorse inventory | YubiKey does not natively unlock GNOME Keyring; requires a carefully reviewed integration |
 | OATH TOTP | Yubico Authenticator OATH applet | `ykman oath info` | Back up recovery codes; OATH is separate from OTP slot 2 |
+| Kill switch homelab (disarm) | OTP slot 2, HMAC-SHA1 challenge-response, un secret par clé | Aller-retour de `enroll-killswitch-yubikey.sh` (nabla-compose) | **Même slot 2 que KeePassXC** : conflit, voir [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey) |
 | PIV Windows/macOS login | Platform-specific smart-card workflow | platform validation | outside Linux workstation scope |
 
 ## Safe read-only inventory
@@ -156,6 +161,50 @@ References:
 - https://developers.yubico.com/pam-u2f/
 - https://github.com/Yubico/pam-u2f
 
+## Kill switch homelab (disarm par YubiKey)
+
+Les deux YubiKeys déverrouillent aussi le **kill switch panique** du homelab (29/11/2026).
+Il vit dans `nabla-compose` ([PR #473](https://github.com/AlbanAndrieu/nabla-compose/pull/473),
+Draft, SHA `be7a088`) : cette section n'en recopie pas la procédure, voir le
+[runbook](https://github.com/AlbanAndrieu/nabla-compose/blob/be7a08809980abb97aa6350801c7e6f47de2b257/docs/runbooks/kill-switch-20261129.md),
+`scripts/truenas/kill-switch.py` et `config/truenas/kill-switch.yml`.
+
+| Point | Valeur |
+| --- | --- |
+| Étape protégée | **Le disarm seul** ; l'arm ne demande pas la clé. |
+| Mécanisme | Challenge-response HMAC-SHA1, OTP **slot 2**, appui requis ; le disarm appelle `ykman otp calculate`. |
+| Modèle | Le vérifieur stocke le secret HMAC de **chaque** clé et recalcule la réponse attendue ; n'importe laquelle des deux clés déverrouille. |
+| Enrôlement | `scripts/truenas/enroll-killswitch-yubikey.sh --program` (nabla-compose) : secret aléatoire de 20 octets **par clé**, `ykman otp chalresp --touch --force 2`, vérification de l'aller-retour, puis ajout du secret à `~/.config/nabla/kill-switch/unlock.hmac` (`chmod 600`, jamais commité). |
+| Où | Sur le poste de travail où la clé est branchée, pas sur TrueNAS. |
+
+**État** (vocabulaire du dépôt) :
+
+- Enrôlement des deux clés : exécuté sur le matériel réel le 29/11/2026, attesté par le
+  propriétaire ; aucune sortie archivée ici.
+- Kill switch côté Compose : `CODED` ; PR #473 Draft, non fusionnée. Au SHA visé, `arm --apply`
+  n'est volontairement pas branché sur les hôtes (`DEPLOYED` : non).
+- Disarm de bout en bout avec une vraie clé sur un service réel : `NOT_RUN` (premier test
+  live prévu sur une app peu critique).
+
+**Conflit avec KeePassXC, non levé.** Dans ce dépôt, le slot 2 des deux clés porte le secret
+HMAC-SHA1 *partagé* de KeePassXC, à ne pas modifier (voir
+[KeePassXC](workstation-yubikey-keepassxc.md)). L'enrôlement remplace le contenu du slot et
+génère un secret *distinct* par clé : le coffre KeePassXC verrouillé par challenge-response
+n'est a priori plus ouvrable avec ces clés tant que le secret d'origine n'est pas restauré.
+Ouverture du coffre avec chaque clé depuis l'enrôlement : `NOT_RUN`. Décision du propriétaire,
+non tranchée ici :
+
+1. rendre le slot 2 à KeePassXC (secret partagé restauré) et déplacer le disarm vers un autre
+   mécanisme (le slot 1 est pris par Vaultwarden ; FIDO2, PIV ou OATH restent possibles) ;
+2. garder le slot 2 pour le kill switch et migrer KeePassXC vers un autre second facteur ;
+3. un secret commun aux deux usages : `unlock.hmac` contiendrait alors le secret KeePassXC en
+   clair sur le poste, couplage à évaluer.
+
+**Limites du modèle.** Le secret de chaque clé est lisible (`chmod 600`) sur le poste : le
+disarm ne prouve la possession de la clé que face à un attaquant sans accès à ce fichier, et
+ne résiste pas à une compromission du compte utilisateur. Pendant l'enrôlement, le secret
+transite en argument de `ykman` et reste brièvement visible dans `ps` sur ce poste.
+
 ## Acceptance / roadmap (no provisioning yet)
 
 - [x] KeePassXC challenge-response identical on both YubiKeys.
@@ -168,6 +217,9 @@ References:
 - [ ] Stage PAM U2F dual-key enrollment with rollback, not production edits.
 - [ ] Evaluate GNOME Keyring effects; avoid circular unlock dependency.
 - [ ] Add fixture-based tests, shellcheck and a no-secrets/no-destructive-ops gate.
+- [ ] Lever le conflit de slot 2 KeePassXC / kill switch : décision, puis ouverture du coffre
+      avec chaque clé (voir [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey)).
+- [ ] Premier test live du disarm avec une vraie clé sur une app peu critique (nabla-compose).
 
 ## Hardware audit evidence — backup YubiKey 11110002, 2026-10-16
 
@@ -285,7 +337,8 @@ Résumé opérationnel :
 
 | Application | Usage ciblé | Emplacement / gouvernance |
 | --- | --- | --- |
-| OTP | KeePassXC | Slot 2 HMAC SHA1 programmé sur les deux clés, ne jamais modifier |
+| OTP | KeePassXC | Slot 2 HMAC SHA1 programmé sur les deux clés, ne jamais modifier (réécrit le 29/11/2026, voir kill switch ci-dessous) |
+| OTP slot 2 | Disarm du kill switch homelab | Même slot que KeePassXC ; conflit non levé, [détail](#kill-switch-homelab-disarm-par-yubikey) |
 | PIV | SOPS / age | Retired 82 sur chaque YubiKey (nouvelle identité P-256 indépendante), 83 pour rotation |
 | OpenPGP | Git signé, chiffrement e-mail, fichiers, PDF enveloppés GPG | Sign / Encrypt / Auth à provisionner seulement après protection de la récupération |
 | FIDO2 | SSH humain, passkeys, authentification forte | Identités séparées par clé, secours SSH obligatoire |
