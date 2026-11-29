@@ -166,8 +166,8 @@ References:
 
 Les deux YubiKeys déverrouillent aussi le **kill switch panique** du homelab (29/11/2026).
 Il vit dans `nabla-compose` ([PR #473](https://github.com/AlbanAndrieu/nabla-compose/pull/473),
-Draft, SHA `879a3f4`) : cette section n'en recopie pas la procédure, voir le
-[runbook](https://github.com/AlbanAndrieu/nabla-compose/blob/879a3f4968c2003b62cecf6c3c771e1be6197407/docs/runbooks/kill-switch-20261129.md),
+Draft, SHA `fcc4704`) : cette section n'en recopie pas la procédure, voir le
+[runbook](https://github.com/AlbanAndrieu/nabla-compose/blob/fcc47044bcff7fd720787c652db9121f5c4f6f80/docs/runbooks/kill-switch-20261129.md),
 `scripts/truenas/kill-switch.py` et `config/truenas/kill-switch.yml`.
 
 | Point | Valeur |
@@ -239,8 +239,10 @@ cron, systemd) :
       rétabli, copies NAS et Dropbox ouvertes (voir
       [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey)).
 - [x] `unlock-test` avec chaque vraie clé, PIN + toucher observés (29/11/2026).
-- [ ] Premier test du disarm sur une app peu critique (nabla-compose) ; `arm`/`disarm --apply`
-      exécutent de vrais ordres.
+- [ ] Premier `arm --apply` puis `disarm --apply`, **à faire plus tard** (nabla-compose) : parcours
+      complet, sans mode par app (l'arm coupe l'ingress, l'IA/les bots, gèle Vaultwarden et coupe
+      la sortie réseau), dans une fenêtre où cet arrêt est acceptable ; ils exécutent de vrais
+      ordres.
 
 ## Hardware audit evidence — backup YubiKey 11110002, 2026-10-16
 
