@@ -2469,3 +2469,4 @@ La workstation a confirmé `36/36 PASS` sur HEAD `ce9801f0`. Le script `inspect-
 **Limite de preuve :** ce test reproduit le chemin du SDK documenté, sans exercer l'API authentifiée sur matériel et sans vérifier la lecture de Pivman protégé. La première authentification réelle devra être une opération séparée avec contrôle des tentatives PIN, approbation opérateur et absence de retry automatique. Les slots 82 et 9A, OTP2, la management key AES256 et les identités SOPS restent inchangés. **Aucun GO pour le provisionnement.**
 
 Dans la branche PR #271, le nombre de tests peut varier avec les commits concurrents : prendre `python3 -m unittest discover` comme source de vérité et ne pas présumer du décompte avant exécution.
+- [ ] Refactoring inspection gpg-agent — NO-GO pour 2026-11-29 (91% couverture, amélioration possible, test NO-GO)
