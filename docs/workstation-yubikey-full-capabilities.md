@@ -166,8 +166,9 @@ References:
 
 Les deux YubiKeys déverrouillent aussi le **kill switch panique** du homelab (29/11/2026).
 Il vit dans `nabla-compose` ([PR #473](https://github.com/AlbanAndrieu/nabla-compose/pull/473),
-Draft, SHA `fcc4704`) : cette section n'en recopie pas la procédure, voir le
-[runbook](https://github.com/AlbanAndrieu/nabla-compose/blob/fcc47044bcff7fd720787c652db9121f5c4f6f80/docs/runbooks/kill-switch-20261129.md),
+fusionnée en squash le 29/11/2026, commit `7f82b6e`) : cette section n'en recopie pas la
+procédure, voir le
+[runbook](https://github.com/AlbanAndrieu/nabla-compose/blob/7f82b6ea4bffcd5ebc377ba973f7329f3bff4df2/docs/runbooks/kill-switch-20261129.md),
 `scripts/truenas/kill-switch.py` et `config/truenas/kill-switch.yml`.
 
 | Point | Valeur |
@@ -183,8 +184,9 @@ Draft, SHA `fcc4704`) : cette section n'en recopie pas la procédure, voir le
 
 - Premier design, HMAC-SHA1 sur l'OTP slot 2 : **abandonné le 29/11/2026**, son enrôlement ayant
   écrasé le secret de KeePassXC (voir l'incident ci-dessous).
-- Kill switch côté Compose : `CODED` ; PR #473 Draft, non fusionnée ; tests hermétiques OK avec
-  une clé logicielle de test. Clés publiques enrôlées localement le 29/11/2026.
+- Kill switch côté Compose : `CODED` et fusionné sur `master` (PR #473, `7f82b6e`) ; tests
+  hermétiques OK avec une clé logicielle de test ; **pas `DEPLOYED`** sur TrueNAS ni `ACCEPTED`.
+  Clés publiques enrôlées localement le 29/11/2026.
 - Au SHA visé, `arm --apply --acknowledge` et `disarm --apply` **exécutent de vrais ordres** sur
   les hôtes (dispatch branché depuis nabla-compose#472) : jamais lancés ici, `NOT_RUN`.
 - `unlock-test` avec chaque vraie clé seule, le 29/11/2026 : signature acceptée pour la secondaire
@@ -199,8 +201,8 @@ noté à la création du slot, a été réécrit sur chaque clé (copies du secr
 chiffré). Ouverture du coffre avec chaque clé seule, `keepassxc-cli db-info` sur la copie NAS
 du 31/10 : `PASS`, attestée par le propriétaire ; copie Dropbox du 23/11 (coffre vivant) :
 `PASS` avec l'une des clés, observé le même jour. Le disarm par signature FIDO2 évite qu'un
-second usage touche ce slot. Le fichier d'enrôlement HMAC du poste est obsolète : aucune clé
-ne le porte plus et le code ne le lit plus, au propriétaire de le supprimer.
+second usage touche ce slot. Le fichier d'enrôlement HMAC du poste, devenu obsolète (aucune clé
+ne le porte plus, le code ne le lit plus), a été supprimé par le propriétaire le 29/11/2026.
 
 **Limites.** Le code ne revérifie pas PIN et toucher : l'exigence vient de la clé (poignée créée
 avec `verify-required`) et a été observée le 29/11/2026 avec chaque clé. `ssh-keygen` signe via
