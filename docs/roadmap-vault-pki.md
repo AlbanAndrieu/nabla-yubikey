@@ -1,3 +1,4 @@
+> Réconciliation mise à jour le 2026-11-29 (master 7d5dbee)
 # Roadmap — certificats YubiKey PIV avec HashiCorp Vault PKI
 
 Statut : **proposition, non déployée** (2026-11-02). Aucun certificat, slot, PIN/PUK ou secret n'est modifié par cette documentation.
