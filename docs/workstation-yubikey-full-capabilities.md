@@ -7,9 +7,10 @@
 > The two devices share a verified HMAC-SHA1 response. Other applications
 > (PIV, OpenPGP, FIDO2, OATH) are logically separate from OTP slot 2.
 
-> **Mise à jour du 29/11/2026 :** l'enrôlement du kill switch homelab a réécrit ce
+> **Mise à jour du 29/11/2026 :** un premier enrôlement du kill switch homelab a réécrit ce
 > slot 2 avec un secret distinct par clé ; le secret partagé de KeePassXC a été rétabli sur
-> les deux clés le même jour. Voir [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey).
+> les deux clés le même jour et le kill switch n'utilise plus ce slot. Voir
+> [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey).
 
 ## Scope and original sources
 
@@ -36,7 +37,7 @@ clobbering PAM files, and `ssh-add -D`.
 | PAM login/sudo | pam_u2f enrollment; one key per registration | `pamu2fcfg` (enrollment), inspect `~/.config/Yubico/u2f_keys` | never edit PAM automatically; test backup login |
 | GNOME keyring | GNOME Keyring/libsecret (Seahorse) independent of token | `secret-tool`/Seahorse inventory | YubiKey does not natively unlock GNOME Keyring; requires a carefully reviewed integration |
 | OATH TOTP | Yubico Authenticator OATH applet | `ykman oath info` | Back up recovery codes; OATH is separate from OTP slot 2 |
-| Kill switch homelab (disarm) | OTP slot 2, HMAC-SHA1 challenge-response, un secret par clé | Aller-retour de `enroll-killswitch-yubikey.sh` (nabla-compose) | **Même slot 2 que KeePassXC** : conflit, voir [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey) |
+| Kill switch homelab (disarm) | Signature FIDO2 des clés SSH-sk existantes ; clés publiques seules côté vérifieur | `kill-switch.py unlock-test` (nabla-compose) | N'utilise pas l'OTP slot 2 ; voir [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey) |
 | PIV Windows/macOS login | Platform-specific smart-card workflow | platform validation | outside Linux workstation scope |
 
 ## Safe read-only inventory
@@ -165,59 +166,56 @@ References:
 
 Les deux YubiKeys déverrouillent aussi le **kill switch panique** du homelab (29/11/2026).
 Il vit dans `nabla-compose` ([PR #473](https://github.com/AlbanAndrieu/nabla-compose/pull/473),
-Draft, SHA `be7a088`) : cette section n'en recopie pas la procédure, voir le
-[runbook](https://github.com/AlbanAndrieu/nabla-compose/blob/be7a08809980abb97aa6350801c7e6f47de2b257/docs/runbooks/kill-switch-20261129.md),
+Draft, SHA `5ff04ff`) : cette section n'en recopie pas la procédure, voir le
+[runbook](https://github.com/AlbanAndrieu/nabla-compose/blob/5ff04ff2579aba3ad1fe7c0a48a112e549b50274/docs/runbooks/kill-switch-20261129.md),
 `scripts/truenas/kill-switch.py` et `config/truenas/kill-switch.yml`.
 
 | Point | Valeur |
 | --- | --- |
 | Étape protégée | **Le disarm seul** ; l'arm ne demande pas la clé. |
-| Mécanisme | Challenge-response HMAC-SHA1, OTP **slot 2**, appui requis ; le disarm appelle `ykman otp calculate`. |
-| Modèle | Le vérifieur stocke le secret HMAC de **chaque** clé et recalcule la réponse attendue ; n'importe laquelle des deux clés déverrouille. |
-| Enrôlement | `scripts/truenas/enroll-killswitch-yubikey.sh --program` (nabla-compose) : secret aléatoire de 20 octets **par clé**, `ykman otp chalresp --touch --force 2`, vérification de l'aller-retour, puis ajout du secret à `~/.config/nabla/kill-switch/unlock.hmac` (`chmod 600`, jamais commité). |
+| Mécanisme | Signature FIDO2 (`ssh-keygen -Y sign`) d'un challenge aléatoire frais, avec l'une des clés SSH-sk existantes (créées avec `-O resident -O verify-required`) : PIN et toucher sont exigés par la clé. |
+| Modèle | Le vérifieur ne stocke que les **clés publiques** (`allowed_signers`, `chmod 600`) : aucun secret à voler, rien à rejouer. N'importe laquelle des deux clés suffit. |
+| Enrôlement | `kill-switch.py enroll --write` enregistre les clés publiques. **Rien n'est écrit sur les YubiKeys** ; l'OTP slot 2 n'est pas utilisé. |
+| Test | `kill-switch.py unlock-test` : la porte seule, n'exécute rien d'autre. |
 | Où | Sur le poste de travail où la clé est branchée, pas sur TrueNAS. |
 
 **État** (vocabulaire du dépôt) :
 
-- Enrôlement des deux clés : exécuté sur le matériel réel le 29/11/2026, attesté par le
-  propriétaire ; aucune sortie archivée ici.
-- Kill switch côté Compose : `CODED` ; PR #473 Draft, non fusionnée. Au SHA visé, `arm --apply`
-  n'est volontairement pas branché sur les hôtes (`DEPLOYED` : non).
-- Disarm de bout en bout avec une vraie clé sur un service réel : `NOT_RUN` (premier test
-  live prévu sur une app peu critique).
+- Premier design, HMAC-SHA1 sur l'OTP slot 2 : **abandonné le 29/11/2026**, son enrôlement ayant
+  écrasé le secret de KeePassXC (voir l'incident ci-dessous).
+- Kill switch côté Compose : `CODED` ; PR #473 Draft, non fusionnée ; tests hermétiques OK avec
+  une clé logicielle de test. Clés publiques enrôlées localement le 29/11/2026.
+- Au SHA visé, `arm --apply --acknowledge` et `disarm --apply` **exécutent de vrais ordres** sur
+  les hôtes (dispatch branché depuis nabla-compose#472) : jamais lancés ici, `NOT_RUN`.
+- `unlock-test` avec chaque vraie clé (PIN + toucher) : `NOT_RUN`.
 
-**Conflit avec KeePassXC : constaté, coffre rétabli, arbitrage en attente.** Dans ce dépôt, le
-slot 2 des deux clés porte le secret HMAC-SHA1 *partagé* de KeePassXC, à ne pas modifier (voir
-[KeePassXC](workstation-yubikey-keepassxc.md)). L'enrôlement du 29/11/2026 a remplacé ce
-contenu par un secret *distinct* par clé : le coffre ne s'ouvrait plus. Le secret partagé,
-noté à la création du slot, a été réécrit sur chaque clé (copies du secret ajoutées à l'escrow
+**Incident du 29/11/2026 : slot 2 partagé avec KeePassXC.** Dans ce dépôt, le slot 2 des deux
+clés porte le secret HMAC-SHA1 *partagé* de KeePassXC, à ne pas modifier (voir
+[KeePassXC](workstation-yubikey-keepassxc.md)). Le premier enrôlement du kill switch l'a
+remplacé par un secret *distinct* par clé : le coffre ne s'ouvrait plus. Le secret partagé,
+noté à la création du slot, a été réécrit sur chaque clé (copies du secret dans l'escrow
 chiffré). Ouverture du coffre avec chaque clé seule, `keepassxc-cli db-info` sur la copie NAS
 du 31/10 : `PASS`, attestée par le propriétaire ; copie Dropbox du 23/11 (coffre vivant) :
-`PASS` avec l'une des clés, observé le même jour. En
-conséquence, les secrets enregistrés par l'enrôlement dans `unlock.hmac` ne correspondent plus
-à aucune clé : le disarm les refuserait. Décision du propriétaire, non tranchée ici :
+`PASS` avec l'une des clés, observé le même jour. Le disarm par signature FIDO2 évite qu'un
+second usage touche ce slot. Le fichier d'enrôlement HMAC du poste est obsolète : aucune clé
+ne le porte plus et le code ne le lit plus, au propriétaire de le supprimer.
 
-1. rendre le slot 2 à KeePassXC (secret partagé restauré) et déplacer le disarm vers un autre
-   mécanisme (le slot 1 est pris par Vaultwarden ; FIDO2, PIV ou OATH restent possibles) ;
-2. garder le slot 2 pour le kill switch et migrer KeePassXC vers un autre second facteur ;
-3. un secret commun aux deux usages : `unlock.hmac` contiendrait alors le secret KeePassXC en
-   clair sur le poste, couplage à évaluer.
-
-**Limites du modèle.** Le secret de chaque clé est lisible (`chmod 600`) sur le poste : le
-disarm ne prouve la possession de la clé que face à un attaquant sans accès à ce fichier, et
-ne résiste pas à une compromission du compte utilisateur. Pendant l'enrôlement, le secret
-transite en argument de `ykman` et reste brièvement visible dans `ps` sur ce poste.
+**Limites.** Le code ne revérifie pas PIN et toucher : l'exigence vient de la clé (poignée créée
+avec `verify-required`), seul `unlock-test` avec une vraie clé le prouve. Signer au terminal : le
+piège de saisie du PIN via les fenêtres de l'agent est décrit dans le
+[runbook SSH FIDO2](runbooks/ssh-fido2.md#saisie-du-pin). Une poignée dont la clé n'est pas
+branchée est sautée, mais la clé branchée peut clignoter une fois pour elle.
 
 **Usages du slot 2 recensés le 29/11/2026** (dépôts locaux, `/etc/pam.d`, LUKS, `crypttab`,
 cron, systemd) :
 
 - KeePassXC : le coffre, rétabli ci-dessus.
-- Kill switch homelab : enrôlement caduc, voir ci-dessus ; `arm --apply` non branché.
+- Kill switch homelab : n'utilise plus le slot 2.
 - `diagnose-yubikey-keepassxc.sh --challenge` (ce dépôt) : calcul `ykman otp calculate`,
   lecture seule, lancé à la main.
 - `libpam-yubico` est installé et son profil `pam-auth-update` existe, mais il n'est **pas
   activé** (`common-auth` sans yubico) ; un état `ykpamcfg` d'octobre 2025 existe pour une des
-  deux clés. Ne pas activer ce profil avant d'avoir tranché le slot 2.
+  deux clés. Ne pas activer ce profil sans réexaminer le slot 2.
 - Aucun autre usage trouvé. Hors de portée d'ici : des applications mobiles ou d'autres appareils
   qui ouvriraient le coffre en NFC avec le slot 2. Vaultwarden utilise le slot 1, non concerné.
 
@@ -233,10 +231,11 @@ cron, systemd) :
 - [ ] Stage PAM U2F dual-key enrollment with rollback, not production edits.
 - [ ] Evaluate GNOME Keyring effects; avoid circular unlock dependency.
 - [ ] Add fixture-based tests, shellcheck and a no-secrets/no-destructive-ops gate.
-- [ ] Trancher le slot 2 KeePassXC / kill switch (coffre rétabli le 29/11, copies NAS et Dropbox
-      ouvertes ; reste la décision, voir
+- [x] Slot 2 KeePassXC / kill switch tranché le 29/11/2026 : disarm par signature FIDO2, coffre
+      rétabli, copies NAS et Dropbox ouvertes (voir
       [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey)).
-- [ ] Premier test live du disarm avec une vraie clé sur une app peu critique (nabla-compose).
+- [ ] `unlock-test` avec chaque vraie clé (PIN + toucher), puis premier test du disarm sur une app
+      peu critique (nabla-compose).
 
 ## Hardware audit evidence — backup YubiKey 11110002, 2026-10-16
 
@@ -355,7 +354,7 @@ Résumé opérationnel :
 | Application | Usage ciblé | Emplacement / gouvernance |
 | --- | --- | --- |
 | OTP | KeePassXC | Slot 2 HMAC SHA1 programmé sur les deux clés, ne jamais modifier (réécrit puis rétabli le 29/11/2026, voir kill switch ci-dessous) |
-| OTP slot 2 | Disarm du kill switch homelab | Même slot que KeePassXC ; arbitrage en attente, [détail](#kill-switch-homelab-disarm-par-yubikey) |
+| FIDO2 (ssh-sk) | Disarm du kill switch homelab | Signature avec les clés SSH-sk existantes, clés publiques seules côté poste ; ne touche pas au slot 2, [détail](#kill-switch-homelab-disarm-par-yubikey) |
 | PIV | SOPS / age | Retired 82 sur chaque YubiKey (nouvelle identité P-256 indépendante), 83 pour rotation |
 | OpenPGP | Git signé, chiffrement e-mail, fichiers, PDF enveloppés GPG | Sign / Encrypt / Auth à provisionner seulement après protection de la récupération |
 | FIDO2 | SSH humain, passkeys, authentification forte | Identités séparées par clé, secours SSH obligatoire |
