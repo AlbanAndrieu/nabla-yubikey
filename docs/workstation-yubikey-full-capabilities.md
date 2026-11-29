@@ -166,8 +166,8 @@ References:
 
 Les deux YubiKeys déverrouillent aussi le **kill switch panique** du homelab (29/11/2026).
 Il vit dans `nabla-compose` ([PR #473](https://github.com/AlbanAndrieu/nabla-compose/pull/473),
-Draft, SHA `5ff04ff`) : cette section n'en recopie pas la procédure, voir le
-[runbook](https://github.com/AlbanAndrieu/nabla-compose/blob/5ff04ff2579aba3ad1fe7c0a48a112e549b50274/docs/runbooks/kill-switch-20261129.md),
+Draft, SHA `879a3f4`) : cette section n'en recopie pas la procédure, voir le
+[runbook](https://github.com/AlbanAndrieu/nabla-compose/blob/879a3f4968c2003b62cecf6c3c771e1be6197407/docs/runbooks/kill-switch-20261129.md),
 `scripts/truenas/kill-switch.py` et `config/truenas/kill-switch.yml`.
 
 | Point | Valeur |
@@ -187,7 +187,9 @@ Draft, SHA `5ff04ff`) : cette section n'en recopie pas la procédure, voir le
   une clé logicielle de test. Clés publiques enrôlées localement le 29/11/2026.
 - Au SHA visé, `arm --apply --acknowledge` et `disarm --apply` **exécutent de vrais ordres** sur
   les hôtes (dispatch branché depuis nabla-compose#472) : jamais lancés ici, `NOT_RUN`.
-- `unlock-test` avec chaque vraie clé (PIN + toucher) : `NOT_RUN`.
+- `unlock-test` avec chaque vraie clé seule, le 29/11/2026 : signature acceptée pour la secondaire
+  puis pour la principale, PIN demandé et clé clignotante (observé par le propriétaire) : `TESTED`
+  côté clés. `arm`/`disarm --apply` : `NOT_RUN`.
 
 **Incident du 29/11/2026 : slot 2 partagé avec KeePassXC.** Dans ce dépôt, le slot 2 des deux
 clés porte le secret HMAC-SHA1 *partagé* de KeePassXC, à ne pas modifier (voir
@@ -201,10 +203,12 @@ second usage touche ce slot. Le fichier d'enrôlement HMAC du poste est obsolèt
 ne le porte plus et le code ne le lit plus, au propriétaire de le supprimer.
 
 **Limites.** Le code ne revérifie pas PIN et toucher : l'exigence vient de la clé (poignée créée
-avec `verify-required`), seul `unlock-test` avec une vraie clé le prouve. Signer au terminal : le
-piège de saisie du PIN via les fenêtres de l'agent est décrit dans le
-[runbook SSH FIDO2](runbooks/ssh-fido2.md#saisie-du-pin). Une poignée dont la clé n'est pas
-branchée est sautée, mais la clé branchée peut clignoter une fois pour elle.
+avec `verify-required`) et a été observée le 29/11/2026 avec chaque clé. `ssh-keygen` signe via
+l'agent SSH quand il y en a un : le PIN est alors saisi dans la fenêtre de l'agent, dont le piège
+est décrit dans le [runbook SSH FIDO2](runbooks/ssh-fido2.md#saisie-du-pin) ; `env -u
+SSH_AUTH_SOCK` force la saisie au terminal (non testé). Une poignée dont la clé n'est pas
+branchée est sautée (`agent refused operation`), mais la clé branchée peut clignoter une fois pour
+elle ; la clé usuelle du poste, la secondaire, est essayée en premier.
 
 **Usages du slot 2 recensés le 29/11/2026** (dépôts locaux, `/etc/pam.d`, LUKS, `crypttab`,
 cron, systemd) :
@@ -234,8 +238,9 @@ cron, systemd) :
 - [x] Slot 2 KeePassXC / kill switch tranché le 29/11/2026 : disarm par signature FIDO2, coffre
       rétabli, copies NAS et Dropbox ouvertes (voir
       [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey)).
-- [ ] `unlock-test` avec chaque vraie clé (PIN + toucher), puis premier test du disarm sur une app
-      peu critique (nabla-compose).
+- [x] `unlock-test` avec chaque vraie clé, PIN + toucher observés (29/11/2026).
+- [ ] Premier test du disarm sur une app peu critique (nabla-compose) ; `arm`/`disarm --apply`
+      exécutent de vrais ordres.
 
 ## Hardware audit evidence — backup YubiKey 11110002, 2026-10-16
 
