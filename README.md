@@ -16,7 +16,7 @@ aux 84 recettes `yubikey-*` de
 
 - YubiKey 5 NFC : FIDO2/WebAuthn, SSH-sk, OpenPGP, PIV et OTP.
 - Disarm du kill switch panique du homelab : challenge-response HMAC-SHA1, OTP slot 2, une
-  des deux clés suffit. Slot **déjà utilisé par KeePassXC, conflit non levé** : voir
+  des deux clés suffit. Slot **aussi utilisé par KeePassXC, arbitrage en attente** : voir
   [Kill switch homelab](docs/workstation-yubikey-full-capabilities.md#kill-switch-homelab-disarm-par-yubikey).
 - Diagnostics read-only et fixtures hors matériel.
 - Escrow age/SOPS : vérification des copies indépendantes, restauration

@@ -8,8 +8,8 @@
 > (PIV, OpenPGP, FIDO2, OATH) are logically separate from OTP slot 2.
 
 > **Mise à jour du 29/11/2026 :** l'enrôlement du kill switch homelab a réécrit ce
-> slot 2 avec un secret distinct par clé. L'énoncé ci-dessus décrit l'état du 16/10 et
-> n'est plus vérifié. Voir [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey).
+> slot 2 avec un secret distinct par clé ; le secret partagé de KeePassXC a été rétabli sur
+> les deux clés le même jour. Voir [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey).
 
 ## Scope and original sources
 
@@ -186,13 +186,15 @@ Draft, SHA `be7a088`) : cette section n'en recopie pas la procédure, voir le
 - Disarm de bout en bout avec une vraie clé sur un service réel : `NOT_RUN` (premier test
   live prévu sur une app peu critique).
 
-**Conflit avec KeePassXC, non levé.** Dans ce dépôt, le slot 2 des deux clés porte le secret
-HMAC-SHA1 *partagé* de KeePassXC, à ne pas modifier (voir
-[KeePassXC](workstation-yubikey-keepassxc.md)). L'enrôlement remplace le contenu du slot et
-génère un secret *distinct* par clé : le coffre KeePassXC verrouillé par challenge-response
-n'est a priori plus ouvrable avec ces clés tant que le secret d'origine n'est pas restauré.
-Ouverture du coffre avec chaque clé depuis l'enrôlement : `NOT_RUN`. Décision du propriétaire,
-non tranchée ici :
+**Conflit avec KeePassXC : constaté, coffre rétabli, arbitrage en attente.** Dans ce dépôt, le
+slot 2 des deux clés porte le secret HMAC-SHA1 *partagé* de KeePassXC, à ne pas modifier (voir
+[KeePassXC](workstation-yubikey-keepassxc.md)). L'enrôlement du 29/11/2026 a remplacé ce
+contenu par un secret *distinct* par clé : le coffre ne s'ouvrait plus. Le secret partagé,
+noté à la création du slot, a été réécrit sur chaque clé (copies du secret ajoutées à l'escrow
+chiffré). Ouverture du coffre avec chaque clé seule, `keepassxc-cli db-info` sur la copie NAS
+du 31/10 : `PASS`, attestée par le propriétaire ; copie Dropbox du 23/11 : `NOT_RUN`. En
+conséquence, les secrets enregistrés par l'enrôlement dans `unlock.hmac` ne correspondent plus
+à aucune clé : le disarm les refuserait. Décision du propriétaire, non tranchée ici :
 
 1. rendre le slot 2 à KeePassXC (secret partagé restauré) et déplacer le disarm vers un autre
    mécanisme (le slot 1 est pris par Vaultwarden ; FIDO2, PIV ou OATH restent possibles) ;
@@ -204,6 +206,19 @@ non tranchée ici :
 disarm ne prouve la possession de la clé que face à un attaquant sans accès à ce fichier, et
 ne résiste pas à une compromission du compte utilisateur. Pendant l'enrôlement, le secret
 transite en argument de `ykman` et reste brièvement visible dans `ps` sur ce poste.
+
+**Usages du slot 2 recensés le 29/11/2026** (dépôts locaux, `/etc/pam.d`, LUKS, `crypttab`,
+cron, systemd) :
+
+- KeePassXC : le coffre, rétabli ci-dessus.
+- Kill switch homelab : enrôlement caduc, voir ci-dessus ; `arm --apply` non branché.
+- `diagnose-yubikey-keepassxc.sh --challenge` (ce dépôt) : calcul `ykman otp calculate`,
+  lecture seule, lancé à la main.
+- `libpam-yubico` est installé et son profil `pam-auth-update` existe, mais il n'est **pas
+  activé** (`common-auth` sans yubico) ; un état `ykpamcfg` d'octobre 2025 existe pour une des
+  deux clés. Ne pas activer ce profil avant d'avoir tranché le slot 2.
+- Aucun autre usage trouvé. Hors de portée d'ici : des applications mobiles ou d'autres appareils
+  qui ouvriraient le coffre en NFC avec le slot 2. Vaultwarden utilise le slot 1, non concerné.
 
 ## Acceptance / roadmap (no provisioning yet)
 
@@ -217,8 +232,9 @@ transite en argument de `ykman` et reste brièvement visible dans `ps` sur ce po
 - [ ] Stage PAM U2F dual-key enrollment with rollback, not production edits.
 - [ ] Evaluate GNOME Keyring effects; avoid circular unlock dependency.
 - [ ] Add fixture-based tests, shellcheck and a no-secrets/no-destructive-ops gate.
-- [ ] Lever le conflit de slot 2 KeePassXC / kill switch : décision, puis ouverture du coffre
-      avec chaque clé (voir [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey)).
+- [ ] Trancher le slot 2 KeePassXC / kill switch (coffre rétabli le 29/11 ; reste la décision,
+      puis l'ouverture de la copie Dropbox, voir
+      [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey)).
 - [ ] Premier test live du disarm avec une vraie clé sur une app peu critique (nabla-compose).
 
 ## Hardware audit evidence — backup YubiKey 11110002, 2026-10-16
@@ -337,8 +353,8 @@ Résumé opérationnel :
 
 | Application | Usage ciblé | Emplacement / gouvernance |
 | --- | --- | --- |
-| OTP | KeePassXC | Slot 2 HMAC SHA1 programmé sur les deux clés, ne jamais modifier (réécrit le 29/11/2026, voir kill switch ci-dessous) |
-| OTP slot 2 | Disarm du kill switch homelab | Même slot que KeePassXC ; conflit non levé, [détail](#kill-switch-homelab-disarm-par-yubikey) |
+| OTP | KeePassXC | Slot 2 HMAC SHA1 programmé sur les deux clés, ne jamais modifier (réécrit puis rétabli le 29/11/2026, voir kill switch ci-dessous) |
+| OTP slot 2 | Disarm du kill switch homelab | Même slot que KeePassXC ; arbitrage en attente, [détail](#kill-switch-homelab-disarm-par-yubikey) |
 | PIV | SOPS / age | Retired 82 sur chaque YubiKey (nouvelle identité P-256 indépendante), 83 pour rotation |
 | OpenPGP | Git signé, chiffrement e-mail, fichiers, PDF enveloppés GPG | Sign / Encrypt / Auth à provisionner seulement après protection de la récupération |
 | FIDO2 | SSH humain, passkeys, authentification forte | Identités séparées par clé, secours SSH obligatoire |
