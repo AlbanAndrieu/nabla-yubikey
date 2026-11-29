@@ -192,7 +192,8 @@ slot 2 des deux clés porte le secret HMAC-SHA1 *partagé* de KeePassXC, à ne p
 contenu par un secret *distinct* par clé : le coffre ne s'ouvrait plus. Le secret partagé,
 noté à la création du slot, a été réécrit sur chaque clé (copies du secret ajoutées à l'escrow
 chiffré). Ouverture du coffre avec chaque clé seule, `keepassxc-cli db-info` sur la copie NAS
-du 31/10 : `PASS`, attestée par le propriétaire ; copie Dropbox du 23/11 : `NOT_RUN`. En
+du 31/10 : `PASS`, attestée par le propriétaire ; copie Dropbox du 23/11 (coffre vivant) :
+`PASS` avec l'une des clés, observé le même jour. En
 conséquence, les secrets enregistrés par l'enrôlement dans `unlock.hmac` ne correspondent plus
 à aucune clé : le disarm les refuserait. Décision du propriétaire, non tranchée ici :
 
@@ -232,8 +233,8 @@ cron, systemd) :
 - [ ] Stage PAM U2F dual-key enrollment with rollback, not production edits.
 - [ ] Evaluate GNOME Keyring effects; avoid circular unlock dependency.
 - [ ] Add fixture-based tests, shellcheck and a no-secrets/no-destructive-ops gate.
-- [ ] Trancher le slot 2 KeePassXC / kill switch (coffre rétabli le 29/11 ; reste la décision,
-      puis l'ouverture de la copie Dropbox, voir
+- [ ] Trancher le slot 2 KeePassXC / kill switch (coffre rétabli le 29/11, copies NAS et Dropbox
+      ouvertes ; reste la décision, voir
       [Kill switch homelab](#kill-switch-homelab-disarm-par-yubikey)).
 - [ ] Premier test live du disarm avec une vraie clé sur une app peu critique (nabla-compose).
 
