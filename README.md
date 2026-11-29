@@ -15,6 +15,10 @@ aux 84 recettes `yubikey-*` de
 ## Périmètre
 
 - YubiKey 5 NFC : FIDO2/WebAuthn, SSH-sk, OpenPGP, PIV et OTP.
+- Disarm du kill switch panique du homelab : signature FIDO2 des clés SSH-sk existantes (PIN +
+  toucher), une des deux clés suffit, clés publiques seules côté poste. L'OTP slot 2, celui de
+  KeePassXC, n'est pas utilisé : voir
+  [Kill switch homelab](docs/workstation-yubikey-full-capabilities.md#kill-switch-homelab-disarm-par-yubikey).
 - Diagnostics read-only et fixtures hors matériel.
 - Escrow age/SOPS : vérification des copies indépendantes, restauration
   isolée, métadonnées NFS.
@@ -36,7 +40,8 @@ Le dépôt est **public**. Ne jamais y committer des identités
 - `ansible-workstation` : seulement les prérequis **OS** optionnels
   (`pcscd`, `libfido2`, `ykman`, `opensc`), jamais PAM ou
   les applets YubiKey.
-- `nabla-compose` : dataset TrueNAS, exports NFS, ACL et intégrations.
+- `nabla-compose` : dataset TrueNAS, exports NFS, ACL et intégrations ; le kill switch
+  panique du homelab (script, configuration, enrôlement des clés).
 - Ce dépôt : opérations matérielles explicites, vérifications client
   et méthodes de reprise testées.
 
