@@ -22,6 +22,15 @@
 
 - [x] Créer `scripts/workstation/diagnose-gpg-smartcard.sh --check`, lecture seule, sortie colorée.
 - [ ] Comparer le résultat avec chacune des deux clés, une à la fois.
+
+Test de validation :
+
+```bash
+gpg --card-status
+```
+
+Statut: CODED
+
 - [ ] Inspecter `systemctl status pcscd.service`, `journalctl --user -u gpg-agent`
       et les périphériques lecteurs. Les logs doivent être nettoyés avant partage.
 - [ ] Après sauvegarde de `scdaemon.conf`, tester sur poste une seule variable

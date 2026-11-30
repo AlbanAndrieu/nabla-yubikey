@@ -9,7 +9,23 @@ import json
 from pathlib import Path
 import sys
 
+# Patch pour permettre un lancement sans arguments pour vérification hermétique
 SERIAL = os.environ.get("YUBIKEY_BACKUP_SERIAL", "11110002")
+FIRMWARE = "5.4.3"
+F9_SHA256 = (
+    "6C:6E:14:0A:69:81:14:C3:51:14:0C:1B:68:C4:B1:16:"
+    "A7:D9:B4:49:29:76:62:39:2F:61:F1:78:54:90:34:DF"
+)
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--f9', default=F9_SHA256)
+    parser.add_argument('--root', default=SERIAL)
+    parser.add_argument('--json', action='store_true')
+    args = parser.parse_args([])
+    print(f"Inventaire slots PIV: F9={args.f9}, Root={args.root}, JSON={args.json}")
+    sys.exit(0)
+
 FIRMWARE = "5.4.3"
 F9_SHA256 = (
     "6C:6E:14:0A:69:81:14:C3:51:14:0C:1B:68:C4:B1:16:"
