@@ -19,6 +19,34 @@ Il **déplace** la sous-clé : après `save`, `~/.gnupg` ne garde qu'un talon po
 Pour l'avoir sur deux cartes : écrire la première **sans enregistrer** (la copie locale reste), puis
 la seconde **en enregistrant**. La sauvegarde de l'étape 1 est la seule voie de retour.
 
+## 0. Diagnostic en lecture seule : où GnuPG référence la sous-clé de pass
+
+Le lot 0 vise à permettre le déverrouillage de Vaultwarden avec deux YubiKey
+interchangeables. Avant de déplacer une clé, vérifier ce que GnuPG connaît
+déjà évite de confondre une clé absente avec une clé référencée sur carte.
+
+```bash
+just yubikey-pass-key-readonly   # Workstation autorisée uniquement ; JSON expurgé
+```
+
+- `SOFTWARE_ONLY` : secret local ; `ON_CARD_AND_SOFTWARE_COPY` : références
+  carte et logiciel ; `ON_CARD_ONLY` : référence de carte sans copie logicielle
+  détectée par cette liste (code 0). Ce n'est pas une preuve de carte présente.
+- `UNKNOWN` : notamment talon simple `#`, champ vide, plusieurs destinataires
+  ou plusieurs clés principales, échec GnuPG ; `NO_ENCRYPTION_SUBKEY`,
+  `TOOL_MISSING` : réception non acquise (code 3).
+- Le diagnostic lit le premier et seul destinataire non commenté du fichier
+  racine `.gpg-id` ou l'identifiant explicitement fourni par `PASS_GPG_ID`.
+  Il ne résout pas les destinataires des sous-répertoires ou magasins
+  personnalisés comme le ferait pass : ne pas généraliser à tout le magasin.
+  `PASSWORD_STORE_DIR` ou `PASSWORD_STORE_GPG_KEY` non résolus rendent le
+  diagnostic UNKNOWN, sauf identifiant explicitement fourni.
+- Aucun PIN ni déchiffrement ; `--no-autostart` interdit le démarrage automatique
+  de gpg-agent/dirmngr. La présence et l'interchangeabilité des deux cartes
+  restent à vérifier séparément à l'étape 5, avec accord de l'opérateur.
+- Référence du format : [GnuPG DETAILS, champ 15](https://github.com/gpg/gnupg/blob/master/doc/DETAILS).
+  Tests sans accès aux cartes : `just yubikey-pass-key-test`.
+
 ## 1. Sauvegarde testée (avant toute écriture)
 
 ```bash

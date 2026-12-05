@@ -1,6 +1,6 @@
 # Roadmap — extraction YubiKey / age / SOPS (30 octobre 2026)
 
-> Réconciliation mise à jour le 2026-12-01 (master 7d5dbee)
+> Réconciliation mise à jour le 2026-12-05 (master 10c6fe2)
 
 > **Source de vérité cible :** `nabla-yubikey`. Cette roadmap suit uniquement le code client et les procédures matérielles. L'infrastructure NFS/ZFS et les exports appartiennent à `nabla-compose` ; les dépendances Ubuntu à `ansible-workstation`. Le dépôt public ne contient aucun secret. **Aucune opération sur la carte n'est autorisée par ce document.**
 
@@ -43,7 +43,7 @@
 
 | Priorité | Lot | Livrable | Gate / état |
 | --- | --- | --- | --- |
-| **P0 — maintenant** | 0 — déverrouillage Vaultwarden par YubiKey | Sous-clé de chiffrement OpenPGP sur la YubiKey principale **et** la YubiKey de secours (sauvegarde hors carte testée avant `keytocard`) ; mot de passe maître Vaultwarden dans `pass` chiffré pour cette clé ; déverrouillage depuis la Workstation `pass show … \| ssh truenas '… bw unlock --raw --passwordenv …'`, mot de passe jamais écrit sur disque ni tapé ; runbook + sonde lecture seule | **Décidé le 31/10, à faire maintenant** ; partie `pass` prête : [`bw-unlock`](runbooks/vaultwarden-unlock.md) (dotfiles), clé `pass` encore logicielle ; **procédure prête le 01/11** : [runbook sous-clé OpenPGP](runbooks/openpgp-sous-cle.md) (sauvegarde testée, secondaire sans `save`, principale avec) ; opération matérielle sur décision explicite de l'opérateur, après preuve de restauration sur la clé de secours |
+| **P0 — maintenant** | 0 — déverrouillage Vaultwarden par YubiKey | Sous-clé de chiffrement OpenPGP sur la YubiKey principale **et** la YubiKey de secours (sauvegarde hors carte testée avant `keytocard`) ; mot de passe maître Vaultwarden dans `pass` chiffré pour cette clé ; déverrouillage depuis la Workstation `pass show … \| ssh truenas '… bw unlock --raw --passwordenv …'`, mot de passe jamais écrit sur disque ni tapé ; runbook + sonde lecture seule | **Décidé le 31/10, à faire maintenant** ; partie `pass` prête : [`bw-unlock`](runbooks/vaultwarden-unlock.md) (dotfiles), clé `pass` encore logicielle ; **procédure prête le 01/11** : [runbook sous-clé OpenPGP](runbooks/openpgp-sous-cle.md) (sauvegarde testée, secondaire sans `save`, principale avec) ; opération matérielle sur décision explicite de l'opérateur, après preuve de restauration sur la clé de secours ; **CODED 05/12** : diagnostic `just yubikey-pass-key-readonly` ; commentaires et lignes vides ignorés, plusieurs destinataires et talons GnuPG ambigus refusés, pas de démarrage automatique de l’agent. Réception Workstation **NOT_RUN** (lecture explicitement autorisée) : `ON_CARD_ONLY` indique une référence locale, pas la présence physique ni l’interchangeabilité des deux cartes |
 | **P0 — maintenant** | 0b — paire de YubiKey interchangeables | Voir [liste « Paire de YubiKey »](#paire-de-yubikey-à-faire) ci-dessous | **En cours** : SSH GitHub tient avec la principale seule ; la perte de la secondaire coupe encore 6 identifiants FIDO2 (point 5) |
 | P0 | 1 — prérequis offline | Collecteur de dépendances + fixtures + `just test` | **Fait** : PR #1 fusionnée ; `just test` 576 OK le 03/11 |
 | P0 | 2 — lecture seule Workstation | Inventaire des commandes YubiKey actuellement exécutées depuis Compose ; tests host, GPG-agent, PC/SC, versions, état SSH-sk/FIDO2 **sans PIN ni données personnelles** | **Copié le 01/11** ([migration](migration.md#migration-complète-01112026)) ; sorties réelles identiques à Compose pour les sondes host/GPG/applications secondaire |
@@ -53,6 +53,7 @@
 | P1 | 6 — compatibilité | Parité du `just --list`, chemins/imports, statuts/codes sortie 0/2 et wrappers Compose | **Fait (01/11)** : 87 recettes Compose sous les mêmes noms dans `compose.just`, 29 recettes `*-test` OK ; numéros de série via l'environnement |
 | P1 | 7 — cutover GitOps | Marquer les anciens scripts Compose comme dépréciés, transférer les liens de runbook, puis supprimer seulement les doublons sans consommateurs | **Fait** : [nabla-compose#317](https://github.com/AlbanAndrieu/nabla-compose/pull/317) fusionnée le 01/11 |
 | P2 | 8 — intégration dans Compose | Évaluer `security/nabla-yubikey` piné, sans submodule automatique ni données runtime | **Différé** jusqu'à release/commit testé |
+| P2 | PT-01 — intégration pass-triage | Profil commun ([moteur principal](https://github.com/AlbanAndrieu/nabla-openclaw/blob/master/scripts/coder/devbox-pass-triage.py) ; [contrat d'extensions et déploiement](https://github.com/AlbanAndrieu/nabla-openclaw/pull/57)) ; extension uniquement pour règles et preuves offline spécifiques à YubiKey si nécessaire, sans aucun accès matériel ou secret implicite | **NOT_RUN** : parité `just test` et tests de refus, compte rendu commun au SHA exact, réception matérielle distincte par le propriétaire |
 
 ## Paire de YubiKey (à faire)
 

@@ -50,3 +50,8 @@ only the relevant runbook/skill. [Conditional PR procedure](docs/agent-pr-workfl
 
 The local `just test` remains the hermetic gate; hardware acceptance is a
 separate opt-in proof. See [roadmap](docs/roadmap.md).
+
+## Pass-triage integration
+
+For agent passes, use the reviewed [canonical engine](https://github.com/AlbanAndrieu/nabla-openclaw/blob/master/scripts/coder/devbox-pass-triage.py); [extension roadmap and contract](https://github.com/AlbanAndrieu/nabla-openclaw/pull/57). Keep `just test` as the offline gate; hardware acceptance remains separate.
+Target: the common `pass-triage start --root /absolute/worktree` then `check` and `report` with that same root, with only offline YubiKey fixture/read-only policy facts, without hardware access as a registered extension if needed; never a second autonomous engine. Keep existing checks and workflows until parity at the exact SHA is proven. Do not fetch or install extension code automatically; local repo policy remains authoritative. See the roadmap; plugin implementation and runtime reception are `NOT_RUN` until proven.
