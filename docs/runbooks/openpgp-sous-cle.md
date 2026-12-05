@@ -19,6 +19,17 @@ Il **déplace** la sous-clé : après `save`, `~/.gnupg` ne garde qu'un talon po
 Pour l'avoir sur deux cartes : écrire la première **sans enregistrer** (la copie locale reste), puis
 la seconde **en enregistrant**. La sauvegarde de l'étape 1 est la seule voie de retour.
 
+## 0. Sonde lecture seule : où vit la sous-clé de `pass`
+
+```bash
+just yubikey-pass-key-readonly   # JSON sans identifiant ni numéro de série ; code 0 = ON_CARD_ONLY
+```
+
+États : `SOFTWARE_ONLY` (aujourd'hui, code 3), `ON_CARD_AND_SOFTWARE_COPY` (après l'étape 3, avant `save`),
+`ON_CARD_ONLY` (talon `ssb>` après l'étape 4), `NO_ENCRYPTION_SUBKEY`, `UNKNOWN`, `TOOL_MISSING`.
+Elle ne lit que `gpg --list-secret-keys` (ni PIN, ni déchiffrement) et reste `NO-GO` : seule l'étape 5
+prouve chaque carte seule. Contrat hors ligne : `just yubikey-pass-key-test`.
+
 ## 1. Sauvegarde testée (avant toute écriture)
 
 ```bash

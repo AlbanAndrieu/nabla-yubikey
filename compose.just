@@ -12,6 +12,14 @@ yubikey-gpg-agent-test:
     python3 -m py_compile scripts/workstation/inspect-gpg-agent-readonly.py tests/test_yubikey_gpg_agent_readonly.py
     env -u YUBIKEY_PRIMARY_SERIAL -u YUBIKEY_BACKUP_SERIAL python3 -m unittest discover -s tests -p 'test_yubikey_gpg_agent_readonly.py' -v
 
+# Where the `pass` encryption subkey lives (roadmap lot 0). gpg key listing only.
+yubikey-pass-key-test:
+    python3 -m py_compile scripts/workstation/inspect-pass-gpg-key-readonly.py tests/test_pass_gpg_key_readonly.py
+    env -u YUBIKEY_PRIMARY_SERIAL -u YUBIKEY_BACKUP_SERIAL python3 -m unittest discover -s tests -p 'test_pass_gpg_key_readonly.py' -v
+
+yubikey-pass-key-readonly:
+    python3 scripts/workstation/inspect-pass-gpg-key-readonly.py
+
 yubikey-gpg-agent-readonly:
     python3 scripts/workstation/inspect-gpg-agent-readonly.py
 
