@@ -3,7 +3,7 @@
 
 Reads only `gpg --with-colons --list-secret-keys <id>` (key listing: no PIN, no
 card access, no decryption, no agent autostart). The key id comes from
-PASS_GPG_ID or the first line of ~/.password-store/.gpg-id. Neither the id nor
+PASS_GPG_ID or the first non-comment line of ~/.password-store/.gpg-id. Neither the id nor
 any card serial is printed.
 """
 from __future__ import annotations
@@ -49,10 +49,14 @@ def key_id() -> str | None:
     if env:
         return env
     try:
-        first = ID_FILE.read_text().splitlines()[0].strip()
-    except (OSError, IndexError, UnicodeError):
+        lines = ID_FILE.read_text().splitlines()
+    except (OSError, UnicodeError):
         return None
-    return first or None
+    for line in lines:  # like pass: skip blank lines and comments
+        line = line.strip()
+        if line and not line.startswith("#"):
+            return line
+    return None
 
 
 def probe(ident: str | None) -> dict:

@@ -87,5 +87,45 @@ class PassKeyClassification(unittest.TestCase):
             self.assertEqual(mod.main(), 3)
 
 
+class KeyIdAndExitCodes(unittest.TestCase):
+    def _id_file(self, text):
+        import tempfile
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        path = Path(d.name) / ".gpg-id"
+        if text is not None:
+            path.write_text(text)
+        return path
+
+    def test_key_id_env_wins_then_file_skips_blanks_and_comments(self):
+        path = self._id_file("\n# main key\n  ABCD  \nEFGH\n")
+        with patch.object(mod, "ID_FILE", path):
+            with patch.dict(mod.os.environ, {"PASS_GPG_ID": " ENVID "}):
+                self.assertEqual(mod.key_id(), "ENVID")
+            with patch.dict(mod.os.environ, {"PASS_GPG_ID": ""}):
+                self.assertEqual(mod.key_id(), "ABCD")
+
+    def test_key_id_missing_or_empty_file_is_none(self):
+        for text in (None, "", "\n# only a comment\n"):
+            with self.subTest(text=text), \
+                 patch.object(mod, "ID_FILE", self._id_file(text)), \
+                 patch.dict(mod.os.environ, {"PASS_GPG_ID": ""}):
+                self.assertIsNone(mod.key_id())
+
+    def test_mixed_and_unknown_states_exit_3_and_arguments_exit_2(self):
+        for text in (SEC + SOFT + CARD, ""):
+            with self.subTest(text=text), \
+                 patch.object(mod, "key_id", return_value="ABCD"), \
+                 patch.object(mod.shutil, "which", return_value="/usr/bin/gpg"), \
+                 patch.object(mod.subprocess, "run",
+                              return_value=subprocess.CompletedProcess([], 0, text, "")), \
+                 patch.object(mod.sys, "argv", ["x"]), redirect_stdout(io.StringIO()):
+                self.assertEqual(mod.main(), 3)
+        with patch.object(mod.sys, "argv", ["x", "--foo"]), \
+             patch.object(mod.subprocess, "run") as run:
+            self.assertEqual(mod.main(), 2)
+            run.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
