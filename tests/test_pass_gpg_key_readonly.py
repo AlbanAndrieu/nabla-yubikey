@@ -1,4 +1,4 @@
-"""Hermetic contract of the `pass` key location probe; never runs a real gpg."""
+"""Contrat hermétique du diagnostic pass : aucun appel réel à GnuPG."""
 from __future__ import annotations
 
 import importlib.util
@@ -28,7 +28,10 @@ class PassKeyClassification(unittest.TestCase):
         cases = {
             SEC + SOFT: ("SOFTWARE_ONLY", 0, 1),
             SEC + CARD: ("ON_CARD_ONLY", 1, 0),
-            SEC + STUB: ("ON_CARD_ONLY", 1, 0),
+            SEC + STUB: ("UNKNOWN", 0, 0),
+            SEC + CARD + STUB: ("UNKNOWN", 1, 0),
+            SEC + CARD + SEC: ("UNKNOWN", 1, 0),
+            SEC + SOFT.replace(":+:", "::"): ("UNKNOWN", 0, 0),
             SEC + SOFT + CARD: ("ON_CARD_AND_SOFTWARE_COPY", 1, 1),
             SEC + EXPIRED + SIGN_ONLY: ("NO_ENCRYPTION_SUBKEY", 0, 0),
             "": ("NO_ENCRYPTION_SUBKEY", 0, 0),
@@ -36,7 +39,8 @@ class PassKeyClassification(unittest.TestCase):
         for text, (state, card, soft) in cases.items():
             with self.subTest(text=text):
                 self.assertEqual(mod.classify(text),
-                                 {"state": state, "card_stubs": card, "software_subkeys": soft})
+                                 {"state": state, "card_stubs": card, "software_subkeys": soft,
+                                  "unknown_subkeys": int(text in (SEC + STUB, SEC + CARD + STUB, SEC + SOFT.replace(":+:", "::")))})
 
     def test_probe_uses_listing_only_and_never_a_flag_like_id(self):
         fake = subprocess.CompletedProcess([], 0, SEC + CARD, "")
@@ -44,7 +48,7 @@ class PassKeyClassification(unittest.TestCase):
              patch.object(mod.subprocess, "run", return_value=fake) as run:
             self.assertEqual(mod.probe("ABCD")["state"], "ON_CARD_ONLY")
             self.assertEqual(run.call_args.args[0], [
-                "gpg", "--batch", "--no-tty", "--with-colons", "--list-secret-keys", "ABCD"])
+                "gpg", "--batch", "--no-tty", "--no-autostart", "--with-colons", "--list-secret-keys", "ABCD"])
             self.assertEqual(run.call_args.kwargs["stdin"], subprocess.DEVNULL)
             run.reset_mock()
             self.assertEqual(mod.probe("--export-secret-keys")["state"], "UNKNOWN")
@@ -98,22 +102,29 @@ class KeyIdAndExitCodes(unittest.TestCase):
         return path
 
     def test_key_id_env_wins_then_file_skips_blanks_and_comments(self):
-        path = self._id_file("\n# main key\n  ABCD  \nEFGH\n")
+        path = self._id_file("\n# clé principale\n  ABCD  \n")
         with patch.object(mod, "ID_FILE", path):
-            with patch.dict(mod.os.environ, {"PASS_GPG_ID": " ENVID "}):
+            with patch.dict(mod.os.environ, {"PASS_GPG_ID": " ENVID "}, clear=True):
                 self.assertEqual(mod.key_id(), "ENVID")
-            with patch.dict(mod.os.environ, {"PASS_GPG_ID": ""}):
+            with patch.dict(mod.os.environ, {"PASS_GPG_ID": ""}, clear=True):
                 self.assertEqual(mod.key_id(), "ABCD")
 
+    def test_configuration_pass_personnalisee_non_resolue(self):
+        path = self._id_file("ABCD\n")
+        for variable in ("PASSWORD_STORE_DIR", "PASSWORD_STORE_GPG_KEY"):
+            with self.subTest(variable=variable), patch.object(mod, "ID_FILE", path), \
+                 patch.dict(mod.os.environ, {"PASS_GPG_ID": "", variable: "custom"}, clear=True):
+                self.assertIsNone(mod.key_id())
+
     def test_key_id_missing_or_empty_file_is_none(self):
-        for text in (None, "", "\n# only a comment\n"):
+        for text in (None, "", "\n# commentaire seul\n", "ABCD\nEFGH\n"):
             with self.subTest(text=text), \
                  patch.object(mod, "ID_FILE", self._id_file(text)), \
-                 patch.dict(mod.os.environ, {"PASS_GPG_ID": ""}):
+                 patch.dict(mod.os.environ, {"PASS_GPG_ID": ""}, clear=True):
                 self.assertIsNone(mod.key_id())
 
     def test_mixed_and_unknown_states_exit_3_and_arguments_exit_2(self):
-        for text in (SEC + SOFT + CARD, ""):
+        for text in (SEC + SOFT + CARD, SEC + STUB, SEC + CARD + STUB, ""):
             with self.subTest(text=text), \
                  patch.object(mod, "key_id", return_value="ABCD"), \
                  patch.object(mod.shutil, "which", return_value="/usr/bin/gpg"), \
