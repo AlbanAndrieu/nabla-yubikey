@@ -27,6 +27,8 @@ def classify(colons: str) -> dict:
         f = line.split(":")
         if f[0] == "sec":
             primary += 1
+            if len(f) > 1 and f[1] in ("r", "e", "d", "i"):
+                unknown += 1  # clé primaire inutilisable : jamais ON_CARD_ONLY
         if f[0] != "ssb" or len(f) < 15:
             continue
         if f[1] in ("r", "e", "d", "i"):  # révoquée, expirée, désactivée, invalide

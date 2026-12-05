@@ -42,6 +42,14 @@ class PassKeyClassification(unittest.TestCase):
                                  {"state": state, "card_stubs": card, "software_subkeys": soft,
                                   "unknown_subkeys": int(text in (SEC + STUB, SEC + CARD + STUB, SEC + SOFT.replace(":+:", "::")))})
 
+    def test_unusable_primary_key_is_never_on_card_only(self):
+        for state in ("r", "e", "d", "i"):
+            with self.subTest(state=state):
+                sec = SEC.replace("sec:u:", f"sec:{state}:")
+                result = mod.classify(sec + CARD)
+                self.assertEqual(result["state"], "UNKNOWN")
+                self.assertEqual(result["unknown_subkeys"], 1)
+
     def test_probe_uses_listing_only_and_never_a_flag_like_id(self):
         fake = subprocess.CompletedProcess([], 0, SEC + CARD, "")
         with patch.object(mod.shutil, "which", return_value="/usr/bin/gpg"), \
