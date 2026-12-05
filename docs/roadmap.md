@@ -53,6 +53,7 @@
 | P1 | 6 — compatibilité | Parité du `just --list`, chemins/imports, statuts/codes sortie 0/2 et wrappers Compose | **Fait (01/11)** : 87 recettes Compose sous les mêmes noms dans `compose.just`, 29 recettes `*-test` OK ; numéros de série via l'environnement |
 | P1 | 7 — cutover GitOps | Marquer les anciens scripts Compose comme dépréciés, transférer les liens de runbook, puis supprimer seulement les doublons sans consommateurs | **Fait** : [nabla-compose#317](https://github.com/AlbanAndrieu/nabla-compose/pull/317) fusionnée le 01/11 |
 | P2 | 8 — intégration dans Compose | Évaluer `security/nabla-yubikey` piné, sans submodule automatique ni données runtime | **Différé** jusqu'à release/commit testé |
+| P2 | PT-01 — intégration pass-triage | Profil commun ([moteur principal](https://github.com/AlbanAndrieu/nabla-openclaw/blob/master/scripts/coder/devbox-pass-triage.py) ; [contrat d'extensions et déploiement](https://github.com/AlbanAndrieu/nabla-openclaw/pull/57)) ; extension uniquement pour règles et preuves offline spécifiques à YubiKey si nécessaire, sans aucun accès matériel ou secret implicite | **NOT_RUN** : parité `just test` et tests de refus, compte rendu commun au SHA exact, réception matérielle distincte par le propriétaire |
 
 ## Paire de YubiKey (à faire)
 
