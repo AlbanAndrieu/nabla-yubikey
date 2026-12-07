@@ -94,3 +94,7 @@ git grep -n -E 'yubikey-|age-escrow|sops' -- justfile scripts tests docs
 **DONE extraction :** `nabla-yubikey` détient les commandes client et les runbooks opérationnels ; `nabla-compose` garde exclusivement les interfaces serveur/stockage et wrappers transitoires explicites, puis retire les doublons après revue ; aucun secret dans Git et PRA de récupération attesté sur copies indépendantes.
 
 Références : [plan de migration](migration.md) ; [ADR de séparation Compose](https://github.com/AlbanAndrieu/nabla-compose/blob/master/docs/adr/adr-repository-split-workstation-yubikey-20261030.md).
+
+## CRYPTO-01 / H13 — signatures et transport
+- Diagnostic SSH-FIDO2 : offre hybride locale distincte de signature PQC et négociation ; les clés FIDO2 Ed25519/ECDSA restent classiques. Inventaire public local chez [Workstation](https://github.com/AlbanAndrieu/ansible-workstation/pull/57) ; inventorier GitHub keys/CA, OpenPGP, PIV, age/SOPS par métadonnées non secrètes et usage dans le CBOM privé [H13](https://github.com/AlbanAndrieu/nabla-compose/pull/542).
+- Préparer migration hybride ML-DSA après compatibilité firmware/client/serveur, conserver deux clés de secours et contrôle humain ; aucune mutation/révocation de carte ni restauration sans recette opérateur. Runtime NOT_RUN.
