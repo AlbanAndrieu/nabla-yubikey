@@ -63,6 +63,16 @@ class SshFido2Contracts(unittest.TestCase):
         self.assertEqual(module.identity_order(None), "UNKNOWN")
         self.assertEqual(module.forward_agent(None), "UNKNOWN")
 
+    def test_pqc_offer_is_not_signature_attestation(self):
+        self.assertEqual(module.pqc_kex_offer(None), "UNKNOWN")
+        self.assertEqual(module.pqc_kex_offer({"kexalgorithms": ["curve25519-sha256"]}),
+                         "CLASSICAL_OR_UNKNOWN")
+        self.assertEqual(module.pqc_kex_offer({"kexalgorithms": ["mlkem768x25519-sha256,curve25519-sha256"]}),
+                         "HYBRID_CONFIGURED")
+        report = snapshot_with()
+        self.assertFalse(report["pqc_negotiation_verified"])
+        self.assertFalse(report["pqc_fido_signature_verified"])
+
     def test_identity_order(self):
         self.assertEqual(module.identity_order({"identityfile": ["a_sk", "b"]}), "SK_FIRST")
         self.assertEqual(module.identity_order({"identityfile": ["b", "a_sk"]}), "SK_NOT_FIRST")

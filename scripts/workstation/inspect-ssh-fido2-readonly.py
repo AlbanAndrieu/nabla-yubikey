@@ -172,6 +172,19 @@ def assess(report: dict) -> list[str]:
     return blocking
 
 
+def pqc_kex_offer(options: dict[str, list[str]] | None) -> str:
+    """Configured client offer only, not a handshake or a PQ signature."""
+    if options is None or len(options.get("kexalgorithms", [])) != 1:
+        return "UNKNOWN"
+    algorithms = set(options["kexalgorithms"][0].split(","))
+    if not algorithms or "" in algorithms:
+        return "UNKNOWN"
+    hybrid = {"mlkem768x25519-sha256", "sntrup761x25519-sha512",
+              "sntrup761x25519-sha512@openssh.com", "mlkem768nistp256-sha256",
+              "mlkem1024nistp384-sha384"}
+    return "HYBRID_CONFIGURED" if algorithms & hybrid else "CLASSICAL_OR_UNKNOWN"
+
+
 def snapshot() -> dict:
     github_options = ssh_config(GIT_HOST)
     servers = {host: ssh_config(host) for host in SERVER_HOSTS}
@@ -183,6 +196,10 @@ def snapshot() -> dict:
         "server_agent_forwarding": {host: forward_agent(opts) for host, opts in servers.items()},
         "agent_askpass": askpass_state(session_environment(), agent_environment()),
         "commit_signing": commit_signing_state(),
+        "pqc_kex_offer": {GIT_HOST: pqc_kex_offer(github_options),
+                          **{host: pqc_kex_offer(opts) for host, opts in servers.items()}},
+        "pqc_negotiation_verified": False,
+        "pqc_fido_signature_verified": False,
         "ssh_fido_login_verified": False,
         "hardware_mutation_authorized": False,
     }
