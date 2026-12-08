@@ -98,3 +98,7 @@ Références : [plan de migration](migration.md) ; [ADR de séparation Compose](
 ## CRYPTO-01 / H13 — signatures et transport
 - Diagnostic SSH-FIDO2 : offre hybride locale distincte de signature PQC et négociation ; les clés FIDO2 Ed25519/ECDSA restent classiques. Inventaire public local chez [Workstation](https://github.com/AlbanAndrieu/ansible-workstation/pull/57) ; inventorier GitHub keys/CA, OpenPGP, PIV, age/SOPS par métadonnées non secrètes et usage dans le CBOM privé [H13](https://github.com/AlbanAndrieu/nabla-compose/pull/542).
 - Préparer migration hybride ML-DSA après compatibilité firmware/client/serveur, conserver deux clés de secours et contrôle humain ; aucune mutation/révocation de carte ni restauration sans recette opérateur. Runtime NOT_RUN.
+
+## H13 / SAST-01 — sûreté du code client (08/12)
+
+P1 : appliquer le [contrat commun SARIF / pilote Compose #559](https://github.com/AlbanAndrieu/nabla-compose/pull/559) exclusivement aux scripts et fixtures synthétiques du clone isolé. Aucun accès à une carte, clé, PIN/PUK, GPG, NFS, identités age, coffre ou secrets, aucune modification matérielle. Garder `just test` et les preuves offline; toute remédiation doit fournir un test négatif et rescan, Draft uniquement. L2/L3, scanner réel/import et matériel NOT_RUN.
