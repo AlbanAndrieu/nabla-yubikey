@@ -1,6 +1,6 @@
 # Roadmap — extraction YubiKey / age / SOPS (30 octobre 2026)
 
-> Réconciliation mise à jour le 2026-12-07 (master fcfd78b ; CI master : aucune exécution ni statut observé, `gh run list` vide, statut combiné `pending` ; non vérifiée)
+> Réconciliation mise à jour le 2026-12-09 (master 31ea129 ; CI master : aucune exécution ni statut observé, `gh run list` vide, statut combiné `pending`, aucun `.github/workflows` dans le dépôt ; non vérifiée)
 
 > **Source de vérité cible :** `nabla-yubikey`. Cette roadmap suit uniquement le code client et les procédures matérielles. L'infrastructure NFS/ZFS et les exports appartiennent à `nabla-compose` ; les dépendances Ubuntu à `ansible-workstation`. Le dépôt public ne contient aucun secret. **Aucune opération sur la carte n'est autorisée par ce document.**
 
@@ -98,3 +98,9 @@ Références : [plan de migration](migration.md) ; [ADR de séparation Compose](
 ## CRYPTO-01 / H13 — signatures et transport
 - Diagnostic SSH-FIDO2 : offre hybride locale distincte de signature PQC et négociation ; les clés FIDO2 Ed25519/ECDSA restent classiques. Inventaire public local chez [Workstation](https://github.com/AlbanAndrieu/ansible-workstation/pull/57) ; inventorier GitHub keys/CA, OpenPGP, PIV, age/SOPS par métadonnées non secrètes et usage dans le CBOM privé [H13](https://github.com/AlbanAndrieu/nabla-compose/pull/542).
 - Préparer migration hybride ML-DSA après compatibilité firmware/client/serveur, conserver deux clés de secours et contrôle humain ; aucune mutation/révocation de carte ni restauration sans recette opérateur. Runtime NOT_RUN.
+
+## H13 / SAST-01 — sûreté du code client (08/12)
+
+P1 : appliquer le [contrat commun SARIF / pilote Compose #559](https://github.com/AlbanAndrieu/nabla-compose/pull/559) exclusivement aux scripts et fixtures synthétiques du clone isolé. Aucun accès à une carte, clé, PIN/PUK, GPG, NFS, identités age, coffre ou secrets, aucune modification matérielle. Garder `just test` et les preuves offline; toute remédiation doit fournir un test négatif et rescan, Draft uniquement. L2/L3, scanner réel/import et matériel NOT_RUN.
+
+Cible « Renovate du code source » : [OASIS SARIF 2.1.0 Errata 01](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) et [schéma officiel épinglé](https://github.com/oasis-tcs/sarif-spec/blob/1742a253eb654bf8a4ed7c60eaef7412b2c23553/sarif-2.1/schema/sarif-schema-2.1.0.json) privilégiés pour rapports SAST, baselines et fixes. P1 : `validate`/`baseline` du CLI central uniquement sur scripts et fixtures synthétiques, `absent` ≠ résolu. Fixes SARIF de règle puis IA locale autorisée, correctif limité aux fichiers suivis et lié au SHA, tests négatifs indépendants et rescan; Draft, aucun merge automatique. Ne lire ni carte, ni HOME, ni matériel, ni clés; aucune correction matérielle. Runtime NOT_RUN.
