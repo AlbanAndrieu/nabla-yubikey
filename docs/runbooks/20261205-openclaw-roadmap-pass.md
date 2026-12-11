@@ -5,3 +5,9 @@
 10 — OATH | RUNTIME | aucun secret TOTP commun aux deux clés | Inscrire les TOTP sur les deux YubiKey et décider du mot de passe OATH
 
 CI master | NOT_RUN | aucun workflow dans le dépôt (`.github/workflows` absent), `gh run list --commit fcfd78b` vide, statut combiné pending | Mainteneur : confirmer si une CI est attendue ; sinon la porte locale `just test` fait foi
+| 0 | RUNTIME | diagnostic `just yubikey-pass-key-readonly` CODED le 05/12 ; reste la sous-clé OpenPGP sur les deux cartes (`keytocard`), opération matérielle de l'opérateur | runbook [sous-clé OpenPGP](openpgp-sous-cle.md), après preuve de restauration sur la clé de secours |
+| 0b | RUNTIME | étapes 3, 5 à 10 de la liste « Paire de YubiKey » : enregistrements FIDO2, OATH, slot 2 à appui, rotation de mots de passe, toutes sur carte physique | opérateur, une clé branchée à la fois |
+| 3 | RUNTIME | seconde copie indépendante et restauration isolée age/SOPS non prouvées | restauration isolée par l'opérateur |
+| 4 | DÉCISION | restauration de l'escrow USB/NFS non testée : déchiffrement sur décision de l'opérateur ; USB LUKS verrouillée | `yubikey-escrow-usb-identity-check` après déverrouillage par l'opérateur |
+| 5 | DÉCISION | inventaire fait ; conseils KDF OpenPGP, NFC et OTP non appliqués | choix du propriétaire, puis sonde `applets-readonly` |
+| 8 | DÉCISION | intégration dans Compose différée jusqu'à une release testée | décision du propriétaire |
