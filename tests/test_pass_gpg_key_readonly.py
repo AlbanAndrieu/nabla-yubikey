@@ -131,6 +131,19 @@ class KeyIdAndExitCodes(unittest.TestCase):
                  patch.dict(mod.os.environ, {"PASS_GPG_ID": ""}, clear=True):
                 self.assertIsNone(mod.key_id())
 
+    def test_oversized_or_control_character_id_is_refused(self):
+        for text in ("A" * 5000 + "\n", "AB\x00CD\n", "AB\x1b[31mCD\n"):
+            with self.subTest(text=text[:8]), \
+                 patch.object(mod, "ID_FILE", self._id_file(text)), \
+                 patch.dict(mod.os.environ, {"PASS_GPG_ID": ""}, clear=True):
+                self.assertIsNone(mod.key_id())
+        with patch.dict(mod.os.environ, {"PASS_GPG_ID": "AB\x1bCD"}, clear=True):
+            self.assertIsNone(mod.key_id())
+        with patch.object(mod.shutil, "which", return_value="/usr/bin/gpg"), \
+             patch.object(mod.subprocess, "run") as run:
+            self.assertEqual(mod.probe("AB\nCD")["state"], "UNKNOWN")
+            run.assert_not_called()
+
     def test_mixed_and_unknown_states_exit_3_and_arguments_exit_2(self):
         for text in (SEC + SOFT + CARD, SEC + STUB, SEC + CARD + STUB, ""):
             with self.subTest(text=text), \

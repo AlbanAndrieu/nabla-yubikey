@@ -56,7 +56,18 @@ def classify(colons: str) -> dict:
     return {"state": state, "card_stubs": card, "software_subkeys": software, "unknown_subkeys": unknown}
 
 
+def valid_id(ident: str | None) -> str | None:
+    """Refuser un identifiant vide, trop long ou contenant un caractère de contrôle."""
+    if ident and len(ident) <= 256 and ident.isprintable() and not ident.startswith("-"):
+        return ident
+    return None
+
+
 def key_id() -> str | None:
+    return valid_id(_raw_key_id())
+
+
+def _raw_key_id() -> str | None:
     env = os.environ.get("PASS_GPG_ID", "").strip()
     if env:
         return env
@@ -75,7 +86,7 @@ def key_id() -> str | None:
 def probe(ident: str | None) -> dict:
     if not shutil.which("gpg"):
         return {"state": "TOOL_MISSING"}
-    if not ident or ident.startswith("-"):
+    if not valid_id(ident):
         return {"state": "UNKNOWN"}
     try:
         out = subprocess.run(
