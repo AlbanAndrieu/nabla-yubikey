@@ -61,7 +61,7 @@ Objectif : chacune des deux clés suffit seule. Les écritures matérielles rest
 
 1. [x] **KeePassXC — principale** : `keepassxc-cli db-info … --yubikey "2:<série>"` avec elle seule : **PASS le 31/10** (slot 2 déjà programmé avec le même secret).
 2. [x] **Copie NAS du coffre** (31/10) : remplacée par la version à la nouvelle phrase de passe (identique octet pour octet au coffre Dropbox), ouverte avec la principale : Argon2id 256 Mio, 176 entrées. La secondaire ouvre le même contenu (testée sur le coffre Dropbox).
-3. [ ] **Fichier clé** : copie sur l'USB d'escrow chiffrée LUKS (`keepassxc-escrow/`, 700/600) **faite le 01/11**, identique aux copies locale et NAS. **Seconde copie hors ligne le 01/11** : archive `age -p` (phrase de passe hors du coffre) sur une clé USB non chiffrée, relue avec `age -d … | tar -tvf -` (13 entrées : identité age, fichier clé, coffre, certificats de révocation GPG, clés SSH, codes de récupération) ; à régénérer après chaque changement du coffre ou d'une clé. 
+3. [ ] **Fichier clé** : copie sur l'USB d'escrow chiffrée LUKS (`keepassxc-escrow/`, 700/600) **faite le 01/11**, identique aux copies locale et NAS. **Seconde copie hors ligne le 01/11** : archive `age -p` (phrase de passe hors du coffre) sur une clé USB non chiffrée, relue avec `age -d … | tar -tvf -` (13 entrées : identité age, fichier clé, coffre, certificats de révocation GPG, clés SSH, codes de récupération) ; à régénérer après chaque changement du coffre ou d'une clé.
 
 > CODED par la passe du 30/11 : retrait de la copie NAS, commande pour opérateur : `rm /mnt/nas/sauvegardes/keepassxc-escrow/usb-keyfile` (à lancer sur la workstation, RUNTIME).
 Reste : attendre la décision du propriétaire pour supprimer la copie NAS rangée à côté du coffre.
