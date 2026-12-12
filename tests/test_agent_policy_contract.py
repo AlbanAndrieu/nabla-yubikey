@@ -29,6 +29,19 @@ class AgentPolicyContract(unittest.TestCase):
         self.assertLessEqual(len(doc.splitlines()), 16)
         self.assertTrue((ROOT / "docs/agent-pr-workflow.md").is_file())
 
+    def test_agent_skills_frontmatter(self):
+        # Le standard Agent Skills exige name = nom du dossier.
+        skills = sorted((ROOT / ".agents/skills").glob("*/SKILL.md"))
+        self.assertTrue(skills)
+        for skill in skills:
+            with self.subTest(skill=skill.parent.name):
+                head = skill.read_text(encoding="utf-8").split("---")[1]
+                self.assertIn(f"\nname: {skill.parent.name}\n", head)
+                self.assertIn("\ndescription: ", head)
+                self.assertNotIn("/home/coder", skill.read_text(encoding="utf-8"))
+        self.assertEqual((ROOT / ".claude/skills").resolve(),
+                         (ROOT / ".agents/skills").resolve())
+
 
 if __name__ == "__main__":
     unittest.main()
