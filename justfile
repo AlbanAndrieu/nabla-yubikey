@@ -38,6 +38,10 @@ parity-tests:
 dependencies-readonly:
     python3 scripts/workstation/inspect-yubikey-dependencies-readonly.py
 
+# Matrice de prérequis OS à proposer à ansible-workstation (PATH seulement, aucune installation).
+os-prerequisites-proposal:
+    python3 scripts/workstation/propose-os-prerequisites.py
+
 ssh-fido2-readonly:
     python3 scripts/workstation/inspect-ssh-fido2-readonly.py
 
