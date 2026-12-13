@@ -112,8 +112,8 @@ checkouts frères et des wrappers explicites pendant la transition.
   privilégié TrueNAS ou via le vieux template systemd.
 - Garder les anciennes recettes et points d'entrée jusqu'à parité
   attestée ; les erreurs de bord restent UNKNOWN et non DOWN.
-- Commits `[skip ci]`, tests locaux seulement, PRs Draft, jamais
-  de merge automatique.
+- Tests locaux puis CI requise, PRs Draft sans directive globale de skip CI,
+  jamais de merge automatique.
 
 ## Décision de cible confirmée le 30 octobre 2026
 
