@@ -82,6 +82,8 @@ récupération hors ligne démontrée; ancien slot 9A conservé jusqu'à décisi
 Le diagnostic n'effectue aucune correction automatique :
 
 ```bash
+bash scripts/workstation/diagnose-gpg-smartcard.sh --readonly   # préflight sans carte
+# Séance matérielle supervisée seulement (peut démarrer scdaemon) :
 bash scripts/workstation/diagnose-gpg-smartcard.sh --check
 ```
 
@@ -109,7 +111,7 @@ ni passthrough CCID. Cela **ne prouve pas** une panne GPG du serveur.
 Exécuter le mode hôte (aucun appel matériel) :
 
 ```bash
-bash scripts/workstation/diagnose-gpg-smartcard.sh --host-only
+bash scripts/workstation/diagnose-gpg-smartcard.sh --readonly
 ```
 
 Ne pas installer `ykman` ni activer `pcscd` sur TrueNAS uniquement

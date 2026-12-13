@@ -62,7 +62,7 @@ fixture age, attestation et SPKI vérifiés, PIV9A et OTP2 inchangés.
 Cela ne prouve pas l'accès à la carte. Préparer hors connexion :
 ```bash
 just yubikey-dependencies-readonly
-bash scripts/workstation/diagnose-gpg-smartcard.sh --host-only
+bash scripts/workstation/diagnose-gpg-smartcard.sh --readonly
 ```
 
 Une fois l'environnement de récupération garanti, utiliser une séance
@@ -76,7 +76,10 @@ un contrôle strictement sans effet : il exécute actuellement des
 commandes `SCD` et `gpg --card-status`, ce qui peut démarrer
 scdaemon et accéder au lecteur. Ne lancer `--check` que pendant
 une séance matérielle supervisée, après validation des sauvegardes.
-Pour le diagnostic sans contact, utiliser `--host-only`.
+Pour le diagnostic sans contact, utiliser `--readonly` (défaut du script ;
+`--host-only` en est l'alias) : aucun SCD, aucun `gpg --card-status`, aucun
+`ykman`, ni PIN, PUK ou mutation de slot. C'est le préflight unique des
+runbooks actifs.
 
 Pour faire évoluer le diagnostic sans utiliser de clé privée,
 `just yubikey-backup-openpgp-test` valide sept contrats hermétiques,
@@ -281,7 +284,7 @@ git pull --ff-only
 git rev-parse HEAD
 just yubikey-backup-openpgp-test
 just yubikey-dependencies-readonly
-bash scripts/workstation/diagnose-gpg-smartcard.sh --host-only
+bash scripts/workstation/diagnose-gpg-smartcard.sh --readonly
 # Puis, seulement avec la secondaire et une session terminal supervisée :
 just yubikey-backup-openpgp-probe
 ```
@@ -301,7 +304,7 @@ La workstation au commit
 `scdaemon=PROCESS_PRESENT_UNVERIFIED`,
 `pcscd=PROCESS_PRESENT_UNVERIFIED`,
 `agent_scdaemon=NOT_CONFIRMED`.
-Le diagnostic `diagnose-gpg-smartcard.sh --host-only` a confirmé
+Le diagnostic `diagnose-gpg-smartcard.sh --readonly` a confirmé
 `pcscd.service`, `pcscd.socket`, `gpg-agent` actifs et
 `disable-ccid` plus `pcsc-shared` présents dans la configuration,
 sans interroger la carte.

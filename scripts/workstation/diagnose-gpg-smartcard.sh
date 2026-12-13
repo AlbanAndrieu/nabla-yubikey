@@ -11,10 +11,17 @@ cyan="${NABLA_UI_BLUE}" reset="${NABLA_UI_RESET}"
 heading() { printf '\n%s🔐 %s%s\n' "${cyan}" "$1" "${reset}"; }
 warn() { printf '%s⚠️  %s%s\n' "${yellow}" "$1" "${reset}"; }
 ok() { printf '%s✅ %s%s\n' "${green}" "$1" "${reset}"; }
-case "${1:---check}" in
+# Chemin de préflight unique : --readonly (défaut). Sans SCD, sans
+# gpg --card-status, sans ykman, sans PIN/PUK ni écriture de slot.
+# --host-only reste un alias ; --check est un opt-in supervisé qui peut
+# démarrer scdaemon et accéder au lecteur.
+case "${1:---readonly}" in
+  --readonly|--host-only) host_only=true ;;
   --check) ;;
-  --host-only) host_only=true ;;
-  -h|--help) echo 'Usage: bash scripts/workstation/diagnose-gpg-smartcard.sh [--check|--host-only]'; exit 0 ;;
+  -h|--help) echo 'Usage: bash scripts/workstation/diagnose-gpg-smartcard.sh [--readonly|--host-only|--check]
+  --readonly   (défaut) préflight sans carte : aucun SCD, aucun gpg --card-status
+  --host-only  alias de --readonly
+  --check      séance matérielle supervisée : peut démarrer scdaemon'; exit 0 ;;
   *) echo 'Unknown option' >&2; exit 2 ;;
 esac
 heading 'Contexte GnuPG (sans secrets)'
@@ -47,7 +54,7 @@ if [[ -r "${cfg}" ]]; then
 else warn 'scdaemon.conf absent ou non lisible'; fi
 heading 'Mode de diagnostic'
 if "${host_only}"; then
-  ok 'Mode host-only : vérification GPG/PCSC sans carte';
+  ok 'Mode readonly : vérification GPG/PCSC sans carte';
 elif ! command -v ykman >/dev/null 2>&1 && ! { command -v lsusb >/dev/null 2>&1 && lsusb -d 1050: 2>/dev/null | grep -q '1050:'; }; then
   warn 'Aucune YubiKey détectée localement. Contrôle matériel ignoré (utiliser --host-only sur TrueNAS).'
   host_only=true
