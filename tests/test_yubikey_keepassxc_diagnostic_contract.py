@@ -548,6 +548,31 @@ class YubiKeyKeepassDiagnosticContract(unittest.TestCase):
                           "change-management-key", "--generate", "ykman otp"):
             self.assertNotIn(forbidden, body)
 
+    def test_gpg_smartcard_readonly_preflight_never_touches_card(self):
+        script = ROOT / "scripts/workstation/diagnose-gpg-smartcard.sh"
+        for args in ([], ["--readonly"], ["--host-only"]):
+            with self.subTest(args=args), tempfile.TemporaryDirectory() as tmp:
+                log = Path(tmp) / "calls.log"
+                for tool in ("gpg", "gpgconf", "gpg-connect-agent", "ykman",
+                             "pcsc_scan", "systemctl"):
+                    stub = Path(tmp) / tool
+                    stub.write_text(
+                        '#!/bin/sh\necho "%s $*" >> "%s"\n'
+                        'case "$1" in --version) echo gpg;; esac\n'
+                        "exit 0\n" % (tool, log))
+                    stub.chmod(0o755)
+                env = dict(os.environ, PATH=tmp + ":" + os.environ["PATH"],
+                           HOME=tmp, GNUPGHOME=tmp)
+                result = subprocess.run(["bash", str(script), *args], env=env,
+                                        capture_output=True, text=True,
+                                        timeout=60)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("Mode readonly", result.stdout)
+                calls = log.read_text() if log.exists() else ""
+                for forbidden in ("card-status", "gpg-connect-agent", "ykman",
+                                  "pcsc_scan", "SCD"):
+                    self.assertNotIn(forbidden, calls)
+
     def test_gpg_smartcard_triage_read_only(self):
         script = ROOT / "scripts/workstation/diagnose-gpg-smartcard.sh"
         subprocess.run(["bash", "-n", str(script)], check=True)
@@ -555,6 +580,7 @@ class YubiKeyKeepassDiagnosticContract(unittest.TestCase):
                                 capture_output=True, text=True, check=True)
         self.assertIn("--check", result.stdout)
         self.assertIn("--host-only", result.stdout)
+        self.assertIn("--readonly", result.stdout)
         self.assertIn("host_only=true", script.read_text())
         content = script.read_text()
         self.assertIn("gpg --card-status", content)
