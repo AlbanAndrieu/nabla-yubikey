@@ -11,3 +11,4 @@ CI master | NOT_RUN | aucun workflow dans le dépôt (`.github/workflows` absent
 | 4 | DÉCISION | restauration de l'escrow USB/NFS non testée : déchiffrement sur décision de l'opérateur ; USB LUKS verrouillée | `yubikey-escrow-usb-identity-check` après déverrouillage par l'opérateur |
 | 5 | DÉCISION | inventaire fait ; conseils KDF OpenPGP, NFC et OTP non appliqués | choix du propriétaire, puis sonde `applets-readonly` |
 | 8 | DÉCISION | intégration dans Compose différée jusqu'à une release testée | décision du propriétaire |
+| Maintenir un seul owner pour les diagnostics OTP2, | RUNTIME | part code faite : `tests/test_single_diagnostic_owner.py` (aucune CLI matérielle hors `scripts/workstation/`, recettes limitées à ce dossier, `check` sans écriture) ; reste la recette matérielle OTP2 | opérateur sur Workstation : `just yubikey-otp2-secondary-readonly` après approbation des lectures matériel |
