@@ -46,6 +46,10 @@ os-prerequisites-proposal:
 recovery-backup-attestation file:
     python3 scripts/workstation/verify-recovery-backup-attestation.py {{file}}
 
+# Valide hors ligne la déclaration de confiance PKI (ADR P1) ; aucune écriture matérielle.
+pki-trust-policy file:
+    python3 scripts/workstation/validate-pki-trust-policy.py {{file}}
+
 # Construit une entrée de catalogue de conformité expurgée (sans identité de carte) ; hors ligne, sans secret.
 compliance-catalog-entry file:
     python3 scripts/workstation/build-compliance-catalog-entry.py {{file}}
