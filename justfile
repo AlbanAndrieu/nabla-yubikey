@@ -42,6 +42,10 @@ dependencies-readonly:
 os-prerequisites-proposal:
     python3 scripts/workstation/propose-os-prerequisites.py
 
+# Évalue une attestation expurgée (booléens + date) de la sauvegarde indépendante ; hors ligne, sans secret.
+recovery-backup-attestation file:
+    python3 scripts/workstation/verify-recovery-backup-attestation.py {{file}}
+
 ssh-fido2-readonly:
     python3 scripts/workstation/inspect-ssh-fido2-readonly.py
 
