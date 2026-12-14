@@ -42,6 +42,22 @@ dependencies-readonly:
 os-prerequisites-proposal:
     python3 scripts/workstation/propose-os-prerequisites.py
 
+# Évalue une attestation expurgée (booléens + date) de la sauvegarde indépendante ; hors ligne, sans secret.
+recovery-backup-attestation file:
+    python3 scripts/workstation/verify-recovery-backup-attestation.py {{file}}
+
+# Valide hors ligne la déclaration de confiance PKI (ADR P1) ; aucune écriture matérielle.
+pki-trust-policy file:
+    python3 scripts/workstation/validate-pki-trust-policy.py {{file}}
+
+# Construit une entrée de catalogue de conformité expurgée (sans identité de carte) ; hors ligne, sans secret.
+compliance-catalog-entry file:
+    python3 scripts/workstation/build-compliance-catalog-entry.py {{file}}
+
+# Inventaire PIV 9A/9C/9D/9E et 82-95 en lecture seule (une YubiKey branchée, aucune donnée d'identité).
+piv-slots-readonly serial:
+    python3 scripts/workstation/inspect-yubikey-piv-slots-readonly.py --serial {{serial}}
+
 ssh-fido2-readonly:
     python3 scripts/workstation/inspect-ssh-fido2-readonly.py
 

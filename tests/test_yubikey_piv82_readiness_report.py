@@ -1,5 +1,8 @@
 """Fail-closed readiness tests: no PC/SC, PIN, network, or SOPS."""
 import importlib.util
+import json
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, main
@@ -56,6 +59,27 @@ class ReadinessContracts(TestCase):
         for unsafe in ("ykman ", "verify_pin(", "PivSession(", "sops --", "--generate"):
             self.assertNotIn(unsafe, source)
         self.assertIn('"status": "NO-GO"', source)
+
+    def test_cli_fails_closed_on_missing_evidence(self):
+        with TemporaryDirectory() as tmp:
+            proc = subprocess.run(
+                [sys.executable, str(SRC), "--f9", f"{tmp}/absent-f9",
+                 "--root", f"{tmp}/absent-root", "--json"],
+                capture_output=True, text=True, timeout=30,
+            )
+        self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["f9_trust"], "FAIL")
+        self.assertEqual(data["status"], "NO-GO")
+        self.assertFalse(data["hardware_mutation_authorized"])
+
+    def test_cli_requires_explicit_evidence_paths(self):
+        proc = subprocess.run([sys.executable, str(SRC)], capture_output=True, text=True, timeout=30)
+        self.assertNotEqual(proc.returncode, 0)
+
+    def test_no_import_time_main_block_before_main(self):
+        source = SRC.read_text()
+        self.assertEqual(source.count('if __name__ == "__main__"'), 1)
 
 
 if __name__ == "__main__":
