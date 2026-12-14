@@ -50,6 +50,10 @@ recovery-backup-attestation file:
 compliance-catalog-entry file:
     python3 scripts/workstation/build-compliance-catalog-entry.py {{file}}
 
+# Inventaire PIV 9A/9C/9D/9E et 82-95 en lecture seule (une YubiKey branchée, aucune donnée d'identité).
+piv-slots-readonly serial:
+    python3 scripts/workstation/inspect-yubikey-piv-slots-readonly.py --serial {{serial}}
+
 ssh-fido2-readonly:
     python3 scripts/workstation/inspect-ssh-fido2-readonly.py
 

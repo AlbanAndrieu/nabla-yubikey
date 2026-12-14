@@ -1,4 +1,4 @@
-> Réconciliation mise à jour le 2026-11-30 (master 914c565)
+> Réconciliation mise à jour le 2026-12-14 (master 31ea129) : P0 part code CODED (`just piv-slots-readonly`, tests hermétiques) ; recette matérielle NOT_RUN ; SAN/EKU, CRL/CDP et attestation restent à faire.
 # Roadmap — certificats YubiKey PIV avec HashiCorp Vault PKI
 
 Statut : **proposition, non déployée** (2026-11-02). Aucun certificat, slot, PIN/PUK ou secret n'est modifié par cette documentation.
