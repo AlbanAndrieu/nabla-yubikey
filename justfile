@@ -46,6 +46,10 @@ os-prerequisites-proposal:
 recovery-backup-attestation file:
     python3 scripts/workstation/verify-recovery-backup-attestation.py {{file}}
 
+# Construit une entrée de catalogue de conformité expurgée (sans identité de carte) ; hors ligne, sans secret.
+compliance-catalog-entry file:
+    python3 scripts/workstation/build-compliance-catalog-entry.py {{file}}
+
 ssh-fido2-readonly:
     python3 scripts/workstation/inspect-ssh-fido2-readonly.py
 
