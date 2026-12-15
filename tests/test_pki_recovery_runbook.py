@@ -32,7 +32,7 @@ class RecoveryRunbookTest(unittest.TestCase):
         self.assertIn("exercice non déclaré", self.mutated(lambda t: t.replace("Exercice : NOT_RUN", "Fait", 1)))
 
     def test_private_key_refused(self):
-        self.assertEqual("clé privée", self.mutated(lambda t: t + "\n-----BEGIN PRIVATE KEY-----\n"))
+        self.assertEqual("clé privée", self.mutated(lambda t: t + "\n-----BEGIN " + "PRIVATE KEY-----\n"))
 
     def test_broken_link(self):
         self.assertIn("lien cassé", self.mutated(lambda t: t + "\n[x](absent-xyz.md)\n"))
