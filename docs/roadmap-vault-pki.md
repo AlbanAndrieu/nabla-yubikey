@@ -1,4 +1,4 @@
-> Réconciliation mise à jour le 2026-12-14 (master 31ea129) : P1 part code CODED (ADR PROPOSED + `just pki-trust-policy`, tests hermétiques), ADR non approuvée et labo isolé NOT_RUN ; P0 part code CODED (`just piv-slots-readonly`, tests hermétiques) ; recette matérielle NOT_RUN ; SAN/EKU, CRL/CDP et attestation restent à faire.
+> Réconciliation mise à jour le 2026-12-15 (master 31ea129) : P2 part code CODED (`just pki-csr-chain`, vérif. hors ligne CSR/certificat/CA, tests avec clés jetables), génération sur carte, signature Vault et non-exportabilité NOT_RUN ; P1 part code CODED (ADR PROPOSED + `just pki-trust-policy`, tests hermétiques), ADR non approuvée et labo isolé NOT_RUN ; P0 part code CODED (`just piv-slots-readonly`, tests hermétiques) ; recette matérielle NOT_RUN ; SAN/EKU, CRL/CDP et attestation restent à faire.
 # Roadmap — certificats YubiKey PIV avec HashiCorp Vault PKI
 
 Statut : **proposition, non déployée** (2026-11-02). Aucun certificat, slot, PIN/PUK ou secret n'est modifié par cette documentation.
