@@ -424,3 +424,9 @@ yubikey-recovery-test:
     bash -n scripts/workstation/run-age-yubikey-pr274-readonly.sh
     env -u YUBIKEY_PRIMARY_SERIAL -u YUBIKEY_BACKUP_SERIAL python3 -m unittest discover -s tests -p 'test_yubikey_recovery_readonly.py' -v
     env -u YUBIKEY_PRIMARY_SERIAL -u YUBIKEY_BACKUP_SERIAL python3 -m unittest discover -s tests -p 'test_yubikey_pr274_readonly_runner.py' -v
+
+# Hors ligne : compare deux sorties enregistrées de
+# `diagnose-gpg-smartcard.sh --check` (une YubiKey branchée à la fois).
+# Attendu : GPG_CARD_PAIR_CONSISTENT ; aucune lecture matériel.
+yubikey-gpg-pair-compare primary backup:
+    python3 scripts/workstation/compare-gpg-diagnostic-runs.py {{primary}} {{backup}}
