@@ -22,6 +22,9 @@
 
 - [x] Créer `scripts/workstation/diagnose-gpg-smartcard.sh --check`, lecture seule, sortie colorée.
 - [ ] Comparer le résultat avec chacune des deux clés, une à la fois.
+      Part code (CODED) : enregistrer `diagnose-gpg-smartcard.sh --check` par clé,
+      puis `just yubikey-gpg-pair-compare <primaire.txt> <secours.txt>` ;
+      attendu `GPG_CARD_PAIR_CONSISTENT`. Recette matérielle NOT_RUN.
 
 Test de validation :
 

@@ -50,6 +50,18 @@ recovery-backup-attestation file:
 pki-trust-policy file:
     python3 scripts/workstation/validate-pki-trust-policy.py {{file}}
 
+# Vérifie hors ligne CSR -> certificat -> CA (P2 roadmap-vault-pki), PEM publics uniquement.
+pki-csr-chain csr cert ca:
+    python3 scripts/workstation/verify-piv-csr-cert-chain.py {{csr}} {{cert}} {{ca}}
+
+# Vérifie hors ligne le runbook de reprise PKI (P4 roadmap-vault-pki).
+pki-recovery-runbook:
+    python3 scripts/workstation/verify-pki-recovery-runbook.py
+
+# Alerte J-60/J-30/J-7 et refus après révocation (P3 roadmap-vault-pki) ; PEM publics, CA+CRL optionnels.
+pki-cert-lifecycle cert *extra:
+    python3 scripts/workstation/check-piv-cert-lifecycle.py {{cert}} {{extra}}
+
 # Construit une entrée de catalogue de conformité expurgée (sans identité de carte) ; hors ligne, sans secret.
 compliance-catalog-entry file:
     python3 scripts/workstation/build-compliance-catalog-entry.py {{file}}
