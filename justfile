@@ -54,6 +54,10 @@ pki-trust-policy file:
 pki-csr-chain csr cert ca:
     python3 scripts/workstation/verify-piv-csr-cert-chain.py {{csr}} {{cert}} {{ca}}
 
+# Vérifie hors ligne le runbook de reprise PKI (P4 roadmap-vault-pki).
+pki-recovery-runbook:
+    python3 scripts/workstation/verify-pki-recovery-runbook.py
+
 # Alerte J-60/J-30/J-7 et refus après révocation (P3 roadmap-vault-pki) ; PEM publics, CA+CRL optionnels.
 pki-cert-lifecycle cert *extra:
     python3 scripts/workstation/check-piv-cert-lifecycle.py {{cert}} {{extra}}
