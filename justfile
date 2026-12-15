@@ -54,6 +54,10 @@ pki-trust-policy file:
 pki-csr-chain csr cert ca:
     python3 scripts/workstation/verify-piv-csr-cert-chain.py {{csr}} {{cert}} {{ca}}
 
+# Alerte J-60/J-30/J-7 et refus après révocation (P3 roadmap-vault-pki) ; PEM publics, CA+CRL optionnels.
+pki-cert-lifecycle cert *extra:
+    python3 scripts/workstation/check-piv-cert-lifecycle.py {{cert}} {{extra}}
+
 # Construit une entrée de catalogue de conformité expurgée (sans identité de carte) ; hors ligne, sans secret.
 compliance-catalog-entry file:
     python3 scripts/workstation/build-compliance-catalog-entry.py {{file}}
