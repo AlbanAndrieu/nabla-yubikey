@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import importlib.util
+import io
+from contextlib import redirect_stdout
 import tempfile
 import unittest
 from pathlib import Path
@@ -36,8 +38,9 @@ class RecoveryRunbookTest(unittest.TestCase):
         self.assertIn("lien cassé", self.mutated(lambda t: t + "\n[x](absent-xyz.md)\n"))
 
     def test_main_exit_codes(self):
-        self.assertEqual(0, m.main(["x", str(RUNBOOK)]))
-        self.assertEqual(1, m.main(["x", "/nonexistent.md"]))
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(0, m.main(["x", str(RUNBOOK)]))
+            self.assertEqual(1, m.main(["x", "/nonexistent.md"]))
 
 
 if __name__ == "__main__":
