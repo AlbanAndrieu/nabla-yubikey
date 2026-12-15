@@ -24,6 +24,34 @@ case "${1:---readonly}" in
   --check      séance matérielle supervisée : peut démarrer scdaemon'; exit 0 ;;
   *) echo 'Unknown option' >&2; exit 2 ;;
 esac
+# Journaux nettoyés : jamais de ligne brute (séries, empreintes, chemins, IP).
+sanitize_log() {
+  sed -E \
+    -e 's#(/home|/Users)/[^[:space:]]+#<chemin>#g' \
+    -e 's#/run/user/[0-9]+#/run/user/<uid>#g' \
+    -e 's/[0-9A-Fa-f]{16,}/<hex>/g' \
+    -e 's/[0-9]{6,}/<num>/g' \
+    -e 's/[[:alnum:]._+-]+@[[:alnum:].-]+/<mail>/g' \
+    -e 's/([0-9]{1,3}\.){3}[0-9]{1,3}/<ip>/g' \
+    -e 's/^[A-Z][a-z]{2} [ 0-9]{2} [0-9:]{8} [^ ]+ //'
+}
+journal_summary() {
+  local label="$1"; shift
+  local raw errs
+  if ! command -v journalctl >/dev/null 2>&1; then
+    warn "${label} : journalctl absent"; return 0
+  fi
+  if ! raw="$(timeout 8 journalctl --no-pager -q -n 200 "$@" 2>/dev/null)" || [[ -z "${raw}" ]]; then
+    printf 'ℹ️ %s : journal vide ou illisible (pas une preuve de panne)\n' "${label}"; return 0
+  fi
+  errs="$(printf '%s\n' "${raw}" | grep -Ei 'error|fail|refused|timeout|no such device|denied|cannot' || true)"
+  if [[ -z "${errs}" ]]; then
+    ok "${label} : aucune erreur dans les 200 dernières lignes"
+  else
+    warn "${label} : $(printf '%s\n' "${errs}" | wc -l | tr -d ' ') ligne(s) d'erreur (5 dernières, nettoyées)"
+    printf '%s\n' "${errs}" | tail -n 5 | sanitize_log | sed 's/^/   | /'
+  fi
+}
 heading 'Contexte GnuPG (sans secrets)'
 for tool in gpg gpgconf gpg-connect-agent ykman systemctl; do
   if command -v "${tool}" >/dev/null; then ok "${tool} présent"; else warn "${tool} absent"; fi
@@ -41,6 +69,9 @@ if command -v systemctl >/dev/null; then
   printf 'gpg-agent user: '
   systemctl --user is-active gpg-agent.service 2>/dev/null || true
 fi
+heading 'Journaux pcscd et gpg-agent (lecture seule, nettoyés)'
+journal_summary 'Journal pcscd' -u pcscd.service -u pcscd.socket
+journal_summary 'Journal gpg-agent (utilisateur)' --user -u gpg-agent.service
 heading 'Configuration effective (noms de directives seulement)'
 cfg="${GNUPGHOME:-${HOME}/.gnupg}/scdaemon.conf"
 if [[ -r "${cfg}" ]]; then
@@ -130,7 +161,7 @@ if command -v lsusb >/dev/null 2>&1; then
     warn 'YubiKey USB 1050:0407 non confirmée'
   fi
 fi
-printf '%s\n' 'ℹ️ Journal pcscd vide : pas une preuve de panne ; aucun service redémarré.'
+printf '%s\n' 'ℹ️ Aucun service redémarré ; un journal vide n est pas une preuve de panne.'
 
 heading 'Conflits potentiels et état scdaemon'
 if command -v pgrep >/dev/null 2>&1; then
