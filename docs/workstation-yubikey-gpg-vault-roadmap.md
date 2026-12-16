@@ -42,6 +42,10 @@ Statut: CODED
 - [ ] Après sauvegarde de `scdaemon.conf`, tester sur poste une seule variable
       à la fois : sélection du lecteur, puis option CCID/PCSC. Ne jamais désactiver
       un service système utilisé par d'autres applications sans étude d'impact.
+      Part code (CODED) : `compare-gpg-card-transports.sh` isole une variable par profil
+      temporaire (`pcsc` = `disable-ccid`, `ccid` = vide, `pcsc-shared` seul en plus) et ne
+      touche jamais le `scdaemon.conf` réel (`tests/test_gpg_transport_one_variable.py`).
+      Sauvegarde et essai sur le poste réel NOT_RUN.
 - [ ] Définir un rollback local documenté et retester `gpg --card-status`.
 
 **Critère de fin :** la carte répond depuis GnuPG sur les deux YubiKeys;
