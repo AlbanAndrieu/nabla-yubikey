@@ -52,6 +52,16 @@ def evaluate(data: object, today: dt.date) -> str:
     return "RECOVERY_BACKUP_INDEPENDENT_ATTESTED"
 
 
+def unique_object(pairs: list[tuple[str, object]]) -> dict:
+    """Refuser tout champ répété sans publier sa valeur."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("DUPLICATE_FIELD")
+        result[key] = value
+    return result
+
+
 def main(argv: list[str] | None = None, today: dt.date | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     if len(args) != 1:
@@ -62,7 +72,7 @@ def main(argv: list[str] | None = None, today: dt.date | None = None) -> int:
     try:
         if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_BYTES:
             raise ValueError
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     except (OSError, ValueError):
         print("RECOVERY_BACKUP_NOT_INDEPENDENT:ATTESTATION_UNREADABLE")
         return 1

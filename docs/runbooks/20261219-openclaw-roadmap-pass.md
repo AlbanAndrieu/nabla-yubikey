@@ -70,3 +70,16 @@ Ils ne constituent pas une preuve que les deux clés fonctionnent.
 | --- | --- | --- | --- |
 | 0b — paire de YubiKey interchangeables | RUNTIME | NOT_RUN : les inscriptions FIDO2 par site, les coffres et les deux cartes sont inaccessibles ici ; aucune authentification réelle ni copie d'escrow vérifiée | Propriétaire : contrôler la liste des deux clés sur chaque site puis tester chacune seule selon `vaultwarden-webauthn.md` et `ssh-fido2.md` ; garder le secours existant avant toute suppression |
 | 0b — paire de YubiKey interchangeables | DÉCISION | La suppression du fichier clé NAS, l'appui OTP et les changements OATH exigent chacun une décision explicite, pas un automatisme de roadmap | Propriétaire : arbitrer les points 3, 8 et 10 de la section « Paire de YubiKey » dans `docs/roadmap.md` après preuve de secours indépendant |
+
+## Lot 3 — récupération age/SOPS
+
+Le validateur existant d'attestation indépendante acceptait deux champs
+JSON de même nom : un `true` final effaçait un `false` précédent. Le nouveau
+test a échoué avant correction (code 0 au lieu de 1). Le parseur refuse
+désormais tout doublon, avec erreur expurgée. Après correction : 9 tests
+PASS dans `test_recovery_backup_attestation.py`. Une attestation reste une
+déclaration humaine, jamais une preuve de restauration physique.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 3 — récupération age/SOPS | RUNTIME | Copies indépendantes USB/hors NAS et restauration réelle NOT_RUN : supports et secrets hors périmètre de la devbox | Propriétaire : prouver une restauration isolée depuis chaque support indépendant, puis fournir uniquement l'attestation expurgée booléens/date à `just recovery-backup-attestation <fichier.json>` selon `pki-recovery-vault-yubikey.md` ; ne publier aucun secret |
