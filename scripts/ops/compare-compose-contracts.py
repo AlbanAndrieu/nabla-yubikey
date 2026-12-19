@@ -57,7 +57,10 @@ def snapshot_fields(source: str) -> tuple[str, ...] | None:
         node for node in ast.walk(snapshots[0])
         if isinstance(node, ast.Return)
     ]
-    if len(returns) != 1 or not isinstance(returns[0].value, ast.Dict):
+    # Seul un retour final direct prouve un dictionnaire sur le chemin normal.
+    # Un retour imbriqué (fonction interne ou condition) ne suffit pas.
+    if (len(returns) != 1 or snapshots[0].body[-1] is not returns[0]
+            or not isinstance(returns[0].value, ast.Dict)):
         return None
     result = returns[0].value
     if any(not isinstance(key, ast.Constant) or not isinstance(key.value, str)
