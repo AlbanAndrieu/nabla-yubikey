@@ -48,7 +48,7 @@ contrat est l'amélioration cohérente de cette passe.
 Le moteur a ensuite sélectionné le lot 0 (P0) : permettre le déverrouillage
 Vaultwarden via `pass`, qui chiffre les mots de passe avec OpenPGP, avec
 chacune des deux YubiKey séparément. Le diagnostic existant a été relu et
-ses 12 tests hermétiques rejoués PASS (`test_pass_gpg_key_readonly.py`).
+ses 11 tests hermétiques rejoués PASS (`test_pass_gpg_key_readonly.py`).
 Aucun appel GnuPG réel : les appels sont simulés. Le code refuse les
 identifiants ambigus, distingue talon et référence carte, ne prouve ni
 présence physique ni restauration. Aucun nouveau correctif nécessaire
