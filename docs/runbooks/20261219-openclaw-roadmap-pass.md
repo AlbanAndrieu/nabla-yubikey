@@ -42,3 +42,18 @@ le contrat dans la PR Compose correspondante, sans mise à jour automatique.
 Matériel, NFS, secrets et déploiement : NOT_RUN, hors périmètre de la devbox.
 Pas d'optimisation de performance : aucun besoin mesuré ; la robustesse du
 contrat est l'amélioration cohérente de cette passe.
+
+## Lot 0 — preuve de code existant et réception séparée
+
+Le moteur a ensuite sélectionné le lot 0 (P0) : permettre le déverrouillage
+Vaultwarden via `pass`, qui chiffre les mots de passe avec OpenPGP, avec
+chacune des deux YubiKey séparément. Le diagnostic existant a été relu et
+ses 12 tests hermétiques rejoués PASS (`test_pass_gpg_key_readonly.py`).
+Aucun appel GnuPG réel : les appels sont simulés. Le code refuse les
+identifiants ambigus, distingue talon et référence carte, ne prouve ni
+présence physique ni restauration. Aucun nouveau correctif nécessaire
+observé dans ce périmètre.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 0 — déverrouillage Vaultwarden par YubiKey | RUNTIME | Réception NOT_RUN : aucune carte, aucun coffre ni accès GnuPG autorisé sur la devbox ; l'absence de `.gpg-id` n'a pas été recherchée et n'est pas une panne | Propriétaire sur Workstation après accord de lecture : `just yubikey-pass-key-readonly` ; puis preuves de sauvegarde restaurable et de fonctionnement de chaque carte seule selon `openpgp-sous-cle.md`, sans écriture matérielle implicite |
