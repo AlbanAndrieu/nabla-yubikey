@@ -83,3 +83,17 @@ déclaration humaine, jamais une preuve de restauration physique.
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
 | 3 — récupération age/SOPS | RUNTIME | Copies indépendantes USB/hors NAS et restauration réelle NOT_RUN : supports et secrets hors périmètre de la devbox | Propriétaire : prouver une restauration isolée depuis chaque support indépendant, puis fournir uniquement l'attestation expurgée booléens/date à `just recovery-backup-attestation <fichier.json>` selon `pki-recovery-vault-yubikey.md` ; ne publier aucun secret |
+
+## Lot 4 — escrow USB/NFS
+
+Contrats existants relus et rejoués hors ligne :
+`test_usb_identity_backup_nfs4_acl.py` (11 tests) et
+`test_yubikey_escrow_nfs_copy.py` (12 tests) PASS. Les fixtures simulent les
+permissions, l'absence/mauvaise cible NFS, le refus d'écrasement et les courses
+de publication. Aucun serveur NFS, SSH ou fichier chiffré réel consulté ;
+aucune copie persistante effectuée, seulement des fichiers synthétiques
+jetables. Aucun défaut supplémentaire reproduit dans ces contrôles.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 4 — escrow USB/NFS | RUNTIME | NOT_RUN : USB réelle, montage NFS, permissions effectives et restauration indisponibles ici ; les constats de novembre sont historiques | Propriétaire sur Workstation après accord de lecture : `just yubikey-escrow-usb-status`, puis `just yubikey-escrow-usb-identity-check` si support accessible ; contrôle du serveur avec le mainteneur Compose et restauration isolée séparée, aucune écriture implicite |
