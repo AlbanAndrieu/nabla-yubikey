@@ -57,3 +57,16 @@ observé dans ce périmètre.
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
 | 0 — déverrouillage Vaultwarden par YubiKey | RUNTIME | Réception NOT_RUN : aucune carte, aucun coffre ni accès GnuPG autorisé sur la devbox ; l'absence de `.gpg-id` n'a pas été recherchée et n'est pas une panne | Propriétaire sur Workstation après accord de lecture : `just yubikey-pass-key-readonly` ; puis preuves de sauvegarde restaurable et de fonctionnement de chaque carte seule selon `openpgp-sous-cle.md`, sans écriture matérielle implicite |
+
+## Lot 0b — interchangeabilité
+
+Le code existant de préparation des cinq volets de sauvegarde a été relu
+et `AGENT_EXECUTION_MODE=offline just yubikey-backup-five-test` rejoué :
+10 tests PASS. Les scénarios refusent le matériel si un prérequis hôte
+échoue, exigent une activation explicite et restent `NO-GO` / `NOT_VERIFIED`.
+Ils ne constituent pas une preuve que les deux clés fonctionnent.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 0b — paire de YubiKey interchangeables | RUNTIME | NOT_RUN : les inscriptions FIDO2 par site, les coffres et les deux cartes sont inaccessibles ici ; aucune authentification réelle ni copie d'escrow vérifiée | Propriétaire : contrôler la liste des deux clés sur chaque site puis tester chacune seule selon `vaultwarden-webauthn.md` et `ssh-fido2.md` ; garder le secours existant avant toute suppression |
+| 0b — paire de YubiKey interchangeables | DÉCISION | La suppression du fichier clé NAS, l'appui OTP et les changements OATH exigent chacun une décision explicite, pas un automatisme de roadmap | Propriétaire : arbitrer les points 3, 8 et 10 de la section « Paire de YubiKey » dans `docs/roadmap.md` après preuve de secours indépendant |
