@@ -95,6 +95,28 @@ class ComposeSchemaContracts(unittest.TestCase):
             old.close()
             new.close()
 
+    def test_nested_return_cannot_attest_the_snapshot_contract(self):
+        # Le dictionnaire d'une fonction interne n'est pas celui de snapshot().
+        nested = "def snapshot():\n    def helper():\n        return {" + ", ".join(
+            f"{key!r}: None" for key in FIELDS
+        ) + "}\n"
+        old = Sibling(script())
+        new = Sibling(nested)
+        try:
+            report = module.compare(old.root, new.root)
+            self.assertEqual(report["status"], "NO-GO")
+            self.assertFalse(report["fields_match"])
+            self.assertFalse(report["runtime_parity_verified"])
+        finally:
+            old.close()
+            new.close()
+
+    def test_conditional_return_without_fallback_fails_closed(self):
+        source = "def snapshot():\n    if condition:\n        return {" + ", ".join(
+            f"{key!r}: None" for key in FIELDS
+        ) + "}\n"
+        self.assertIsNone(module.snapshot_fields(source))
+
     def test_cli_status_and_assertion_are_separate(self):
         old = Sibling(script())
         try:

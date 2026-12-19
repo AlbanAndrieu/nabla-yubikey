@@ -64,6 +64,21 @@ class Attestation(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             self.assertEqual(m.main([str(Path("/nonexistent")), "x"], TODAY), 2)
 
+    def test_duplicate_boolean_cannot_hide_a_failed_attestation(self):
+        # Le dernier true ne doit pas effacer une preuve false contradictoire.
+        raw = json.dumps(OK).replace(
+            '"encrypted_copy_outside_nas": true',
+            '"encrypted_copy_outside_nas": false, "encrypted_copy_outside_nas": true',
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "contradiction.json"
+            path.write_text(raw)
+            output = io.StringIO()
+            with redirect_stdout(output):
+                code = m.main([str(path)], TODAY)
+            self.assertEqual(code, 1)
+            self.assertIn("ATTESTATION_UNREADABLE", output.getvalue())
+
     def test_source_has_no_hardware_or_network_calls(self):
         text = SOURCE.read_text(encoding="utf-8")
         for token in ("subprocess", "socket", "ykman", "gpg", "requests"):
