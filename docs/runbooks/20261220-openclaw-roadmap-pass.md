@@ -1,4 +1,4 @@
-# Passe roadmap du 20 décembre 2026 — lot 5
+# Passe roadmap du 20 décembre 2026 — lots 5 et 8
 
 ## Pourquoi
 
@@ -109,3 +109,32 @@ reproduit.
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
 | 4 — escrow USB/NFS | RUNTIME | NOT_RUN : USB, montage NFS réel, permissions effectives et restauration indisponibles sur la devbox | Propriétaire après accord de lecture sur Workstation : `just yubikey-escrow-usb-status`, puis `just yubikey-escrow-usb-identity-check` si support accessible ; contrôle serveur avec le mainteneur Compose, restauration isolée séparée, aucune écriture implicite |
+
+
+## Reprise : lot 8 — intégration dans Compose
+
+Objectif P2 (`docs/roadmap.md:55`) : comparer le contrat public avant de
+choisir une révision figée pour un consommateur Compose. Le comparateur
+statique annonçait `SCHEMA_MATCH` pour une coroutine (`async def`) ou un
+générateur (`yield`, `yield from`), alors que leur appel ne renvoie pas
+directement le dictionnaire annoncé. Trois faux accords reproduits avec
+fixtures synthétiques avant correction, puis refusés en `NO-GO` /
+`SNAPSHOT_SOURCE_UNREADABLE`. Aucun script inspecté n'est exécuté.
+
+Commande ciblée :
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_compose_contract_parity.py -v`.
+Avant : FAIL (trois sous-cas). Après : PASS (8 tests). `git diff --check` : PASS.
+Les accords de champs normaux restent acceptés ; `runtime_parity_verified`
+reste faux dans tous les cas. Le parcours conservateur de l'arbre syntaxique
+refuse aussi les `yield` imbriqués : pas de promesse de parité d'exécution.
+
+Consolidation : ligne du lot 8 actualisée ; correctif historique du 19/12
+conservé et distinct. Pas de nouveau comparateur, wrapper ou dépendance.
+Priorité aux réceptions P0 existantes avant intégration P2. Performance
+NOT_RUN : aucun problème mesuré, amélioration de robustesse uniquement ;
+coder reprendra une optimisation seulement sur lenteur reproduite.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 8 — intégration dans Compose | DÉCISION | Choix de la révision figée et du consommateur Compose non approuvé ; aucun submodule automatique autorisé | Propriétaire après revue de cette Draft : choisir le SHA testé et le consommateur ; mainteneur Compose pour la modification dans son dépôt |
+| 8 — intégration dans Compose | RUNTIME | NOT_RUN : checkout Compose de référence absent sur cette devbox ; le cutover historique a supprimé les anciennes copies, aucune parité réelle déduite des fixtures | Mainteneur Compose : fournir une référence locale revue contenant le contrat à comparer, puis `COMPOSE_ROOT=<checkout-revu> just compose-contract` ; `just parity-tests` seulement si la source historique attendue existe ; choisir le contrat du consommateur actuel séparément |

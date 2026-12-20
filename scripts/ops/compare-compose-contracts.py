@@ -53,6 +53,12 @@ def snapshot_fields(source: str) -> tuple[str, ...] | None:
     ]
     if len(snapshots) != 1:
         return None
+    # Une coroutine ou un générateur ne renvoie pas directement le dictionnaire.
+    if isinstance(snapshots[0], ast.AsyncFunctionDef) or any(
+        isinstance(node, (ast.Yield, ast.YieldFrom))
+        for node in ast.walk(snapshots[0])
+    ):
+        return None
     returns = [
         node for node in ast.walk(snapshots[0])
         if isinstance(node, ast.Return)
