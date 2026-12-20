@@ -54,3 +54,17 @@ Les arbitrages des autres lots restent dans le runbook du 19/12 ; aucun
 nouvel accord matériel n'est donné par cette PR. Responsable des
 réceptions : propriétaire, déclencheur : revue de la Draft et accord
 explicite sur Workstation.
+
+## Item suivant : lot 0 — déverrouillage Vaultwarden
+
+Objectif P0 : utiliser `pass` (chiffrement OpenPGP des mots de passe) pour
+Vaultwarden avec chaque carte seule. Diagnostic et tests existants relus ;
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p 'test_pass_gpg_key_readonly.py' -q` :
+11 tests PASS. Identifiants invalides, configurations multiples, références
+locales ambiguës et sorties sensibles sont refusés ou expurgés ; aucun
+appel réel GnuPG. Aucun défaut supplémentaire reproduit ; pas de nouveau
+code artificiel pour une réception externe.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 0 — déverrouillage Vaultwarden par YubiKey | RUNTIME | NOT_RUN : pas de carte, coffre ou accès GnuPG réel autorisé ici ; une référence locale ne prouve pas la présence physique ni la restauration | Propriétaire après accord de lecture sur Workstation : `just yubikey-pass-key-readonly`, puis preuves de sauvegarde restaurable et de fonctionnement des deux cartes seules selon `openpgp-sous-cle.md` ; aucune écriture implicite |
