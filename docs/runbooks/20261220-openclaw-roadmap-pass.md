@@ -157,3 +157,18 @@ migration revendiquée.
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
 | Maintenir un seul owner pour les diagnostics OTP2, | RUNTIME | NOT_RUN : intégration Ansible hors des dépôts autorisés, aucune inspection de son exécution | Mainteneur ansible-workstation : vérifier l'absence de diagnostics matériels dupliqués et l'adoption du dépôt dédié ; déclencheur : revue de la migration historique, sans mutation ni transfert de secret |
+
+
+## Item suivant : contrat PAM inter-dépôts
+
+Objectif P0 : ne pas modifier la configuration d'authentification PAM
+(Pluggable Authentication Modules) depuis le client YubiKey. Contrat et
+sources relus ; `AGENT_EXECUTION_MODE=offline python3 -m unittest discover
+-s tests -p test_pam_contract.py -v` : 4 tests PASS. Les cas négatifs de
+mutation sont détectés, `pam_fallback` reste `NOT_VERIFIED`. Aucun défaut
+supplémentaire reproduit, aucun accès à `/etc/pam.d` réel. La ligne de
+roadmap reprend cette preuve locale sans certifier le système externe.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| Contrat inter-dépôts pour PAM / dépendances YubiKe | RUNTIME | NOT_RUN : audit PAM Workstation et dépôt Ansible hors périmètre, aucune configuration système réelle consultée | Mainteneur ansible-workstation et propriétaire : audit PAM en lecture seule après accord explicite et preuve du secours d'authentification ; aucune activation PAM autorisée par ces tests |
