@@ -266,3 +266,17 @@ sonde ni optimisation sans mesure. Performance NOT_RUN, aucun besoin reproduit.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Intégrer les preuves autorisées au catalogue sécur | RUNTIME | NOT_RUN : déclaration réelle et service de catalogue hors périmètre | Propriétaire et mainteneur catalogue ; [fiche](../recettes/catalogue-conformite.md) |
+
+## Item suivant — P0 inventaire PKI
+
+Code et contrat relus : 6 tests `test_yubikey_piv_slots_readonly.py` PASS,
+24 slots couverts, refus de mauvaise identité et de commande d'écriture,
+absence des noms/empreintes synthétiques en sortie. Aucun accès réel ni
+défaut supplémentaire reproduit. La sortie brute comporte la série et ne
+doit pas être publiée. Fiche ajoutée, portée SAN/EKU et CRL explicitement
+non couverte ; les références de roadmap distinguent inventaire et revue PKI.
+Aucune nouvelle sonde ni extension aux données identifiantes.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P0 | RUNTIME | NOT_RUN : cartes et revue PKI privées indisponibles sur devbox | Propriétaire après accord PIV ; [fiche](../recettes/pki-p0-inventaire.md) |

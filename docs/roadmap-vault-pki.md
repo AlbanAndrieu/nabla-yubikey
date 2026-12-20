@@ -21,7 +21,7 @@ flowchart TD
 
 | Priorité | Travail | Validation / Done |
 | --- | --- | --- |
-| P0 | Inventaire **read-only** des slots PIV 9A/9C/9D/9E et 82–95, des certificats présents, issuer, SAN/EKU, serial, validité, CRL/CDP et attestation ; aucune donnée sensible committée | Rapport anonymisé par clé, distinction `certificat présent` / `clé possible` / `inconnu`, tests hermétiques |
+| P0 | Inventaire **read-only** des slots PIV 9A/9C/9D/9E et 82–95, des certificats présents, issuer, SAN/EKU, serial, validité, CRL/CDP et attestation ; aucune donnée sensible committée | Rapport anonymisé par clé, distinction `certificat présent` / `clé possible` / `inconnu`, tests hermétiques ; **20/12 : 6 tests PASS hors ligne** ; [fiche de réception](recettes/pki-p0-inventaire.md), matériel NOT_RUN. SAN/EKU, CRL/CDP et attestation restent hors couverture de la sonde expurgée |
 | P1 | ADR de confiance PKI : Root CA hors ligne, CA intermédiaire Vault, politiques de noms/EKU, rôles de signature, TTL, endpoints CA/CRL, sauvegarde/reprise, ACL et audit | ADR approuvée, CA et CRL validées **en labo isolé**, aucun déploiement de confiance implicite |
 | P2 | Prototype `ykman`/PKCS#11 : clé générée **sur la clé** ; CSR ; `pki/sign/<role>` ; import du seul certificat public, avec confirmation explicite | Tests avec clé de test uniquement, chaîne X.509 et non-exportabilité vérifiées |
 | P3 | Automatisation d'alertes J-60/J-30/J-7, renouvellement contrôlé, révocation et publication CRL ; inventaire sans identifiants personnels publics | Scénarios expiration, perte et refus après révocation testés ; audit corrélé |
