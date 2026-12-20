@@ -42,13 +42,18 @@ def build(data: object, today: dt.date) -> tuple[str, dict | None]:
     for name in BOOLEANS:
         if not isinstance(data[name], bool):
             return f"NOT_BOOLEAN:{name}", None
-    if data["form_factor"] not in FORM_FACTORS:
+    if not isinstance(data["form_factor"], str) or data["form_factor"] not in FORM_FACTORS:
         return "FORM_FACTOR_NOT_ALLOWED", None
     fw = data["firmware_major"]
     if isinstance(fw, bool) or not isinstance(fw, int) or not 1 <= fw <= 9:
         return "FIRMWARE_MAJOR_INVALID", None
+    value = data["checked_on"]
+    if not isinstance(value, str):
+        return "DATE_INVALID", None
     try:
-        stamp = dt.date.fromisoformat(str(data["checked_on"]))
+        stamp = dt.date.fromisoformat(value)
+        if value != stamp.isoformat():
+            raise ValueError("DATE_INVALID")
     except ValueError:
         return "DATE_INVALID", None
     if stamp > today:
@@ -60,6 +65,16 @@ def build(data: object, today: dt.date) -> tuple[str, dict | None]:
     return "OK", entry
 
 
+def unique_object(pairs: list[tuple[str, object]]) -> dict:
+    """Refuser les déclarations contradictoires sans recopier leur contenu."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("DUPLICATE_FIELD")
+        result[key] = value
+    return result
+
+
 def main(argv: list[str] | None = None, today: dt.date | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     if len(args) != 1:
@@ -69,7 +84,7 @@ def main(argv: list[str] | None = None, today: dt.date | None = None) -> int:
     try:
         if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_BYTES:
             raise ValueError
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     except (OSError, ValueError):
         print("COMPLIANCE_ENTRY_REFUSED:INPUT_UNREADABLE")
         return 1

@@ -48,7 +48,7 @@ inventaire PIV ne démontre pas que le slot 0x82 est vide.
 
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
-| 5 — protocole matériel | RUNTIME | NOT_RUN : aucune YubiKey ou lecture matérielle autorisée sur la devbox | Propriétaire sur Workstation, après accord de lecture : `just applets-readonly` successivement avec chaque clé seule. Vérifier `status` dans le JSON, le code 0 signifie seulement rapport émis. Pour PIV, `just piv-slots-readonly <série-locale>` après accord explicite ; ne pas publier série ou sortie brute. Suivre le runbook d'inventaire et la procédure PIV82 existante pour confirmer séparément l'état de 0x82, sans écrire sur la carte |
+| 5 — protocole matériel | RUNTIME | NOT_RUN : aucune YubiKey ou lecture matérielle autorisée sur la devbox | Propriétaire sur Workstation, après accord de lecture : `just applets-readonly` successivement avec chaque clé seule. Vérifier `status` dans le JSON, le code 0 signifie seulement rapport émis. Pour PIV, `just piv-slots-readonly <série-locale>` après accord explicite ; ne pas publier série ou sortie brute. Suivre le runbook d'inventaire et la procédure PIV82 existante pour confirmer séparément l'état de 0x82, sans écrire sur la carte ; [fiche de réception](../recettes/lot-5-protocole-materiel.md) (`docs/recettes/lot-5-protocole-materiel.md`) |
 
 Les arbitrages des autres lots restent dans le runbook du 19/12 ; aucun
 nouvel accord matériel n'est donné par cette PR. Responsable des
@@ -67,7 +67,7 @@ code artificiel pour une réception externe.
 
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
-| 0 — déverrouillage Vaultwarden par YubiKey | RUNTIME | NOT_RUN : pas de carte, coffre ou accès GnuPG réel autorisé ici ; une référence locale ne prouve pas la présence physique ni la restauration | Propriétaire après accord de lecture sur Workstation : `just yubikey-pass-key-readonly`, puis preuves de sauvegarde restaurable et de fonctionnement des deux cartes seules selon `openpgp-sous-cle.md` ; aucune écriture implicite |
+| 0 — déverrouillage Vaultwarden par YubiKey | RUNTIME | NOT_RUN : pas de carte, coffre ou accès GnuPG réel autorisé ici ; une référence locale ne prouve pas la présence physique ni la restauration | Propriétaire après accord de lecture sur Workstation : `just yubikey-pass-key-readonly`, puis preuves de sauvegarde restaurable et de fonctionnement des deux cartes seules selon `openpgp-sous-cle.md` ; aucune écriture implicite ; [fiche de réception](../recettes/lot-0-vaultwarden.md) (`docs/recettes/lot-0-vaultwarden.md`) |
 
 ## Item suivant : lot 0b — interchangeabilité
 
@@ -79,7 +79,7 @@ interchangeabilité réelle déduite des fixtures.
 
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
-| 0b — paire de YubiKey interchangeables | RUNTIME | NOT_RUN : inscriptions FIDO2, authentifications, coffres et cartes hors périmètre de la devbox | Propriétaire : contrôler la liste des deux clés par site puis chacune seule selon `vaultwarden-webauthn.md` et `ssh-fido2.md` ; conserver les secours avant toute suppression |
+| 0b — paire de YubiKey interchangeables | RUNTIME | NOT_RUN : inscriptions FIDO2, authentifications, coffres et cartes hors périmètre de la devbox | Propriétaire : contrôler la liste des deux clés par site puis chacune seule selon `vaultwarden-webauthn.md` et `ssh-fido2.md` ; conserver les secours avant toute suppression ; [fiche de réception](../recettes/lot-0b-interchangeabilite.md) (`docs/recettes/lot-0b-interchangeabilite.md`) |
 | 0b — paire de YubiKey interchangeables | DÉCISION | Suppression de copie NAS, OTP et OATH exigent des accords distincts | Propriétaire : arbitrer les points 3, 8 et 10 de « Paire de YubiKey » après preuve de secours indépendant ; aucune mutation implicite |
 
 ## Item suivant : lot 3 — récupération age/SOPS
@@ -93,7 +93,7 @@ déclaration humaine, pas une preuve autonome de restauration.
 
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
-| 3 — récupération age/SOPS | RUNTIME | NOT_RUN : supports USB/hors NAS et secrets indisponibles ici, restauration réelle non exécutée | Propriétaire : restauration isolée depuis chaque support indépendant, puis `just recovery-backup-attestation <fichier.json>` avec booléens/date expurgés selon `pki-recovery-vault-yubikey.md` ; ne publier aucun secret |
+| 3 — récupération age/SOPS | RUNTIME | NOT_RUN : supports USB/hors NAS et secrets indisponibles ici, restauration réelle non exécutée | Propriétaire : restauration isolée depuis chaque support indépendant, puis `just recovery-backup-attestation <fichier.json>` avec booléens/date expurgés selon `pki-recovery-vault-yubikey.md` ; ne publier aucun secret ; [fiche de réception](../recettes/lot-3-recuperation-age-sops.md) (`docs/recettes/lot-3-recuperation-age-sops.md`) |
 
 ## Item suivant : lot 4 — escrow USB/NFS
 
@@ -108,7 +108,7 @@ reproduit.
 
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
-| 4 — escrow USB/NFS | RUNTIME | NOT_RUN : USB, montage NFS réel, permissions effectives et restauration indisponibles sur la devbox | Propriétaire après accord de lecture sur Workstation : `just yubikey-escrow-usb-status`, puis `just yubikey-escrow-usb-identity-check` si support accessible ; contrôle serveur avec le mainteneur Compose, restauration isolée séparée, aucune écriture implicite |
+| 4 — escrow USB/NFS | RUNTIME | NOT_RUN : USB, montage NFS réel, permissions effectives et restauration indisponibles sur la devbox | Propriétaire après accord de lecture sur Workstation : `just yubikey-escrow-usb-status`, puis `just yubikey-escrow-usb-identity-check` si support accessible ; contrôle serveur avec le mainteneur Compose, restauration isolée séparée, aucune écriture implicite ; [fiche de réception](../recettes/lot-4-escrow-usb-nfs.md) (`docs/recettes/lot-4-escrow-usb-nfs.md`) |
 
 
 ## Reprise : lot 8 — intégration dans Compose
@@ -137,7 +137,7 @@ coder reprendra une optimisation seulement sur lenteur reproduite.
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
 | 8 — intégration dans Compose | DÉCISION | Choix de la révision figée et du consommateur Compose non approuvé ; aucun submodule automatique autorisé | Propriétaire après revue de cette Draft : choisir le SHA testé et le consommateur ; mainteneur Compose pour la modification dans son dépôt |
-| 8 — intégration dans Compose | RUNTIME | NOT_RUN : checkout Compose de référence absent sur cette devbox ; le cutover historique a supprimé les anciennes copies, aucune parité réelle déduite des fixtures | Mainteneur Compose : fournir une référence locale revue contenant le contrat à comparer, puis `COMPOSE_ROOT=<checkout-revu> just compose-contract` ; `just parity-tests` seulement si la source historique attendue existe ; choisir le contrat du consommateur actuel séparément |
+| 8 — intégration dans Compose | RUNTIME | NOT_RUN : checkout Compose de référence absent sur cette devbox ; le cutover historique a supprimé les anciennes copies, aucune parité réelle déduite des fixtures | Mainteneur Compose : fournir une référence locale revue contenant le contrat à comparer, puis `COMPOSE_ROOT=<checkout-revu> just compose-contract` ; `just parity-tests` seulement si la source historique attendue existe ; choisir le contrat du consommateur actuel séparément ; [fiche de réception](../recettes/lot-8-contrat-compose.md) (`docs/recettes/lot-8-contrat-compose.md`) |
 
 
 ## Item suivant : responsable unique des diagnostics
@@ -156,7 +156,7 @@ migration revendiquée.
 
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
-| Maintenir un seul owner pour les diagnostics OTP2, | RUNTIME | NOT_RUN : intégration Ansible hors des dépôts autorisés, aucune inspection de son exécution | Mainteneur ansible-workstation : vérifier l'absence de diagnostics matériels dupliqués et l'adoption du dépôt dédié ; déclencheur : revue de la migration historique, sans mutation ni transfert de secret |
+| Maintenir un seul owner pour les diagnostics OTP2, | RUNTIME | NOT_RUN : intégration Ansible hors des dépôts autorisés, aucune inspection de son exécution | Mainteneur ansible-workstation : vérifier l'absence de diagnostics matériels dupliqués et l'adoption du dépôt dédié ; déclencheur : revue de la migration historique, sans mutation ni transfert de secret ; [fiche de réception](../recettes/responsable-diagnostics.md) (`docs/recettes/responsable-diagnostics.md`) |
 
 
 ## Item suivant : contrat PAM inter-dépôts
@@ -171,7 +171,7 @@ roadmap reprend cette preuve locale sans certifier le système externe.
 
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
-| Contrat inter-dépôts pour PAM / dépendances YubiKe | RUNTIME | NOT_RUN : audit PAM Workstation et dépôt Ansible hors périmètre, aucune configuration système réelle consultée | Mainteneur ansible-workstation et propriétaire : audit PAM en lecture seule après accord explicite et preuve du secours d'authentification ; aucune activation PAM autorisée par ces tests |
+| Contrat inter-dépôts pour PAM / dépendances YubiKe | RUNTIME | NOT_RUN : audit PAM Workstation et dépôt Ansible hors périmètre, aucune configuration système réelle consultée | Mainteneur ansible-workstation et propriétaire : audit PAM en lecture seule après accord explicite et preuve du secours d'authentification ; aucune activation PAM autorisée par ces tests ; [fiche de réception](../recettes/contrat-pam.md) (`docs/recettes/contrat-pam.md`) |
 
 
 ## Item suivant : préflight GPG harmonisé
@@ -187,7 +187,7 @@ matériel distinct, non autorisé par cette passe.
 
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
-| Harmoniser les commandes de préflight YubiKey dans | RUNTIME | NOT_RUN : configuration GPG/PCSC de la Workstation non accessible ici ; tests de commandes simulées uniquement | Propriétaire après accord de lecture hôte : `bash scripts/workstation/diagnose-gpg-smartcard.sh --readonly` ; ne pas publier la sortie brute, aucun `--check` ni accès carte implicite |
+| Harmoniser les commandes de préflight YubiKey dans | RUNTIME | NOT_RUN : configuration GPG/PCSC de la Workstation non accessible ici ; tests de commandes simulées uniquement | Propriétaire après accord de lecture hôte : `bash scripts/workstation/diagnose-gpg-smartcard.sh --readonly` ; ne pas publier la sortie brute, aucun `--check` ni accès carte implicite ; [fiche de réception](../recettes/preflight-gpg.md) (`docs/recettes/preflight-gpg.md`) |
 
 
 ## Item suivant : prérequis OS pour Ansible
@@ -203,3 +203,80 @@ La roadmap distingue désormais cette revérification de l'adoption externe.
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
 | Proposer à Ansible la liste minimale de prérequis  | DÉCISION | Adoption et versions non approuvées dans ansible-workstation, dépôt hors périmètre | Mainteneur ansible-workstation après revue de la matrice : choisir les versions et leur installation dans son propre dépôt ; propriétaire sur Workstation : `just os-prerequisites-proposal` après accord de lecture, aucune installation automatique |
+
+## Passe de réception — fiches structurées
+
+Cette passe part de master `48ef13a` (PR #25 fusionnée) : les correctifs de
+compteurs et de contrat Compose ci-dessus sont historiques, pas de nouvelles
+réalisations. Le contrôle prioritaire RECETTES signalait neuf lignes RUNTIME
+sans fiche ; les neuf restent utiles, aucune n'est ACCEPTED.
+
+- Statuts/preuves : neuf fiches avec préconditions, responsable, commandes,
+  critères et reçu NOT_RUN ; [index de réception](../roadmap-recettage.md)
+  relié en tête de roadmap. Aucun diagnostic hôte lancé.
+- Doublons/obsolètes : runbooks existants référencés plutôt que copiés ;
+  accords de mutation séparés des lectures et authentifications.
+- Priorités : lots 0, 0b, 3, 4 et contrats P0 avant inventaire P1 et Compose P2.
+- Contrat documentaire : trois tests initialement FAIL (fiches, index et lien
+  absents), puis PASS après ajout ; liens locaux et neuf correspondances vérifiés.
+- Performance NOT_RUN : item documentaire, aucune lenteur reproduite ni
+  optimisation utile ; coder reprendra seulement sur mesure d'un défaut.
+
+Les réceptions restent au responsable de chaque fiche, après revue et accord
+explicite ; les décisions de mutation des tableaux précédents sont inchangées.
+
+## Item suivant — sauvegarde indépendante
+
+P1, roadmap Workstation : le validateur convertissait un entier JSON en date
+et acceptait dates compactes ou ISO par semaine. Trois faux accords reproduits
+avec `python3 -m unittest discover -s tests -p test_recovery_backup_attestation.py -q` ;
+après contrôle du type chaîne et de la forme calendaire canonique, 10 tests PASS.
+Aucun secret ni restauration réelle consulté. Fiche supplémentaire indexée ;
+lot 3 référencé sans recopier sa procédure. Priorité aux preuves de secours P0.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Définir sauvegarde indépendante des artefacts de r | RUNTIME | NOT_RUN : supports indépendants et phrase de secours non accessibles sur la devbox | Propriétaire après accord de restauration ; [fiche](../recettes/sauvegarde-independante.md) (`docs/recettes/sauvegarde-independante.md`) |
+
+## Item suivant — décision PIV82
+
+P2, roadmap Workstation : préparation relue et 7 tests de
+`test_yubikey_piv82_readiness_report.py` PASS hors ligne. Même avec une chaîne
+F9 simulée valide, `status=NO-GO`, `piv82=NOT_VERIFIED` et
+`hardware_mutation_authorized=false` sont conservés. Aucun défaut reproduit,
+aucune génération ajoutée ni essai carte. La mutation requiert une décision
+matérielle distincte après preuves des sauvegardes ; ce n'est pas une recette
+réalisable par coder. Pas de refactoring artificiel sur ce rapport court.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Débloquer éventuellement PIV82 après les gates et | DÉCISION (matériel) | Génération 0x82 non approuvée et preuves matérielles non reçues ; tests locaux seulement | Propriétaire : conserver NO-GO ; décision séparée après restauration indépendante et preuve de slot, jamais d'autorisation implicite |
+
+## Item suivant — catalogue de conformité
+
+P2 : trois exceptions sur facteur de forme structuré et quatre faux accords
+(dates ambiguës ou doublon contradictoire) reproduits. Contrôle du type,
+date canonique et refus de doublons ajoutés sans nouvelle dépendance.
+`python3 -m unittest discover -s tests -p test_compliance_catalog_entry.py -q` :
+avant FAIL (4 échecs, 3 erreurs), après PASS (9 tests). Les déclarations valides
+et booléens faux gardent leur sens ; aucune preuve matérielle inférée.
+Roadmap et index consolidés, fiche sans identité de carte ; pas de nouvelle
+sonde ni optimisation sans mesure. Performance NOT_RUN, aucun besoin reproduit.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Intégrer les preuves autorisées au catalogue sécur | RUNTIME | NOT_RUN : déclaration réelle et service de catalogue hors périmètre | Propriétaire et mainteneur catalogue ; [fiche](../recettes/catalogue-conformite.md) (`docs/recettes/catalogue-conformite.md`) |
+
+## Item suivant — P0 inventaire PKI
+
+Code et contrat relus : 6 tests `test_yubikey_piv_slots_readonly.py` PASS,
+24 slots couverts, refus de mauvaise identité et de commande d'écriture,
+absence des noms/empreintes synthétiques en sortie. Aucun accès réel ni
+défaut supplémentaire reproduit. La sortie brute comporte la série et ne
+doit pas être publiée. Fiche ajoutée, portée SAN/EKU et CRL explicitement
+non couverte ; les références de roadmap distinguent inventaire et revue PKI.
+Aucune nouvelle sonde ni extension aux données identifiantes.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P0 | RUNTIME | NOT_RUN : cartes et revue PKI privées indisponibles sur devbox | Propriétaire après accord PIV ; [fiche](../recettes/pki-p0-inventaire.md) (`docs/recettes/pki-p0-inventaire.md`) |
