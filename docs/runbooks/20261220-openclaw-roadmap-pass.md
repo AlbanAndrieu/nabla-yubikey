@@ -188,3 +188,18 @@ matériel distinct, non autorisé par cette passe.
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
 | Harmoniser les commandes de préflight YubiKey dans | RUNTIME | NOT_RUN : configuration GPG/PCSC de la Workstation non accessible ici ; tests de commandes simulées uniquement | Propriétaire après accord de lecture hôte : `bash scripts/workstation/diagnose-gpg-smartcard.sh --readonly` ; ne pas publier la sortie brute, aucun `--check` ni accès carte implicite |
+
+
+## Item suivant : prérequis OS pour Ansible
+
+Objectif P1 : proposer une matrice de paquets sans installation implicite.
+Collecteur et tests relus ; `AGENT_EXECUTION_MODE=offline python3 -m unittest
+discover -s tests -p test_os_prerequisites_proposal.py -v` : 7 tests PASS.
+Présence PATH seulement, aucun sous-processus, installation ou interrogation
+de version ; une commande trouvée reste `FOUND_UNVERIFIED`, statut `NO-GO`.
+Aucun défaut reproduit ; versions volontairement laissées au propriétaire OS.
+La roadmap distingue désormais cette revérification de l'adoption externe.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| Proposer à Ansible la liste minimale de prérequis  | DÉCISION | Adoption et versions non approuvées dans ansible-workstation, dépôt hors périmètre | Mainteneur ansible-workstation après revue de la matrice : choisir les versions et leur installation dans son propre dépôt ; propriétaire sur Workstation : `just os-prerequisites-proposal` après accord de lecture, aucune installation automatique |
