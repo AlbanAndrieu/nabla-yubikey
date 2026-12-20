@@ -94,3 +94,18 @@ déclaration humaine, pas une preuve autonome de restauration.
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
 | 3 — récupération age/SOPS | RUNTIME | NOT_RUN : supports USB/hors NAS et secrets indisponibles ici, restauration réelle non exécutée | Propriétaire : restauration isolée depuis chaque support indépendant, puis `just recovery-backup-attestation <fichier.json>` avec booléens/date expurgés selon `pki-recovery-vault-yubikey.md` ; ne publier aucun secret |
+
+## Item suivant : lot 4 — escrow USB/NFS
+
+Objectif P0 : contrôler les permissions et éviter l'écrasement des copies
+de secours. Contrats relus et rejoués avec `AGENT_EXECUTION_MODE=offline` :
+`python3 -m unittest discover -s tests -p 'test_usb_identity_backup_nfs4_acl.py' -q`
+(11 tests PASS) et `python3 -m unittest discover -s tests -p 'test_yubikey_escrow_nfs_copy.py' -q`
+(12 tests PASS). Les fixtures synthétiques couvrent refus d'écrasement,
+courses de publication, permissions et cible NFS incorrecte. Aucun accès
+SSH/NFS réel, aucune archive réelle consultée, aucun défaut supplémentaire
+reproduit.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 4 — escrow USB/NFS | RUNTIME | NOT_RUN : USB, montage NFS réel, permissions effectives et restauration indisponibles sur la devbox | Propriétaire après accord de lecture sur Workstation : `just yubikey-escrow-usb-status`, puis `just yubikey-escrow-usb-identity-check` si support accessible ; contrôle serveur avec le mainteneur Compose, restauration isolée séparée, aucune écriture implicite |
