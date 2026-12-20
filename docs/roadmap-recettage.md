@@ -21,6 +21,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P1 | [Sauvegarde indépendante](recettes/sauvegarde-independante.md) | Propriétaire et mainteneur Ansible | NOT_RUN |
 
+| P2 | [Catalogue de conformité](recettes/catalogue-conformite.md) | Propriétaire et mainteneur catalogue | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent

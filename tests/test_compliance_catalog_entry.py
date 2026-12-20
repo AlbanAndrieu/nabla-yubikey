@@ -58,6 +58,30 @@ class ComplianceEntry(unittest.TestCase):
         self.assertEqual(self.reason(OK | {"checked_on": "2027-01-01"}), "DATE_IN_FUTURE")
         self.assertEqual(self.reason(OK | {"checked_on": "2025-01-01"}), "ATTESTATION_STALE")
 
+    def test_structured_form_factor_refused_without_exception(self):
+        for value in ([], {}, ["usb-c"]):
+            with self.subTest(value=value):
+                self.assertEqual(self.reason(OK | {"form_factor": value}),
+                                 "FORM_FACTOR_NOT_ALLOWED")
+
+    def test_date_requires_calendar_string(self):
+        for value in (20261201, "20261201", "2026-W49-2"):
+            with self.subTest(value=value):
+                self.assertEqual(self.reason(OK | {"checked_on": value}), "DATE_INVALID")
+
+    def test_duplicate_field_refused_without_echo(self):
+        raw = json.dumps(OK).replace('"fido2_pin_set": true',
+                                    '"fido2_pin_set": false, "fido2_pin_set": true')
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "duplicate.json"
+            path.write_text(raw)
+            output = io.StringIO()
+            with redirect_stdout(output):
+                code = m.main([str(path)], TODAY)
+            self.assertEqual(code, 1)
+            self.assertEqual(output.getvalue().strip(),
+                             "COMPLIANCE_ENTRY_REFUSED:INPUT_UNREADABLE")
+
     def test_main_exit_codes_and_no_identity_in_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             good = Path(tmp) / "a.json"

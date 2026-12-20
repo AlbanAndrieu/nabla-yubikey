@@ -251,3 +251,18 @@ réalisable par coder. Pas de refactoring artificiel sur ce rapport court.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Débloquer éventuellement PIV82 après les gates et | DÉCISION (matériel) | Génération 0x82 non approuvée et preuves matérielles non reçues ; tests locaux seulement | Propriétaire : conserver NO-GO ; décision séparée après restauration indépendante et preuve de slot, jamais d'autorisation implicite |
+
+## Item suivant — catalogue de conformité
+
+P2 : trois exceptions sur facteur de forme structuré et quatre faux accords
+(dates ambiguës ou doublon contradictoire) reproduits. Contrôle du type,
+date canonique et refus de doublons ajoutés sans nouvelle dépendance.
+`python3 -m unittest discover -s tests -p test_compliance_catalog_entry.py -q` :
+avant FAIL (4 échecs, 3 erreurs), après PASS (9 tests). Les déclarations valides
+et booléens faux gardent leur sens ; aucune preuve matérielle inférée.
+Roadmap et index consolidés, fiche sans identité de carte ; pas de nouvelle
+sonde ni optimisation sans mesure. Performance NOT_RUN, aucun besoin reproduit.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Intégrer les preuves autorisées au catalogue sécur | RUNTIME | NOT_RUN : déclaration réelle et service de catalogue hors périmètre | Propriétaire et mainteneur catalogue ; [fiche](../recettes/catalogue-conformite.md) |
