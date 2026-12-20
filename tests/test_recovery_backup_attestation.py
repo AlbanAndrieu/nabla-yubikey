@@ -47,6 +47,11 @@ class Attestation(unittest.TestCase):
         self.assertIn("DATE_IN_FUTURE", self.verdict(OK | {"checked_on": "2027-01-01"}))
         self.assertIn("ATTESTATION_STALE", self.verdict(OK | {"checked_on": "2025-01-01"}))
 
+    def test_date_requires_explicit_iso_calendar_string(self):
+        for value in (20261201, "20261201", "2026-W49-2", None, True):
+            with self.subTest(value=value):
+                self.assertIn("DATE_INVALID", self.verdict(OK | {"checked_on": value}))
+
     def test_non_object_refused(self):
         self.assertIn("SCHEMA_INVALID", self.verdict([OK]))
 
