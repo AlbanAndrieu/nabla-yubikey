@@ -224,3 +224,16 @@ sans fiche ; les neuf restent utiles, aucune n'est ACCEPTED.
 
 Les réceptions restent au responsable de chaque fiche, après revue et accord
 explicite ; les décisions de mutation des tableaux précédents sont inchangées.
+
+## Item suivant — sauvegarde indépendante
+
+P1, roadmap Workstation : le validateur convertissait un entier JSON en date
+et acceptait dates compactes ou ISO par semaine. Trois faux accords reproduits
+avec `python3 -m unittest discover -s tests -p test_recovery_backup_attestation.py -q` ;
+après contrôle du type chaîne et de la forme calendaire canonique, 10 tests PASS.
+Aucun secret ni restauration réelle consulté. Fiche supplémentaire indexée ;
+lot 3 référencé sans recopier sa procédure. Priorité aux preuves de secours P0.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Définir sauvegarde indépendante des artefacts de r | RUNTIME | NOT_RUN : supports indépendants et phrase de secours non accessibles sur la devbox | Propriétaire après accord de restauration ; [fiche](../recettes/sauvegarde-independante.md) |

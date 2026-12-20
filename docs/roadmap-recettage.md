@@ -2,7 +2,7 @@
 
 [Roadmap principale](roadmap.md) · [Trace de passe](runbooks/20261220-openclaw-roadmap-pass.md)
 
-Neuf réceptions ouvertes, toutes **NOT_RUN**. Les fiches préparent le travail
+Réceptions ouvertes, toutes **NOT_RUN**. Les fiches préparent le travail
 sur Workstation : elles n'autorisent ni accès matériel automatique ni mutation.
 Le reçu doit viser le SHA exact testé, avec statuts expurgés uniquement.
 Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
@@ -18,6 +18,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 | P1 | [5 — protocole matériel](recettes/lot-5-protocole-materiel.md) | Propriétaire sur Workstation | NOT_RUN |
 | P1 | [Harmoniser les commandes de préflight YubiKey dans](recettes/preflight-gpg.md) | Propriétaire sur Workstation | NOT_RUN |
 | P2 | [8 — intégration dans Compose](recettes/lot-8-contrat-compose.md) | Mainteneur Compose | NOT_RUN |
+
+| P1 | [Sauvegarde indépendante](recettes/sauvegarde-independante.md) | Propriétaire et mainteneur Ansible | NOT_RUN |
 
 ## Décisions séparées
 

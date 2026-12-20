@@ -38,8 +38,14 @@ def evaluate(data: object, today: dt.date) -> str:
     for name in BOOLEANS:
         if not isinstance(data[name], bool):
             return f"RECOVERY_BACKUP_NOT_INDEPENDENT:NOT_BOOLEAN:{name}"
+    # Exiger une date calendaire explicite, sans coercition d'un nombre JSON.
+    value = data["checked_on"]
+    if not isinstance(value, str):
+        return "RECOVERY_BACKUP_NOT_INDEPENDENT:DATE_INVALID"
     try:
-        stamp = dt.date.fromisoformat(str(data["checked_on"]))
+        stamp = dt.date.fromisoformat(value)
+        if value != stamp.isoformat():
+            raise ValueError("DATE_INVALID")
     except ValueError:
         return "RECOVERY_BACKUP_NOT_INDEPENDENT:DATE_INVALID"
     if stamp > today:

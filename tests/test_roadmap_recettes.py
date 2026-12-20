@@ -12,7 +12,7 @@ class RoadmapRecettesTests(unittest.TestCase):
     def test_runtime_rows_have_existing_indexed_recettes(self):
         rows = [line for line in RUNBOOK.read_text().splitlines()
                 if "| RUNTIME |" in line]
-        self.assertEqual(len(rows), 9)
+        self.assertGreaterEqual(len(rows), 9)
         index_path = ROOT / "docs/roadmap-recettage.md"
         self.assertTrue(index_path.is_file(), "Index de réception absent")
         index = index_path.read_text()
@@ -32,7 +32,7 @@ class RoadmapRecettesTests(unittest.TestCase):
                 self.assertIn("Responsable", text)
                 self.assertIn("Déclencheur", text)
                 self.assertIn("SHA", text)
-        self.assertEqual(len(paths), 9, "Ne pas fusionner des réceptions distinctes")
+        self.assertEqual(len(paths), len(rows), "Ne pas fusionner des réceptions distinctes")
         self.assertEqual(paths, set((ROOT / "docs/recettes").glob("*.md")))
 
     def test_main_roadmap_links_index_near_top(self):
