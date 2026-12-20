@@ -1,0 +1,28 @@
+# Réceptions Workstation — nabla-yubikey
+
+[Roadmap principale](roadmap.md) · [Trace de passe](runbooks/20261220-openclaw-roadmap-pass.md)
+
+Neuf réceptions ouvertes, toutes **NOT_RUN**. Les fiches préparent le travail
+sur Workstation : elles n'autorisent ni accès matériel automatique ni mutation.
+Le reçu doit viser le SHA exact testé, avec statuts expurgés uniquement.
+Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
+
+| Priorité | Item / fiche | Responsable | État |
+| --- | --- | --- | --- |
+| P0 | [Contrat inter-dépôts pour PAM / dépendances YubiKe](recettes/contrat-pam.md) | Mainteneur ansible-workstation et propriétaire | NOT_RUN |
+| P0 | [0 — déverrouillage Vaultwarden par YubiKey](recettes/lot-0-vaultwarden.md) | Propriétaire sur Workstation | NOT_RUN |
+| P0 | [0b — paire de YubiKey interchangeables](recettes/lot-0b-interchangeabilite.md) | Propriétaire sur Workstation | NOT_RUN |
+| P0 | [3 — récupération age/SOPS](recettes/lot-3-recuperation-age-sops.md) | Propriétaire sur Workstation | NOT_RUN |
+| P0 | [4 — escrow USB/NFS](recettes/lot-4-escrow-usb-nfs.md) | Propriétaire sur Workstation et mainteneur Compose pour le serveur | NOT_RUN |
+| P0 | [Maintenir un seul owner pour les diagnostics OTP2,](recettes/responsable-diagnostics.md) | Mainteneur ansible-workstation | NOT_RUN |
+| P1 | [5 — protocole matériel](recettes/lot-5-protocole-materiel.md) | Propriétaire sur Workstation | NOT_RUN |
+| P1 | [Harmoniser les commandes de préflight YubiKey dans](recettes/preflight-gpg.md) | Propriétaire sur Workstation | NOT_RUN |
+| P2 | [8 — intégration dans Compose](recettes/lot-8-contrat-compose.md) | Mainteneur Compose | NOT_RUN |
+
+## Décisions séparées
+
+PIN/contact, restauration isolée, authentification et lectures hôte exigent
+les accords décrits par chaque fiche. Une inscription, suppression, rotation,
+modification PAM ou écriture PIV/OpenPGP n'est jamais autorisée par cet index.
+Choix du consommateur Compose et adoption OS : mainteneurs concernés et
+propriétaire, selon les tableaux du runbook. Aucun secret ni matériel exporté.
