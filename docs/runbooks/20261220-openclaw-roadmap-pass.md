@@ -237,3 +237,17 @@ lot 3 référencé sans recopier sa procédure. Priorité aux preuves de secours
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Définir sauvegarde indépendante des artefacts de r | RUNTIME | NOT_RUN : supports indépendants et phrase de secours non accessibles sur la devbox | Propriétaire après accord de restauration ; [fiche](../recettes/sauvegarde-independante.md) |
+
+## Item suivant — décision PIV82
+
+P2, roadmap Workstation : préparation relue et 7 tests de
+`test_yubikey_piv82_readiness_report.py` PASS hors ligne. Même avec une chaîne
+F9 simulée valide, `status=NO-GO`, `piv82=NOT_VERIFIED` et
+`hardware_mutation_authorized=false` sont conservés. Aucun défaut reproduit,
+aucune génération ajoutée ni essai carte. La mutation requiert une décision
+matérielle distincte après preuves des sauvegardes ; ce n'est pas une recette
+réalisable par coder. Pas de refactoring artificiel sur ce rapport court.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Débloquer éventuellement PIV82 après les gates et | DÉCISION (matériel) | Génération 0x82 non approuvée et preuves matérielles non reçues ; tests locaux seulement | Propriétaire : conserver NO-GO ; décision séparée après restauration indépendante et preuve de slot, jamais d'autorisation implicite |
