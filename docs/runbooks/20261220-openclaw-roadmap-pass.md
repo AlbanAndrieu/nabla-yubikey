@@ -172,3 +172,19 @@ roadmap reprend cette preuve locale sans certifier le système externe.
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
 | Contrat inter-dépôts pour PAM / dépendances YubiKe | RUNTIME | NOT_RUN : audit PAM Workstation et dépôt Ansible hors périmètre, aucune configuration système réelle consultée | Mainteneur ansible-workstation et propriétaire : audit PAM en lecture seule après accord explicite et preuve du secours d'authentification ; aucune activation PAM autorisée par ces tests |
+
+
+## Item suivant : préflight GPG harmonisé
+
+Objectif P1 : contrôle préalable en lecture seule, sans accès à la carte.
+Script, recette et runbook relus ; commande ciblée :
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_yubikey_keepassxc_diagnostic_contract.py -k gpg_smartcard -v` :
+2 tests PASS. Les modes défaut, `--readonly` et `--host-only` sont rejoués
+avec faux exécutables GPG/PCSC ; aucun appel carte (`SCD`, `card-status`,
+ykman, pcsc_scan). Pas de défaut reproduit ni nouveau code nécessaire.
+Le runbook actif utilise déjà `--readonly` ; `--check` reste un opt-in
+matériel distinct, non autorisé par cette passe.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| Harmoniser les commandes de préflight YubiKey dans | RUNTIME | NOT_RUN : configuration GPG/PCSC de la Workstation non accessible ici ; tests de commandes simulées uniquement | Propriétaire après accord de lecture hôte : `bash scripts/workstation/diagnose-gpg-smartcard.sh --readonly` ; ne pas publier la sortie brute, aucun `--check` ni accès carte implicite |
