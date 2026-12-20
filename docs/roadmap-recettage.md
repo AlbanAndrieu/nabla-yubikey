@@ -18,11 +18,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 | P1 | [5 — protocole matériel](recettes/lot-5-protocole-materiel.md) (`docs/recettes/lot-5-protocole-materiel.md`) | Propriétaire sur Workstation | NOT_RUN |
 | P1 | [Harmoniser les commandes de préflight YubiKey dans](recettes/preflight-gpg.md) (`docs/recettes/preflight-gpg.md`) | Propriétaire sur Workstation | NOT_RUN |
 | P2 | [8 — intégration dans Compose](recettes/lot-8-contrat-compose.md) (`docs/recettes/lot-8-contrat-compose.md`) | Mainteneur Compose | NOT_RUN |
-
 | P1 | [Sauvegarde indépendante](recettes/sauvegarde-independante.md) (`docs/recettes/sauvegarde-independante.md`) | Propriétaire et mainteneur Ansible | NOT_RUN |
-
 | P2 | [Catalogue de conformité](recettes/catalogue-conformite.md) (`docs/recettes/catalogue-conformite.md`) | Propriétaire et mainteneur catalogue | NOT_RUN |
-
 | P0 | [Inventaire PIV PKI](recettes/pki-p0-inventaire.md) (`docs/recettes/pki-p0-inventaire.md`) | Propriétaire | NOT_RUN |
 
 ## Décisions séparées
