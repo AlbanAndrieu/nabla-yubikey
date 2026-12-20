@@ -68,3 +68,16 @@ code artificiel pour une réception externe.
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
 | 0 — déverrouillage Vaultwarden par YubiKey | RUNTIME | NOT_RUN : pas de carte, coffre ou accès GnuPG réel autorisé ici ; une référence locale ne prouve pas la présence physique ni la restauration | Propriétaire après accord de lecture sur Workstation : `just yubikey-pass-key-readonly`, puis preuves de sauvegarde restaurable et de fonctionnement des deux cartes seules selon `openpgp-sous-cle.md` ; aucune écriture implicite |
+
+## Item suivant : lot 0b — interchangeabilité
+
+Objectif P0 : chacune des deux clés doit suffire seule. Contrats existants
+relus puis `AGENT_EXECUTION_MODE=offline just yubikey-backup-five-test` :
+10 tests PASS, cinq volets en `NO-GO` / `NOT_VERIFIED`, matériel simulé
+opt-in et bloqué sur défaut hôte. Aucun nouveau défaut reproduit, aucune
+interchangeabilité réelle déduite des fixtures.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 0b — paire de YubiKey interchangeables | RUNTIME | NOT_RUN : inscriptions FIDO2, authentifications, coffres et cartes hors périmètre de la devbox | Propriétaire : contrôler la liste des deux clés par site puis chacune seule selon `vaultwarden-webauthn.md` et `ssh-fido2.md` ; conserver les secours avant toute suppression |
+| 0b — paire de YubiKey interchangeables | DÉCISION | Suppression de copie NAS, OTP et OATH exigent des accords distincts | Propriétaire : arbitrer les points 3, 8 et 10 de « Paire de YubiKey » après preuve de secours indépendant ; aucune mutation implicite |
