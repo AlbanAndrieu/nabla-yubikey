@@ -138,3 +138,22 @@ coder reprendra une optimisation seulement sur lenteur reproduite.
 | --- | --- | --- | --- |
 | 8 — intégration dans Compose | DÉCISION | Choix de la révision figée et du consommateur Compose non approuvé ; aucun submodule automatique autorisé | Propriétaire après revue de cette Draft : choisir le SHA testé et le consommateur ; mainteneur Compose pour la modification dans son dépôt |
 | 8 — intégration dans Compose | RUNTIME | NOT_RUN : checkout Compose de référence absent sur cette devbox ; le cutover historique a supprimé les anciennes copies, aucune parité réelle déduite des fixtures | Mainteneur Compose : fournir une référence locale revue contenant le contrat à comparer, puis `COMPOSE_ROOT=<checkout-revu> just compose-contract` ; `just parity-tests` seulement si la source historique attendue existe ; choisir le contrat du consommateur actuel séparément |
+
+
+## Item suivant : responsable unique des diagnostics
+
+Objectif P0 (`docs/roadmap-workstation-yubikey.md`) : garder un seul dépôt
+responsable du client matériel, sans écriture automatique. Contrat existant
+relu et rejoué : `AGENT_EXECUTION_MODE=offline python3 -m unittest discover
+-s tests -p test_single_diagnostic_owner.py -v` : 4 tests PASS. Recettes,
+chemins et absence de commande matérielle hors du répertoire propriétaire
+contrôlés ; aucun défaut reproduit, aucun code artificiel ajouté.
+
+Réconciliation des annonces obsolètes « extraction non réalisée / PR #1
+Draft » : GitHub confirme #1 fusionnée le 02/11 et Compose #317 le 01/11.
+L'historique reste daté et renvoie à la roadmap active ; pas de nouvelle
+migration revendiquée.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| Maintenir un seul owner pour les diagnostics OTP2, | RUNTIME | NOT_RUN : intégration Ansible hors des dépôts autorisés, aucune inspection de son exécution | Mainteneur ansible-workstation : vérifier l'absence de diagnostics matériels dupliqués et l'adoption du dépôt dédié ; déclencheur : revue de la migration historique, sans mutation ni transfert de secret |

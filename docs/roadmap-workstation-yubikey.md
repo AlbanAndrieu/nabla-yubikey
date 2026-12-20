@@ -1,21 +1,18 @@
 # Roadmap nabla-compose — YubiKey et intégrations workstation
 
-> **Mise à jour d'autorité (30/10/2026) :** le dépôt [nabla-yubikey](https://github.com/AlbanAndrieu/nabla-yubikey) existe, sa PR #1 est Draft ; le lot des dépendances readonly y est importé. La cible des runbooks matériels/escrow est maintenant ce dépôt ; Compose garde temporairement les 84 recettes historiques jusqu'à parité des tests. Le tableau ci-dessous documente **l'état historique avant cutover**. Suivi opérationnel transversal : [roadmap OpenClaw/YubiKey](https://github.com/AlbanAndrieu/nabla-compose/blob/master/docs/roadmap-openclaw-yubikey-extraction-20261030.md).
-
-> **30 octobre — extraction non encore réalisée :** le dépôt
-> [`nabla-yubikey`](https://github.com/AlbanAndrieu/nabla-yubikey) existe ;
-> sa PR #1 reste **Draft** et ne contient qu'un premier lot de diagnostics
-> de dépendances. Les 84 recettes historiques Compose restent accessibles
-> jusqu'à validation de la parité. Ne transférer aucun secret, PIN, PIV,
-> archive age ni données SOPS. [Plan et ADR](migrations/workstation-yubikey-extraction-20261030.md).
-
-
+> **Réconciliation du 20/12/2026 :** document historique Compose, pas une seconde
+> file d'extraction. Le cutover [Compose #317](https://github.com/AlbanAndrieu/nabla-compose/pull/317)
+> est fusionné depuis le 01/11 et [YubiKey #1](https://github.com/AlbanAndrieu/nabla-yubikey/pull/1)
+> depuis le 02/11 (états GitHub revérifiés). Les diagnostics client appartiennent
+> à `nabla-yubikey` ; infrastructure à Compose, OS à `ansible-workstation`.
+> La [roadmap active](roadmap.md) fait foi ; les attestations ci-dessous restent
+> datées et ne prouvent aucune réception matérielle courante.
 
 **Date : 27 octobre 2026**. Ceci est le volet de la roadmap **propre à Compose**, sans recopier les actions système ou shell d'autres dépôts. Décision : [ADR Option A](adr/adr-workstation-option-a.md). Références déjà existantes : [inventaire des capacités](workstation-yubikey-full-capabilities.md), [runbook secondaire cinq chantiers](runbooks/yubikey-backup-five-execution.md) et [roadmap PIV/GPG](workstation-yubikey-gpg-vault-roadmap.md).
 
 | Priorité | Action | Validation / gate | État |
 | --- | --- | --- | --- |
-| P0 | Maintenir **un seul owner** pour les diagnostics OTP2, FIDO2, SSH-sk, PIV, GPG/OpenPGP, age, escrow | Tous les scripts matériels restent sous `scripts/workstation/` ; aucun write automatique | Déjà centralisé, verrouillé par `tests/test_single_diagnostic_owner.py` ; intégration Ansible à retirer |
+| P0 | Maintenir **un seul owner** pour les diagnostics OTP2, FIDO2, SSH-sk, PIV, GPG/OpenPGP, age, escrow | Tous les scripts matériels restent sous `scripts/workstation/` ; aucun write automatique | **CODED / TESTED le 20/12** : centralisation locale vérifiée par les 4 tests hermétiques de `tests/test_single_diagnostic_owner.py` ; aucun défaut reproduit. Intégration Ansible externe **NOT_RUN**, à vérifier par son mainteneur ; ne pas déduire un retrait restant du seul état historique |
 | P0 | Distinguer l'escrow age **validé** du provisioning PIV82 et du PRA restant | Deux archives chiffrées sur supports distincts, chacune restaurée et identité historique confirmée ; phrase secrète accessible hors SanDisk/workstation/NAS **non attestée** | **Sauvegarde/restauration DONE ; PIV82/PRA NO-GO**, aucune mutation matériel |
 | P0 | Contrat inter-dépôts pour PAM / dépendances YubiKey | Compose ne touche pas `/etc/pam.d` ; Ansible audite PAM sans muter | Part code **CODED/TESTED hors ligne** : `tests/test_pam_contract.py` (aucune mutation PAM dans scripts/recettes, sondes `pam_fallback` = `NOT_VERIFIED`) ; audit PAM côté `ansible-workstation` et acceptation du propriétaire non vérifiés (`NOT_RUN`) |
 | P1 | Harmoniser les commandes de préflight YubiKey dans les runbooks actifs | Un seul chemin `--readonly` sans SCD, PIN, PUK ni mutation de slots | Part code **CODED/TESTED hors ligne** : `diagnose-gpg-smartcard.sh` prend `--readonly` par défaut (sans SCD ni `gpg --card-status`), test `test_gpg_smartcard_readonly_preflight_never_touches_card` ; recette sur la workstation `NOT_RUN` (propriétaire) |
