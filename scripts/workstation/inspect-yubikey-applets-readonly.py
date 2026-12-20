@@ -19,10 +19,14 @@ def ykman(args: list[str]) -> str | None:
     return run_bounded(["ykman", *args])
 
 
-def number(pattern: str, raw: str) -> int | None:
-    """Exactly one counter, never the first of contradictory repeated lines."""
-    matches = re.findall(pattern, raw, re.MULTILINE)
-    return int(matches[0]) if len(matches) == 1 else None
+def number(label: str, raw: str, *, with_total: bool = False) -> int | None:
+    """Exige un champ unique et entier, même si un doublon est malformé."""
+    values = [line[len(label):] for line in raw.splitlines() if line.startswith(label)]
+    if len(values) != 1:
+        return None
+    pattern = r"[ \t]+([0-9]+)(?:/[0-9]+)?[ \t]*" if with_total else r"[ \t]+([0-9]+)[ \t]*"
+    match = re.fullmatch(pattern, values[0])
+    return int(match.group(1)) if match is not None else None
 
 
 def parse_device(raw: str) -> dict | None:
@@ -60,8 +64,8 @@ def parse_fido(raw: str) -> dict | None:
 
 
 def parse_openpgp(raw: str) -> dict | None:
-    pin = number(r"^PIN tries remaining:\s+(\d+)", raw)
-    admin = number(r"^Admin PIN tries remaining:\s+(\d+)", raw)
+    pin = number("PIN tries remaining:", raw)
+    admin = number("Admin PIN tries remaining:", raw)
     kdf = re.findall(r"^KDF enabled:\s+(True|False)\s*$", raw, re.MULTILINE)
     if pin is None or admin is None or len(kdf) != 1:
         return None
@@ -70,8 +74,8 @@ def parse_openpgp(raw: str) -> dict | None:
 
 
 def parse_piv(raw: str) -> dict | None:
-    pin = number(r"^PIN tries remaining:\s+(\d+)(?:/\d+)?\s*$", raw)
-    puk = number(r"^PUK tries remaining:\s+(\d+)(?:/\d+)?\s*$", raw)
+    pin = number("PIN tries remaining:", raw, with_total=True)
+    puk = number("PUK tries remaining:", raw, with_total=True)
     if pin is None or puk is None:
         return None
     return {"pin_tries": pin, "puk_tries": puk,

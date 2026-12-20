@@ -1,0 +1,56 @@
+# Passe roadmap du 20 décembre 2026 — lot 5
+
+## Pourquoi
+
+Lot 5 « protocole matériel », P1, `docs/roadmap.md` : ne pas annoncer un
+inventaire sain quand les compteurs d'essais OpenPGP ou PIV sont illisibles.
+Le code autorisé reste hors ligne : aucune commande YubiKey réelle,
+aucun PIN, secret, NFS ou déploiement.
+
+## Correction et preuves
+
+Le parseur OpenPGP acceptait un préfixe numérique suivi de texte. Les
+parseurs OpenPGP/PIV ne comptaient que les lignes valides et ignoraient un
+second champ illisible. Six scénarios synthétiques ont produit `GO` au
+lieu de `NO-GO` avant correction. Le lecteur partagé exige maintenant un
+champ unique et une valeur entièrement reconnue ; les formats PIV entier
+et `restant/total` restent acceptés.
+
+Commandes ciblées, avec `AGENT_EXECUTION_MODE=offline` :
+
+- `python3 -m unittest discover -s tests -p 'test_yubikey_applets_readonly.py' -v` :
+  avant FAIL (six sous-cas), après PASS (16 tests).
+- `python3 -m unittest discover -s tests -p 'test_yubikey_piv82_*py' -q` :
+  PASS (27 tests), présence/absence simulée et refus de mutation conservés.
+- `python3 -m unittest discover -s tests -p 'test_yubikey_piv_slots_readonly.py' -q` :
+  PASS (6 tests).
+- `git diff --check` : PASS avant commit.
+
+Ces preuves sont des tests hermétiques (données simulées, sans matériel).
+Le statut `GO` d'une fixture ne démontre ni restauration, ni présence
+physique, ni interchangeabilité. L'absence d'un certificat dans un
+inventaire PIV ne démontre pas que le slot 0x82 est vide.
+
+## Consolidation
+
+- Statuts/preuves : lot 5 mis à jour dans la file priorisée ; constats
+  physiques de novembre gardés comme historiques, réception courante NOT_RUN.
+- Doublons/obsolètes : aucune nouvelle sonde ; mutualisation locale du
+  lecteur de compteurs existant. Corrections Compose du 19/12 distinguées
+  du travail de cette passe, sans réécriture des autres lots.
+- Priorités : conserver les réceptions P0 des lots 0, 0b, 3 et 4 avant toute
+  mutation ; réception P1 du lot 5 seulement après autorisation de lecture.
+  Pas d'optimisation de performance : aucun problème mesuré, priorité à la
+  justesse ; mesure de performance NOT_RUN, reprise par coder uniquement
+  si un besoin mesurable apparaît sur cet item.
+
+## Réceptions et décisions restantes
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 5 — protocole matériel | RUNTIME | NOT_RUN : aucune YubiKey ou lecture matérielle autorisée sur la devbox | Propriétaire sur Workstation, après accord de lecture : `just applets-readonly` successivement avec chaque clé seule. Vérifier `status` dans le JSON, le code 0 signifie seulement rapport émis. Pour PIV, `just piv-slots-readonly <série-locale>` après accord explicite ; ne pas publier série ou sortie brute. Suivre le runbook d'inventaire et la procédure PIV82 existante pour confirmer séparément l'état de 0x82, sans écrire sur la carte |
+
+Les arbitrages des autres lots restent dans le runbook du 19/12 ; aucun
+nouvel accord matériel n'est donné par cette PR. Responsable des
+réceptions : propriétaire, déclencheur : revue de la Draft et accord
+explicite sur Workstation.
