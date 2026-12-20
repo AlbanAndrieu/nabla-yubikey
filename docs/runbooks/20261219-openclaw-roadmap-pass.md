@@ -97,3 +97,11 @@ jetables. Aucun défaut supplémentaire reproduit dans ces contrôles.
 | item | classe | blocage | question ou commande de réception |
 | --- | --- | --- | --- |
 | 4 — escrow USB/NFS | RUNTIME | NOT_RUN : USB réelle, montage NFS, permissions effectives et restauration indisponibles ici ; les constats de novembre sont historiques | Propriétaire sur Workstation après accord de lecture : `just yubikey-escrow-usb-status`, puis `just yubikey-escrow-usb-identity-check` si support accessible ; contrôle du serveur avec le mainteneur Compose et restauration isolée séparée, aucune écriture implicite |
+
+## Lot 5 — reprise du 20 décembre
+
+Code corrigé et preuves hors ligne dans le [runbook du 20/12](20261220-openclaw-roadmap-pass.md).
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 5 — protocole matériel | RUNTIME | NOT_RUN : absence de cartes et de lecture matérielle autorisée sur la devbox ; les tests synthétiques ne prouvent pas leur état réel | Propriétaire sur Workstation après accord de lecture : `just applets-readonly`, une clé branchée à la fois ; réception PIV 0x82 distincte selon le runbook du 20/12, aucune mutation implicite |

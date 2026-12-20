@@ -117,6 +117,30 @@ class ComposeSchemaContracts(unittest.TestCase):
         ) + "}\n"
         self.assertIsNone(module.snapshot_fields(source))
 
+    def test_coroutine_and_generator_cannot_attest_a_dictionary(self):
+        # Un dictionnaire dans le corps ne change pas le type de l'appel.
+        mapping = ", ".join(f"{key!r}: None" for key in FIELDS)
+        sources = (
+            f"async def snapshot():\n    return {{{mapping}}}\n",
+            f"def snapshot():\n    yield None\n    return {{{mapping}}}\n",
+            f"def snapshot():\n    yield from ()\n    return {{{mapping}}}\n",
+        )
+        old = Sibling(script())
+        try:
+            for source in sources:
+                with self.subTest(source=source):
+                    new = Sibling(source)
+                    try:
+                        report = module.compare(old.root, new.root)
+                        self.assertEqual(report["status"], "NO-GO")
+                        self.assertFalse(report["fields_match"])
+                        self.assertFalse(report["runtime_parity_verified"])
+                        self.assertEqual(report["blocking"], ["SNAPSHOT_SOURCE_UNREADABLE"])
+                    finally:
+                        new.close()
+        finally:
+            old.close()
+
     def test_cli_status_and_assertion_are_separate(self):
         old = Sibling(script())
         try:

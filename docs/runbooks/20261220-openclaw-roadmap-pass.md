@@ -1,0 +1,205 @@
+# Passe roadmap du 20 décembre 2026 — lots 5 et 8
+
+## Pourquoi
+
+Lot 5 « protocole matériel », P1, `docs/roadmap.md` : ne pas annoncer un
+inventaire sain quand les compteurs d'essais OpenPGP ou PIV sont illisibles.
+Le code autorisé reste hors ligne : aucune commande YubiKey réelle,
+aucun PIN, secret, NFS ou déploiement.
+
+## Correction et preuves
+
+Le parseur OpenPGP acceptait un préfixe numérique suivi de texte. Les
+parseurs OpenPGP/PIV ne comptaient que les lignes valides et ignoraient un
+second champ illisible. Six scénarios synthétiques ont produit `GO` au
+lieu de `NO-GO` avant correction. Le lecteur partagé exige maintenant un
+champ unique et une valeur entièrement reconnue ; les formats PIV entier
+et `restant/total` restent acceptés.
+
+Commandes ciblées, avec `AGENT_EXECUTION_MODE=offline` :
+
+- `python3 -m unittest discover -s tests -p 'test_yubikey_applets_readonly.py' -v` :
+  avant FAIL (six sous-cas), après PASS (16 tests).
+- `python3 -m unittest discover -s tests -p 'test_yubikey_piv82_*py' -q` :
+  PASS (27 tests), présence/absence simulée et refus de mutation conservés.
+- `python3 -m unittest discover -s tests -p 'test_yubikey_piv_slots_readonly.py' -q` :
+  PASS (6 tests).
+- `git diff --check` : PASS avant commit.
+
+Ces preuves sont des tests hermétiques (données simulées, sans matériel).
+Le statut `GO` d'une fixture ne démontre ni restauration, ni présence
+physique, ni interchangeabilité. L'absence d'un certificat dans un
+inventaire PIV ne démontre pas que le slot 0x82 est vide.
+
+## Consolidation
+
+- Statuts/preuves : lot 5 mis à jour dans la file priorisée ; constats
+  physiques de novembre gardés comme historiques, réception courante NOT_RUN.
+- Doublons/obsolètes : aucune nouvelle sonde ; mutualisation locale du
+  lecteur de compteurs existant. Corrections Compose du 19/12 distinguées
+  du travail de cette passe, sans réécriture des autres lots.
+- Priorités : conserver les réceptions P0 des lots 0, 0b, 3 et 4 avant toute
+  mutation ; réception P1 du lot 5 seulement après autorisation de lecture.
+  Pas d'optimisation de performance : aucun problème mesuré, priorité à la
+  justesse ; mesure de performance NOT_RUN, reprise par coder uniquement
+  si un besoin mesurable apparaît sur cet item.
+
+## Réceptions et décisions restantes
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 5 — protocole matériel | RUNTIME | NOT_RUN : aucune YubiKey ou lecture matérielle autorisée sur la devbox | Propriétaire sur Workstation, après accord de lecture : `just applets-readonly` successivement avec chaque clé seule. Vérifier `status` dans le JSON, le code 0 signifie seulement rapport émis. Pour PIV, `just piv-slots-readonly <série-locale>` après accord explicite ; ne pas publier série ou sortie brute. Suivre le runbook d'inventaire et la procédure PIV82 existante pour confirmer séparément l'état de 0x82, sans écrire sur la carte |
+
+Les arbitrages des autres lots restent dans le runbook du 19/12 ; aucun
+nouvel accord matériel n'est donné par cette PR. Responsable des
+réceptions : propriétaire, déclencheur : revue de la Draft et accord
+explicite sur Workstation.
+
+## Item suivant : lot 0 — déverrouillage Vaultwarden
+
+Objectif P0 : utiliser `pass` (chiffrement OpenPGP des mots de passe) pour
+Vaultwarden avec chaque carte seule. Diagnostic et tests existants relus ;
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p 'test_pass_gpg_key_readonly.py' -q` :
+11 tests PASS. Identifiants invalides, configurations multiples, références
+locales ambiguës et sorties sensibles sont refusés ou expurgés ; aucun
+appel réel GnuPG. Aucun défaut supplémentaire reproduit ; pas de nouveau
+code artificiel pour une réception externe.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 0 — déverrouillage Vaultwarden par YubiKey | RUNTIME | NOT_RUN : pas de carte, coffre ou accès GnuPG réel autorisé ici ; une référence locale ne prouve pas la présence physique ni la restauration | Propriétaire après accord de lecture sur Workstation : `just yubikey-pass-key-readonly`, puis preuves de sauvegarde restaurable et de fonctionnement des deux cartes seules selon `openpgp-sous-cle.md` ; aucune écriture implicite |
+
+## Item suivant : lot 0b — interchangeabilité
+
+Objectif P0 : chacune des deux clés doit suffire seule. Contrats existants
+relus puis `AGENT_EXECUTION_MODE=offline just yubikey-backup-five-test` :
+10 tests PASS, cinq volets en `NO-GO` / `NOT_VERIFIED`, matériel simulé
+opt-in et bloqué sur défaut hôte. Aucun nouveau défaut reproduit, aucune
+interchangeabilité réelle déduite des fixtures.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 0b — paire de YubiKey interchangeables | RUNTIME | NOT_RUN : inscriptions FIDO2, authentifications, coffres et cartes hors périmètre de la devbox | Propriétaire : contrôler la liste des deux clés par site puis chacune seule selon `vaultwarden-webauthn.md` et `ssh-fido2.md` ; conserver les secours avant toute suppression |
+| 0b — paire de YubiKey interchangeables | DÉCISION | Suppression de copie NAS, OTP et OATH exigent des accords distincts | Propriétaire : arbitrer les points 3, 8 et 10 de « Paire de YubiKey » après preuve de secours indépendant ; aucune mutation implicite |
+
+## Item suivant : lot 3 — récupération age/SOPS
+
+Objectif P0 : deux copies indépendantes et restauration isolée. Validateur
+d'attestation relu, correctif des doublons JSON du 19/12 conservé.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p 'test_recovery_backup_attestation.py' -q` :
+9 tests PASS ; refus des booléens ambigus, champs étrangers, dates invalides
+et doublons. Aucun nouveau défaut reproduit. L'attestation est une
+déclaration humaine, pas une preuve autonome de restauration.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 3 — récupération age/SOPS | RUNTIME | NOT_RUN : supports USB/hors NAS et secrets indisponibles ici, restauration réelle non exécutée | Propriétaire : restauration isolée depuis chaque support indépendant, puis `just recovery-backup-attestation <fichier.json>` avec booléens/date expurgés selon `pki-recovery-vault-yubikey.md` ; ne publier aucun secret |
+
+## Item suivant : lot 4 — escrow USB/NFS
+
+Objectif P0 : contrôler les permissions et éviter l'écrasement des copies
+de secours. Contrats relus et rejoués avec `AGENT_EXECUTION_MODE=offline` :
+`python3 -m unittest discover -s tests -p 'test_usb_identity_backup_nfs4_acl.py' -q`
+(11 tests PASS) et `python3 -m unittest discover -s tests -p 'test_yubikey_escrow_nfs_copy.py' -q`
+(12 tests PASS). Les fixtures synthétiques couvrent refus d'écrasement,
+courses de publication, permissions et cible NFS incorrecte. Aucun accès
+SSH/NFS réel, aucune archive réelle consultée, aucun défaut supplémentaire
+reproduit.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 4 — escrow USB/NFS | RUNTIME | NOT_RUN : USB, montage NFS réel, permissions effectives et restauration indisponibles sur la devbox | Propriétaire après accord de lecture sur Workstation : `just yubikey-escrow-usb-status`, puis `just yubikey-escrow-usb-identity-check` si support accessible ; contrôle serveur avec le mainteneur Compose, restauration isolée séparée, aucune écriture implicite |
+
+
+## Reprise : lot 8 — intégration dans Compose
+
+Objectif P2 (`docs/roadmap.md:55`) : comparer le contrat public avant de
+choisir une révision figée pour un consommateur Compose. Le comparateur
+statique annonçait `SCHEMA_MATCH` pour une coroutine (`async def`) ou un
+générateur (`yield`, `yield from`), alors que leur appel ne renvoie pas
+directement le dictionnaire annoncé. Trois faux accords reproduits avec
+fixtures synthétiques avant correction, puis refusés en `NO-GO` /
+`SNAPSHOT_SOURCE_UNREADABLE`. Aucun script inspecté n'est exécuté.
+
+Commande ciblée :
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_compose_contract_parity.py -v`.
+Avant : FAIL (trois sous-cas). Après : PASS (8 tests). `git diff --check` : PASS.
+Les accords de champs normaux restent acceptés ; `runtime_parity_verified`
+reste faux dans tous les cas. Le parcours conservateur de l'arbre syntaxique
+refuse aussi les `yield` imbriqués : pas de promesse de parité d'exécution.
+
+Consolidation : ligne du lot 8 actualisée ; correctif historique du 19/12
+conservé et distinct. Pas de nouveau comparateur, wrapper ou dépendance.
+Priorité aux réceptions P0 existantes avant intégration P2. Performance
+NOT_RUN : aucun problème mesuré, amélioration de robustesse uniquement ;
+coder reprendra une optimisation seulement sur lenteur reproduite.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 8 — intégration dans Compose | DÉCISION | Choix de la révision figée et du consommateur Compose non approuvé ; aucun submodule automatique autorisé | Propriétaire après revue de cette Draft : choisir le SHA testé et le consommateur ; mainteneur Compose pour la modification dans son dépôt |
+| 8 — intégration dans Compose | RUNTIME | NOT_RUN : checkout Compose de référence absent sur cette devbox ; le cutover historique a supprimé les anciennes copies, aucune parité réelle déduite des fixtures | Mainteneur Compose : fournir une référence locale revue contenant le contrat à comparer, puis `COMPOSE_ROOT=<checkout-revu> just compose-contract` ; `just parity-tests` seulement si la source historique attendue existe ; choisir le contrat du consommateur actuel séparément |
+
+
+## Item suivant : responsable unique des diagnostics
+
+Objectif P0 (`docs/roadmap-workstation-yubikey.md`) : garder un seul dépôt
+responsable du client matériel, sans écriture automatique. Contrat existant
+relu et rejoué : `AGENT_EXECUTION_MODE=offline python3 -m unittest discover
+-s tests -p test_single_diagnostic_owner.py -v` : 4 tests PASS. Recettes,
+chemins et absence de commande matérielle hors du répertoire propriétaire
+contrôlés ; aucun défaut reproduit, aucun code artificiel ajouté.
+
+Réconciliation des annonces obsolètes « extraction non réalisée / PR #1
+Draft » : GitHub confirme #1 fusionnée le 02/11 et Compose #317 le 01/11.
+L'historique reste daté et renvoie à la roadmap active ; pas de nouvelle
+migration revendiquée.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| Maintenir un seul owner pour les diagnostics OTP2, | RUNTIME | NOT_RUN : intégration Ansible hors des dépôts autorisés, aucune inspection de son exécution | Mainteneur ansible-workstation : vérifier l'absence de diagnostics matériels dupliqués et l'adoption du dépôt dédié ; déclencheur : revue de la migration historique, sans mutation ni transfert de secret |
+
+
+## Item suivant : contrat PAM inter-dépôts
+
+Objectif P0 : ne pas modifier la configuration d'authentification PAM
+(Pluggable Authentication Modules) depuis le client YubiKey. Contrat et
+sources relus ; `AGENT_EXECUTION_MODE=offline python3 -m unittest discover
+-s tests -p test_pam_contract.py -v` : 4 tests PASS. Les cas négatifs de
+mutation sont détectés, `pam_fallback` reste `NOT_VERIFIED`. Aucun défaut
+supplémentaire reproduit, aucun accès à `/etc/pam.d` réel. La ligne de
+roadmap reprend cette preuve locale sans certifier le système externe.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| Contrat inter-dépôts pour PAM / dépendances YubiKe | RUNTIME | NOT_RUN : audit PAM Workstation et dépôt Ansible hors périmètre, aucune configuration système réelle consultée | Mainteneur ansible-workstation et propriétaire : audit PAM en lecture seule après accord explicite et preuve du secours d'authentification ; aucune activation PAM autorisée par ces tests |
+
+
+## Item suivant : préflight GPG harmonisé
+
+Objectif P1 : contrôle préalable en lecture seule, sans accès à la carte.
+Script, recette et runbook relus ; commande ciblée :
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_yubikey_keepassxc_diagnostic_contract.py -k gpg_smartcard -v` :
+2 tests PASS. Les modes défaut, `--readonly` et `--host-only` sont rejoués
+avec faux exécutables GPG/PCSC ; aucun appel carte (`SCD`, `card-status`,
+ykman, pcsc_scan). Pas de défaut reproduit ni nouveau code nécessaire.
+Le runbook actif utilise déjà `--readonly` ; `--check` reste un opt-in
+matériel distinct, non autorisé par cette passe.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| Harmoniser les commandes de préflight YubiKey dans | RUNTIME | NOT_RUN : configuration GPG/PCSC de la Workstation non accessible ici ; tests de commandes simulées uniquement | Propriétaire après accord de lecture hôte : `bash scripts/workstation/diagnose-gpg-smartcard.sh --readonly` ; ne pas publier la sortie brute, aucun `--check` ni accès carte implicite |
+
+
+## Item suivant : prérequis OS pour Ansible
+
+Objectif P1 : proposer une matrice de paquets sans installation implicite.
+Collecteur et tests relus ; `AGENT_EXECUTION_MODE=offline python3 -m unittest
+discover -s tests -p test_os_prerequisites_proposal.py -v` : 7 tests PASS.
+Présence PATH seulement, aucun sous-processus, installation ou interrogation
+de version ; une commande trouvée reste `FOUND_UNVERIFIED`, statut `NO-GO`.
+Aucun défaut reproduit ; versions volontairement laissées au propriétaire OS.
+La roadmap distingue désormais cette revérification de l'adoption externe.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| Proposer à Ansible la liste minimale de prérequis  | DÉCISION | Adoption et versions non approuvées dans ansible-workstation, dépôt hors périmètre | Mainteneur ansible-workstation après revue de la matrice : choisir les versions et leur installation dans son propre dépôt ; propriétaire sur Workstation : `just os-prerequisites-proposal` après accord de lecture, aucune installation automatique |

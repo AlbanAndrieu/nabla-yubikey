@@ -155,6 +155,32 @@ class AppletContracts(unittest.TestCase):
                 self.assertEqual(report["status"], "NO-GO")
                 self.assertIn(code, report["blocking"])
 
+    def test_malformed_retry_counters_never_report_go(self):
+        samples = (
+            ("openpgp", OPENPGP.replace("3\n", "3invalid\n", 1), "OPENPGP_UNREADABLE"),
+            ("openpgp", OPENPGP.replace("Admin PIN tries remaining:  3",
+                                        "Admin PIN tries remaining:  3/unknown"),
+             "OPENPGP_UNREADABLE"),
+            ("openpgp", OPENPGP + "PIN tries remaining: unavailable\n", "OPENPGP_UNREADABLE"),
+            ("openpgp", OPENPGP + "Admin PIN tries remaining: unavailable\n", "OPENPGP_UNREADABLE"),
+            ("piv", PIV + "PIN tries remaining: unavailable\n", "PIV_UNREADABLE"),
+            ("piv", PIV + "PUK tries remaining: unavailable\n", "PIV_UNREADABLE"),
+        )
+        for section, raw, code in samples:
+            with self.subTest(section=section, raw=raw):
+                report = snapshot_with(**{section: raw})
+                self.assertEqual(report["status"], "NO-GO")
+                self.assertIn(code, report["blocking"])
+                self.assertIsNone(report[section])
+                self.assertFalse(report["hardware_mutation_authorized"])
+
+    def test_retry_counter_spacing_and_piv_formats_remain_supported(self):
+        for piv in (PIV, PIV.replace("3/3", "3")):
+            report = snapshot_with(openpgp=OPENPGP.replace("3\n", "3 \t\n"), piv=piv)
+            self.assertEqual(report["status"], "GO")
+            self.assertEqual(report["openpgp"]["pin_tries"], 3)
+            self.assertEqual(report["piv"]["puk_tries"], 3)
+
     def test_unknown_or_conflicting_application_states_fail_closed(self):
         for raw in (DEVICE.replace("Enabled\tDisabled", "Enabled\tUnknown"),
                     DEVICE.replace("Enabled\tDisabled", "Enabled\tDisabled") + "FIDO2\tEnabled\tEnabled\n",
