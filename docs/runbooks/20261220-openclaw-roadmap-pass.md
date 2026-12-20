@@ -81,3 +81,16 @@ interchangeabilité réelle déduite des fixtures.
 | --- | --- | --- | --- |
 | 0b — paire de YubiKey interchangeables | RUNTIME | NOT_RUN : inscriptions FIDO2, authentifications, coffres et cartes hors périmètre de la devbox | Propriétaire : contrôler la liste des deux clés par site puis chacune seule selon `vaultwarden-webauthn.md` et `ssh-fido2.md` ; conserver les secours avant toute suppression |
 | 0b — paire de YubiKey interchangeables | DÉCISION | Suppression de copie NAS, OTP et OATH exigent des accords distincts | Propriétaire : arbitrer les points 3, 8 et 10 de « Paire de YubiKey » après preuve de secours indépendant ; aucune mutation implicite |
+
+## Item suivant : lot 3 — récupération age/SOPS
+
+Objectif P0 : deux copies indépendantes et restauration isolée. Validateur
+d'attestation relu, correctif des doublons JSON du 19/12 conservé.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p 'test_recovery_backup_attestation.py' -q` :
+9 tests PASS ; refus des booléens ambigus, champs étrangers, dates invalides
+et doublons. Aucun nouveau défaut reproduit. L'attestation est une
+déclaration humaine, pas une preuve autonome de restauration.
+
+| item | classe | blocage | question ou commande de réception |
+| --- | --- | --- | --- |
+| 3 — récupération age/SOPS | RUNTIME | NOT_RUN : supports USB/hors NAS et secrets indisponibles ici, restauration réelle non exécutée | Propriétaire : restauration isolée depuis chaque support indépendant, puis `just recovery-backup-attestation <fichier.json>` avec booléens/date expurgés selon `pki-recovery-vault-yubikey.md` ; ne publier aucun secret |
