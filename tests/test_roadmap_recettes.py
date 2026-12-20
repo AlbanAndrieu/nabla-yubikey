@@ -24,7 +24,8 @@ class RoadmapRecettesTests(unittest.TestCase):
                 path = (RUNBOOK.parent / links[0]).resolve()
                 self.assertTrue(path.is_file())
                 paths.add(path)
-                self.assertIn(f"recettes/{path.name}", index)
+                self.assertIn(f"docs/recettes/{path.name}", index)
+                self.assertIn(f"docs/recettes/{path.name}", row)
                 text = path.read_text()
                 for section in SECTIONS:
                     self.assertRegex(text, rf"(?m)^## {re.escape(section)}$")
@@ -32,6 +33,8 @@ class RoadmapRecettesTests(unittest.TestCase):
                 self.assertIn("Responsable", text)
                 self.assertIn("Déclencheur", text)
                 self.assertIn("SHA", text)
+                commands = text.split("## Commandes\n", 1)[1].split("## ", 1)[0]
+                self.assertIn("```bash", commands)
         self.assertEqual(len(paths), len(rows), "Ne pas fusionner des réceptions distinctes")
         self.assertEqual(paths, set((ROOT / "docs/recettes").glob("*.md")))
 

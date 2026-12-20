@@ -16,6 +16,12 @@ concernée. Cette fiche n'accorde aucune mutation ni accès supplémentaire.
 
 ## Commandes
 
+Précontrôle hôte existant, après accord de lecture (ne prouve aucune authentification) :
+
+```bash
+just ssh-fido2-readonly
+```
+
 Réception interactive, pas de commande automatique d'inscription :
 1. Consulter la liste des clés de chaque site (une liste résidente ne suffit pas).
 2. Tester chaque carte seule avec le site déjà configuré selon la partie
