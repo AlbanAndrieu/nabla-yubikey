@@ -336,3 +336,17 @@ aucun ordonnanceur concurrent ni optimisation sans mesure ajoutés.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P3 | RUNTIME | NOT_RUN : renouvellement, publication CRL et audit du labo indisponibles ici | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-p3-cycle-vie.md) (`docs/recettes/pki-p3-cycle-vie.md`) |
+
+
+## Item suivant du 21 décembre — P4 reprise PKI
+
+Code existant relu, cinq scénarios et garde-fous présents.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_pki_recovery_runbook.py -v` :
+PASS (6 tests) ; `just pki-recovery-runbook` : PKI_RECOVERY_RUNBOOK_OK.
+Aucun nouveau défaut reproduit ni réalisation historique revendiquée.
+Fiche et ligne P4 consolidées ; procédures existantes liées, pas dupliquées.
+Pas de refactoring artificiel ; performance NOT_RUN, aucune lenteur constatée.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P4 | RUNTIME | NOT_RUN : Vault, cartes et sauvegardes indisponibles ici ; vue nabla-site-alban hors périmètre | Propriétaire et mainteneurs PKI/site après revue ; [fiche](../recettes/pki-p4-reprise.md) (`docs/recettes/pki-p4-reprise.md`) |
