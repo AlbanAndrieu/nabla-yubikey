@@ -46,8 +46,8 @@ def evaluate(data) -> str:
         if type(data[name]) is not int or data[name] <= 0:
             return f"NOT_POSITIVE_INT:{name}"
     eku = data["eku"]
-    if (not isinstance(eku, list) or not eku or len(set(eku)) != len(eku)
-            or any(type(e) is not str for e in eku)):
+    if (not isinstance(eku, list) or not eku
+            or any(type(e) is not str for e in eku) or len(set(eku)) != len(eku)):
         return "BAD_EKU"
     if "clientAuth" not in eku:
         return "EKU_CLIENTAUTH_MISSING"
@@ -65,6 +65,16 @@ def evaluate(data) -> str:
     return "OK"
 
 
+def unique_object(pairs: list[tuple[str, object]]) -> dict:
+    """Refuser les champs répétés, sans exposer leur nom ni leur valeur."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("DUPLICATE_FIELD")
+        result[key] = value
+    return result
+
+
 def main(argv: list[str]) -> int:
     if len(argv) != 2:
         print("PKI_TRUST_POLICY_REFUSED:USAGE")
@@ -74,7 +84,7 @@ def main(argv: list[str]) -> int:
         if path.stat().st_size > MAX_BYTES:
             print("PKI_TRUST_POLICY_REFUSED:TOO_LARGE")
             return 1
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     except (OSError, ValueError):
         print("PKI_TRUST_POLICY_REFUSED:UNREADABLE")
         return 1

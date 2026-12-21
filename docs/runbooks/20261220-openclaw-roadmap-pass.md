@@ -280,3 +280,12 @@ Aucune nouvelle sonde ni extension aux données identifiantes.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P0 | RUNTIME | NOT_RUN : cartes et revue PKI privées indisponibles sur devbox | Propriétaire après accord PIV ; [fiche](../recettes/pki-p0-inventaire.md) (`docs/recettes/pki-p0-inventaire.md`) |
+
+
+## Reprise du 21/12 — P1 confiance PKI
+
+Correctif et preuves dans la [trace du 21/12](20261221-openclaw-roadmap-pass.md).
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P1 | RUNTIME | NOT_RUN : labo PKI isolé et CA/CRL réelles non accessibles sur devbox | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-p1-confiance.md) (`docs/recettes/pki-p1-confiance.md`) |
