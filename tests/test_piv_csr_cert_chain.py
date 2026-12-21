@@ -37,8 +37,10 @@ class PivCsrChain(unittest.TestCase):
            "-subj", "/CN=test-leaf2", cwd=d)
         (d / "client.ext").write_text("extendedKeyUsage=clientAuth\n")
         (d / "server.ext").write_text("extendedKeyUsage=serverAuth\n")
+        (d / "mixed.ext").write_text("extendedKeyUsage=clientAuth,serverAuth\n")
         for csr, out, ext in (("leaf.csr", "leaf.pem", "client.ext"),
-                              ("leaf.csr", "leaf-server.pem", "server.ext")):
+                              ("leaf.csr", "leaf-server.pem", "server.ext"),
+                              ("leaf.csr", "leaf-mixed.pem", "mixed.ext")):
             sh("openssl", "x509", "-req", "-in", csr, "-CA", "ca.pem", "-CAkey", "ca.key",
                "-CAcreateserial", "-out", out, "-days", "5", "-extfile", ext, cwd=d)
 
@@ -67,6 +69,10 @@ class PivCsrChain(unittest.TestCase):
     def test_server_only_eku_refused(self):
         self.assertEqual(m.evaluate(self.t("leaf.csr"), self.t("leaf-server.pem"), self.t("ca.pem")),
                          "CHAIN_INVALID")
+
+    def test_mixed_forbidden_eku_refused(self):
+        self.assertEqual(m.evaluate(self.t("leaf.csr"), self.t("leaf-mixed.pem"), self.t("ca.pem")),
+                         "EKU_NOT_ALLOWED")
 
     def test_garbage(self):
         self.assertEqual(m.evaluate("x", "y", "z"), "CSR_NOT_PEM")

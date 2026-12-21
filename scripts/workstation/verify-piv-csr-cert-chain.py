@@ -20,6 +20,7 @@ from pathlib import Path
 
 MAX_BYTES = 16384
 EKU_CLIENT = "TLS Web Client Authentication"
+ALLOWED_EKU = frozenset({EKU_CLIENT, "E-mail Protection", "Code Signing"})
 
 
 def _openssl(*args: str) -> tuple[int, str]:
@@ -64,8 +65,12 @@ def evaluate(csr: str, cert: str, ca: str) -> str:
         if rc != 0:
             return "CHAIN_INVALID"
         rc, ext = _openssl("x509", "-in", paths["cert"], "-noout", "-ext", "extendedKeyUsage")
-        if rc != 0 or EKU_CLIENT not in ext:
+        lines = ext.strip().splitlines()
+        usages = {usage.strip() for line in lines[1:] for usage in line.split(",")}
+        if rc != 0 or EKU_CLIENT not in usages:
             return "EKU_CLIENTAUTH_MISSING"
+        if not usages <= ALLOWED_EKU:
+            return "EKU_NOT_ALLOWED"
     return "OK"
 
 
