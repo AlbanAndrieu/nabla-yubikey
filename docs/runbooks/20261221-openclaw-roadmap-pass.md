@@ -59,3 +59,15 @@ Aucun nouveau défaut reproduit, pas de sonde dupliquée ni refactoring artifici
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | 0b — paire de YubiKey interchangeables | RUNTIME | NOT_RUN : comptes et authentifications matérielles indisponibles sur la devbox | Propriétaire après accord ; [fiche](../recettes/lot-0b-interchangeabilite.md) (`docs/recettes/lot-0b-interchangeabilite.md`) |
+
+## Item suivant — lot 3
+
+P0 : deux copies indépendantes et récupération isolée. Validateur et fiche
+relus ; `AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_recovery_backup_attestation.py -q` :
+10 tests PASS, dont le rejet historique des dates ambiguës et doublons.
+Aucun nouveau défaut reproduit ; déclaration humaine distincte de la preuve
+physique. Pas de nouveau validateur ni de refactoring sans besoin mesuré.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| 3 — récupération age/SOPS | RUNTIME | NOT_RUN : supports indépendants et restauration réelle indisponibles sur la devbox | Propriétaire après accord de restauration ; [fiche](../recettes/lot-3-recuperation-age-sops.md) (`docs/recettes/lot-3-recuperation-age-sops.md`) |
