@@ -53,3 +53,14 @@ conservée sans doublon ; seule la preuve du jour est ajoutée à la roadmap.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | 0 — déverrouillage Vaultwarden par YubiKey | RUNTIME | NOT_RUN : matériel, magasin pass et coffre non accessibles sur devbox | Propriétaire après accord séparé de lecture et authentification ; [fiche](../recettes/lot-0-vaultwarden.md) (`docs/recettes/lot-0-vaultwarden.md`) |
+
+## Item suivant — lot 0b, interchangeabilité
+
+P0 : contrats et fiche relus ; `AGENT_EXECUTION_MODE=offline just yubikey-backup-five-test` :
+10 tests PASS. Cinq volets restent `NO-GO` / `NOT_VERIFIED` ; défaut hôte
+bloquant pour le matériel simulé. Aucun défaut supplémentaire reproduit,
+aucune authentification réelle. Pas de seconde fiche ni changement artificiel.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| 0b — paire de YubiKey interchangeables | RUNTIME | NOT_RUN : cartes, comptes et secours indépendants non accessibles ici | Propriétaire après accord d'authentification ; [fiche](../recettes/lot-0b-interchangeabilite.md) (`docs/recettes/lot-0b-interchangeabilite.md`) |
