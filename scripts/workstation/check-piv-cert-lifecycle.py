@@ -13,6 +13,7 @@ stable à journaliser par l'appelant.
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 import tempfile
@@ -50,8 +51,10 @@ def expiry_state(cert_path: str) -> str:
     # -checkend N : rc 1 si le certificat expire dans N secondes (N=0 : déjà expiré).
     for days, state in THRESHOLDS:
         rc, _ = _openssl("x509", "-in", cert_path, "-noout", "-checkend", str(days * DAY))
-        if rc != 0:
+        if rc == 1:
             return state
+        if rc != 0:
+            return "CERT_UNREADABLE"
     return "OK"
 
 
@@ -69,7 +72,8 @@ def evaluate(cert: str, ca: str | None = None, crl: str | None = None) -> str:
             bundle = str(Path(d) / "bundle.pem")
             Path(bundle).write_text(ca + "\n" + crl, encoding="ascii")
             rc, out = _openssl("verify", "-crl_check", "-CAfile", bundle, cpath)
-            if "revoked" in out:
+            if rc != 0 and re.search(
+                    r"^error 23 at [0-9]+ depth lookup: certificate revoked$", out, re.M):
                 return "REVOKED"
             if "CRL" in out and rc != 0:
                 return "CRL_INVALID"

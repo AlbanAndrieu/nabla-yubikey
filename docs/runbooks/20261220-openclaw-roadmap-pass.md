@@ -320,3 +320,20 @@ sonde ni optimisation artificielle. Recettes antérieures non dupliquées.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P2 | RUNTIME | NOT_RUN : carte de test, génération autorisée, signature Vault, import et preuve de non-exportabilité absents | Propriétaire et mainteneur laboratoire, accords par action ; [fiche](../recettes/pki-p2-chaine.md) (`docs/recettes/pki-p2-chaine.md`) |
+
+
+## Item suivant du 21 décembre — P3 cycle des certificats
+
+Trois erreurs d'exécution OpenSSL étaient annoncées EXPIRED et un sujet
+contenant « revoked » suffisait à annoncer REVOKED sur erreur de chaîne.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_piv_cert_lifecycle.py -v` :
+avant FAIL (4 sous-cas), après PASS (7 tests, certificats jetables et erreurs
+simulées). Le code exige rc=1 pour une échéance et une ligne d'erreur 23
+pour la révocation. Aucun renouvellement ni publication CRL réel.
+Consolidation P3 : états et preuve corrigés, fiche unique indexée, aucun
+nouveau contrôleur ni dépendance. Réception P1 préalable ; robustesse,
+pas d'optimisation de performance faute de problème mesuré.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P3 | RUNTIME | NOT_RUN : laboratoire, renouvellement, publication CRL et corrélation d'audit absents sur devbox | Propriétaire et mainteneur laboratoire après accord ; [fiche](../recettes/pki-p3-cycle.md) (`docs/recettes/pki-p3-cycle.md`) |

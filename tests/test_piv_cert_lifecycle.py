@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -91,6 +92,20 @@ class CertLifecycle(unittest.TestCase):
         self.assertEqual(m.evaluate(self.t("ok.pem"), self.t("ca.pem") + self.t("ca.key"), self.t("ca.crl")),
                          "PRIVATE_KEY_PRESENT")
         self.assertEqual(m.evaluate("garbage"), "CERT_UNREADABLE")
+
+    def test_checkend_execution_failure_is_not_expiration(self):
+        for code in (2, 127, -9):
+            with self.subTest(code=code), patch.object(
+                    m, "_openssl", side_effect=[(0, ""), (code, "")]):
+                self.assertEqual(m.expiry_state("synthetic.pem"), "CERT_UNREADABLE")
+
+    def test_revoked_subject_does_not_prove_revocation(self):
+        for code, output in ((0, "synthetic.pem: OK\n"),
+                             (2, "CN = test-revoked\nerror 20 at 0 depth lookup: unable to get local issuer certificate")):
+            with self.subTest(code=code), patch.object(m, "expiry_state", return_value="OK"), \
+                    patch.object(m, "_openssl", return_value=(code, output)):
+                self.assertEqual(m.evaluate("public fixture", "CA fixture", "CRL fixture"),
+                                 "OK" if code == 0 else "CHAIN_INVALID")
 
     def test_cli_exit_codes(self):
         out = io.StringIO()
