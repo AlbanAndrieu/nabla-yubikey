@@ -34,6 +34,16 @@ MAX_LEAF_DAYS = 398
 MAX_CRL_HOURS = 168
 
 
+def unique_object(pairs):
+    """Refuse toute déclaration ambiguë sans exposer ses valeurs."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("DUPLICATE_KEY")
+        result[key] = value
+    return result
+
+
 def evaluate(data) -> str:
     if not isinstance(data, dict) or set(data) != KEYS:
         return "UNEXPECTED_OR_MISSING_KEYS"
@@ -46,8 +56,9 @@ def evaluate(data) -> str:
         if type(data[name]) is not int or data[name] <= 0:
             return f"NOT_POSITIVE_INT:{name}"
     eku = data["eku"]
-    if (not isinstance(eku, list) or not eku or len(set(eku)) != len(eku)
-            or any(type(e) is not str for e in eku)):
+    if (not isinstance(eku, list) or not eku
+            or any(type(e) is not str for e in eku)
+            or len(set(eku)) != len(eku)):
         return "BAD_EKU"
     if "clientAuth" not in eku:
         return "EKU_CLIENTAUTH_MISSING"
@@ -74,7 +85,7 @@ def main(argv: list[str]) -> int:
         if path.stat().st_size > MAX_BYTES:
             print("PKI_TRUST_POLICY_REFUSED:TOO_LARGE")
             return 1
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     except (OSError, ValueError):
         print("PKI_TRUST_POLICY_REFUSED:UNREADABLE")
         return 1

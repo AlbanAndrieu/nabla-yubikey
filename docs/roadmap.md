@@ -2,6 +2,8 @@
 
 > Réconciliation mise à jour le 2026-12-20 (base master `48ef13a`, PR #25 fusionnée) : lots 2 et PT-01 déjà livrés ; corrections des compteurs OpenPGP/PIV et du contrat Compose historiques. Cette passe complète les neuf réceptions initiales et trois suivantes dans les [fiches de réception Workstation](roadmap-recettage.md), toutes **NOT_RUN**, sans nouvelle réalisation matérielle ([trace](runbooks/20261220-openclaw-roadmap-pass.md)).
 
+> Passe du 21/12, base master `01688e4` (PR #26) : fiabilisation P1 de la politique PKI, sans réception matérielle ; [preuves et suites](runbooks/20261221-openclaw-roadmap-pass.md).
+
 > **Source de vérité cible :** `nabla-yubikey`. Cette roadmap suit uniquement le code client et les procédures matérielles. L'infrastructure NFS/ZFS et les exports appartiennent à `nabla-compose` ; les dépendances Ubuntu à `ansible-workstation`. Le dépôt public ne contient aucun secret. **Aucune opération sur la carte n'est autorisée par ce document.**
 
 ## État vérifié dans Git
