@@ -36,3 +36,15 @@ est préparée, pas exécutée. Porte complète : voir rapport au SHA publié.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P1 | RUNTIME | NOT_RUN : labo PKI et accord de confiance indisponibles sur la devbox | Propriétaire et mainteneur PKI après revue ; [fiche](../recettes/pki-p1-confiance.md) (`docs/recettes/pki-p1-confiance.md`) |
+
+## Item suivant — lot 0
+
+P0 : déverrouillage Vaultwarden via pass. Diagnostic, tests et fiche relus ;
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_pass_gpg_key_readonly.py -q` :
+11 tests PASS. Aucun nouveau défaut reproduit ; pas de code artificiel.
+Statuts expurgés, absence d'autostart GnuPG et références ambiguës couverts.
+La fiche existante reste applicable, sans copie supplémentaire.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| 0 — déverrouillage Vaultwarden par YubiKey | RUNTIME | NOT_RUN : cartes, magasin pass et coffre indisponibles sur la devbox | Propriétaire après accord ; [fiche](../recettes/lot-0-vaultwarden.md) (`docs/recettes/lot-0-vaultwarden.md`) |
