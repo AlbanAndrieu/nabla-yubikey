@@ -40,3 +40,16 @@ La validation du type précède désormais la déduplication des EKU.
 L'approbation de l'ADR n'est pas simulée. Le défaut proposé reste l'absence
 de déploiement de confiance ; toute mutation matérielle, signature ou
 publication requiert un accord distinct, non donné par la passe.
+
+## Item suivant — lot 0, déverrouillage Vaultwarden
+
+P0 : `pass` chiffre le mot de passe via OpenPGP. Diagnostic et fiche existants
+relus ; `AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_pass_gpg_key_readonly.py -q` :
+11 tests PASS. Pas de nouveau défaut reproduit, aucun appel réel GnuPG.
+`ON_CARD_ONLY` reste une référence locale, pas la présence physique d'une
+carte ni la preuve que les deux cartes déverrouillent le coffre. Fiche existante
+conservée sans doublon ; seule la preuve du jour est ajoutée à la roadmap.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| 0 — déverrouillage Vaultwarden par YubiKey | RUNTIME | NOT_RUN : matériel, magasin pass et coffre non accessibles sur devbox | Propriétaire après accord séparé de lecture et authentification ; [fiche](../recettes/lot-0-vaultwarden.md) (`docs/recettes/lot-0-vaultwarden.md`) |
