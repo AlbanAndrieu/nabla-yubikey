@@ -71,3 +71,15 @@ physique. Pas de nouveau validateur ni de refactoring sans besoin mesuré.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | 3 — récupération age/SOPS | RUNTIME | NOT_RUN : supports indépendants et restauration réelle indisponibles sur la devbox | Propriétaire après accord de restauration ; [fiche](../recettes/lot-3-recuperation-age-sops.md) (`docs/recettes/lot-3-recuperation-age-sops.md`) |
+
+## Item suivant — lot 4
+
+P0 : séquestre USB/NFS et permissions strictes. Contrats et fiche relus ;
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_usb_identity_backup_nfs4_acl.py -q` :
+11 tests PASS ; même commande avec `test_yubikey_escrow_nfs_copy.py` :
+12 tests PASS. Refus d'écrasement et permissions simulées couverts ;
+aucun accès SSH/NFS réel ni défaut nouveau reproduit, aucun code artificiel.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| 4 — escrow USB/NFS | RUNTIME | NOT_RUN : USB, permissions NFS effectives et restauration indisponibles sur la devbox | Propriétaire et mainteneur Compose après accord ; [fiche](../recettes/lot-4-escrow-usb-nfs.md) (`docs/recettes/lot-4-escrow-usb-nfs.md`) |
