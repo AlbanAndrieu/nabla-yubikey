@@ -337,3 +337,20 @@ pas d'optimisation de performance faute de problème mesuré.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P3 | RUNTIME | NOT_RUN : laboratoire, renouvellement, publication CRL et corrélation d'audit absents sur devbox | Propriétaire et mainteneur laboratoire après accord ; [fiche](../recettes/pki-p3-cycle.md) (`docs/recettes/pki-p3-cycle.md`) |
+
+
+## Item suivant du 21 décembre — P4 reprise PKI
+
+Le contrôle documentaire reconnaissait DONE dans NOT_DONE/UNDONE et les
+suffixes DONE_UNKNOWN/NOT_RUN_EXTRA : quatre faux statuts reproduits.
+La grammaire exige maintenant une déclaration explicite et un statut entier.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_pki_recovery_runbook.py -v` :
+avant FAIL (4 sous-cas), après PASS (7 tests). Les cinq exercices du runbook
+restent NOT_RUN : ce correctif ne les exécute pas.
+Consolidation P4 : ligne et fiche indexée, réemploi du runbook sans recopier
+ses actions réservées. Vue site séparée, aucune publication dans un autre
+dépôt pendant cette passe. Robustesse locale, aucune optimisation mesurée.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P4 | RUNTIME | NOT_RUN : exercices Vault, cartes et sauvegardes indisponibles ; vue publique hors dépôt de cette passe | Propriétaire, mainteneurs laboratoire et site après accords ; [fiche](../recettes/pki-p4-reprise.md) (`docs/recettes/pki-p4-reprise.md`) |
