@@ -34,7 +34,8 @@ def verdicts(path: Path) -> list[str]:
 def compare(primary: list[str], backup: list[str]) -> tuple[str, list[str]]:
     detail = []
     for label, run in (("primary", primary), ("backup", backup)):
-        if not any(CARD_OK in v and v.startswith("✅") for v in run):
+        if (run.count(f"✅ {CARD_OK}") != 1
+                or any("GnuPG ne détecte pas la carte" in v for v in run)):
             detail.append(f"{label}: carte OpenPGP non détectée")
     if detail:
         return "GPG_CARD_PAIR_CARD_NOT_DETECTED", detail

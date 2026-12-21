@@ -24,7 +24,7 @@
 - [ ] Comparer le résultat avec chacune des deux clés, une à la fois.
       Part code (CODED) : enregistrer `diagnose-gpg-smartcard.sh --check` par clé,
       puis `just yubikey-gpg-pair-compare <primaire.txt> <secours.txt>` ;
-      attendu `GPG_CARD_PAIR_CONSISTENT`. Recette matérielle NOT_RUN.
+      attendu `GPG_CARD_PAIR_CONSISTENT`. **CODED / TESTED 21/12** : verdict exact unique exigé et contradiction refusée, trois faux accords reproduits puis corrigés ; 6 tests hors ligne PASS. [Fiche de réception](recettes/gpg-comparaison-paire.md), matériel **NOT_RUN**.
 
 Test de validation :
 
