@@ -26,6 +26,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P2 | [Chaîne CSR / certificat](recettes/pki-p2-chaine.md) (`docs/recettes/pki-p2-chaine.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
 
+| P3 | [Cycle de vie PKI](recettes/pki-p3-cycle-vie.md) (`docs/recettes/pki-p3-cycle-vie.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent

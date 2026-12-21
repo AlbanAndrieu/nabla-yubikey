@@ -320,3 +320,19 @@ Pas de refactoring supplémentaire utile ni de mesure de performance.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P2 | RUNTIME | NOT_RUN : carte de test, Vault et attestation matérielle indisponibles ici | Propriétaire après accords séparés ; [fiche](../recettes/pki-p2-chaine.md) (`docs/recettes/pki-p2-chaine.md`) |
+
+
+## Item suivant du 21 décembre — P3 cycle de vie
+
+Un nom contenant « revoked » produisait REVOKED même après une vérification
+réussie ; une erreur d'exécution OpenSSL produisait EXPIRED. Deux échecs
+reproduits avant correction. Les codes structurés de vérification remplacent
+la recherche de mots dans le sujet ; une erreur d'exécution reste illisible.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_piv_cert_lifecycle.py -v` :
+avant FAIL (2), après PASS (7 tests). La révocation cryptographique synthétique
+reste testée, aucune CRL réelle publiée. Statut, index et fiche consolidés ;
+aucun ordonnanceur concurrent ni optimisation sans mesure ajoutés.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P3 | RUNTIME | NOT_RUN : renouvellement, publication CRL et audit du labo indisponibles ici | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-p3-cycle-vie.md) (`docs/recettes/pki-p3-cycle-vie.md`) |
