@@ -76,3 +76,16 @@ fiches existantes conservées et preuve du jour portée dans la roadmap.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | 3 — récupération age/SOPS | RUNTIME | NOT_RUN : supports indépendants et secrets non disponibles sur devbox | Propriétaire après accord de restauration isolée ; [fiche](../recettes/lot-3-recuperation-age-sops.md) (`docs/recettes/lot-3-recuperation-age-sops.md`) |
+
+## Item suivant — lot 4, escrow USB/NFS
+
+P0 : sauvegardes de secours, contrats et fiche relus. Avec `AGENT_EXECUTION_MODE=offline`,
+`python3 -m unittest discover -s tests -p test_usb_identity_backup_nfs4_acl.py -q` :
+11 tests PASS ; `python3 -m unittest discover -s tests -p test_yubikey_escrow_nfs_copy.py -q` :
+12 tests PASS. Permissions et publication sans écrasement simulées, aucun
+SSH/NFS réel ni archive personnelle. Aucun nouveau défaut reproduit ; fiche
+existante réutilisée, états historiques distingués de cette revérification.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| 4 — escrow USB/NFS | RUNTIME | NOT_RUN : USB, montage NFS et droits effectifs indisponibles sur devbox | Propriétaire et mainteneur Compose après accords de lecture ; [fiche](../recettes/lot-4-escrow-usb-nfs.md) (`docs/recettes/lot-4-escrow-usb-nfs.md`) |
