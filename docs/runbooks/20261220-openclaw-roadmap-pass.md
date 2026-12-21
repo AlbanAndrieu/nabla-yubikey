@@ -280,3 +280,27 @@ Aucune nouvelle sonde ni extension aux données identifiantes.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P0 | RUNTIME | NOT_RUN : cartes et revue PKI privées indisponibles sur devbox | Propriétaire après accord PIV ; [fiche](../recettes/pki-p0-inventaire.md) (`docs/recettes/pki-p0-inventaire.md`) |
+
+
+## Passe du 21 décembre — P1 confiance PKI
+
+Premier item non parqué, `docs/roadmap-vault-pki.md:25` : empêcher une
+politique contradictoire de déclarer à tort une confiance PKI conforme.
+Quatre doublons JSON contradictoires donnaient `PKI_TRUST_POLICY_OK` ;
+deux EKU structurés provoquaient une exception non maîtrisée. Refus des
+doublons dès le décodage et contrôle des types avant déduplication.
+
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_pki_trust_policy.py -v` :
+avant FAIL (4 échecs, 2 erreurs), après PASS (8 tests). Aucun matériel,
+Vault ou réseau appelé. Le choix réversible conserve l'ADR PROPOSED et
+son schéma fermé, sans élargissement des usages autorisés.
+
+Consolidation : statuts P1 et fiche indexée ; anciennes réalisations P2–P4
+conservées comme historiques ; une seule procédure de confiance, pas de
+validateur concurrent. Priorité à la chaîne/CRL du labo avant déploiement.
+Robustesse améliorée, performance NOT_RUN : aucune lenteur observée,
+optimisation à reprendre par coder seulement si un défaut mesurable apparaît.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P1 | RUNTIME | NOT_RUN : labo PKI, CA/CRL et audit réels indisponibles sur devbox | Propriétaire et mainteneur PKI après revue ; [fiche](../recettes/pki-p1-confiance.md) (`docs/recettes/pki-p1-confiance.md`) |
