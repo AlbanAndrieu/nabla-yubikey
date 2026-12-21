@@ -305,3 +305,18 @@ une optimisation seulement sur mesure d'un besoin de cet item.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P1 | RUNTIME | NOT_RUN : laboratoire Vault isolé et preuves CA/CRL indisponibles sur devbox | Propriétaire et mainteneur laboratoire après accord ; [fiche](../recettes/pki-p1-confiance.md) (`docs/recettes/pki-p1-confiance.md`) |
+
+
+## Item suivant du 21 décembre — P2 chaîne CSR / certificat
+
+Objectif : ne pas confondre contrôle des PEM publics et preuve de génération
+sur carte. Script et tests relus, 7 tests `test_piv_csr_cert_chain.py` PASS
+avec OpenSSL et clés jetables synthétiques. Chaîne valide, mauvaise CA,
+CSR différente, usage serveur seul et clé privée refusés. Aucun défaut
+supplémentaire reproduit ; pas de prototype de mutation sans approbation.
+Statuts P2 et fiche indexée consolidés ; P1 reste préalable, aucune nouvelle
+sonde ni optimisation artificielle. Recettes antérieures non dupliquées.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P2 | RUNTIME | NOT_RUN : carte de test, génération autorisée, signature Vault, import et preuve de non-exportabilité absents | Propriétaire et mainteneur laboratoire, accords par action ; [fiche](../recettes/pki-p2-chaine.md) (`docs/recettes/pki-p2-chaine.md`) |
