@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 SOURCE = Path(__file__).resolve().parents[1] / "scripts/workstation/check-piv-cert-lifecycle.py"
 spec = importlib.util.spec_from_file_location("piv_life", SOURCE)
@@ -91,6 +92,18 @@ class CertLifecycle(unittest.TestCase):
         self.assertEqual(m.evaluate(self.t("ok.pem"), self.t("ca.pem") + self.t("ca.key"), self.t("ca.crl")),
                          "PRIVATE_KEY_PRESENT")
         self.assertEqual(m.evaluate("garbage"), "CERT_UNREADABLE")
+
+    def test_subject_text_does_not_prove_revocation(self):
+        with patch.object(m, "expiry_state", return_value="OK"), patch.object(
+                m, "_openssl", return_value=(0, "CN = revoked-fixture\ncert.pem: OK\n")):
+            self.assertEqual(m.evaluate("public", "ca", "crl"), "OK")
+        with patch.object(m, "expiry_state", return_value="OK"), patch.object(
+                m, "_openssl", return_value=(2, "CN = revoked-fixture\nerror 20 at 0 depth lookup: unable to get local issuer certificate\n")):
+            self.assertEqual(m.evaluate("public", "ca", "crl"), "CHAIN_INVALID")
+
+    def test_checkend_execution_error_is_not_expiration(self):
+        with patch.object(m, "_openssl", side_effect=[(0, ""), (127, "")]):
+            self.assertEqual(m.expiry_state("public.pem"), "CERT_UNREADABLE")
 
     def test_cli_exit_codes(self):
         out = io.StringIO()
