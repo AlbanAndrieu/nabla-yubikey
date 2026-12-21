@@ -304,3 +304,19 @@ optimisation à reprendre par coder seulement si un défaut mesurable apparaît.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P1 | RUNTIME | NOT_RUN : labo PKI, CA/CRL et audit réels indisponibles sur devbox | Propriétaire et mainteneur PKI après revue ; [fiche](../recettes/pki-p1-confiance.md) (`docs/recettes/pki-p1-confiance.md`) |
+
+
+## Item suivant du 21 décembre — P2 chaîne CSR / certificat
+
+Le contrôle acceptait clientAuth accompagné de serverAuth, contraire à
+l'ADR P1. Un certificat de test jetable a reproduit ce faux accord.
+Les usages étendus sont maintenant comparés exactement à la liste P1.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_piv_csr_cert_chain.py -v` :
+avant FAIL (1), après PASS (8 tests). CSR, CA et clés entièrement synthétiques,
+aucune carte ni requête Vault. Ligne P2 et index consolidés, pas de procédure
+de mutation ajoutée ; priorité à la réception P1 avant essai P2 matériel.
+Pas de refactoring supplémentaire utile ni de mesure de performance.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P2 | RUNTIME | NOT_RUN : carte de test, Vault et attestation matérielle indisponibles ici | Propriétaire après accords séparés ; [fiche](../recettes/pki-p2-chaine.md) (`docs/recettes/pki-p2-chaine.md`) |
