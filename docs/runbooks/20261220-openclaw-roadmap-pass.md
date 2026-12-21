@@ -350,3 +350,18 @@ Pas de refactoring artificiel ; performance NOT_RUN, aucune lenteur constatée.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P4 | RUNTIME | NOT_RUN : Vault, cartes et sauvegardes indisponibles ici ; vue nabla-site-alban hors périmètre | Propriétaire et mainteneurs PKI/site après revue ; [fiche](../recettes/pki-p4-reprise.md) (`docs/recettes/pki-p4-reprise.md`) |
+
+
+## Item suivant du 21 décembre — comparaison GPG de la paire
+
+P0 : trois faux accords reproduits sur verdict positif suffixé, répété ou
+contradictoire. Le comparateur exige maintenant un verdict exact unique et
+refuse un verdict d'absence. `AGENT_EXECUTION_MODE=offline python3 -m unittest
+discover -s tests -p test_gpg_diagnostic_runs_compare.py -v` : avant FAIL
+(3 sous-cas), après PASS (6 tests). Uniquement fichiers synthétiques, aucun
+GnuPG réel. Ligne de roadmap, fiche et index consolidés ; comparaison réutilisée,
+pas de diagnostic concurrent. Performance NOT_RUN, aucun besoin mesuré.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Comparer le résultat avec chacune des deux clés, u | RUNTIME | NOT_RUN : cartes et GnuPG réels absents sur devbox | Propriétaire après accord de lecture ; [fiche](../recettes/gpg-comparaison-paire.md) (`docs/recettes/gpg-comparaison-paire.md`) |

@@ -51,6 +51,15 @@ class CompareRuns(unittest.TestCase):
         r = subprocess.run([sys.executable, str(SCRIPT)], capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)
 
+    def test_card_success_must_be_exact_and_unique(self):
+        for text in ("✅ GnuPG détecte la carte OpenPGP peut-être\n",
+                     GOOD + "✅ GnuPG détecte la carte OpenPGP\n",
+                     GOOD + "⚠️ GnuPG ne détecte pas la carte (sortie volontairement masquée)\n"):
+            with self.subTest(text=text):
+                r = run(text, text)
+                self.assertEqual(r.returncode, 1)
+                self.assertIn("GPG_CARD_PAIR_CARD_NOT_DETECTED", r.stdout)
+
     def test_recipe_references_existing_script(self):
         self.assertIn("scripts/workstation/compare-gpg-diagnostic-runs.py",
                       (ROOT / "compose.just").read_text(encoding="utf-8"))
