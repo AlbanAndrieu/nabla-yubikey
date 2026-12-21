@@ -64,3 +64,15 @@ aucune authentification réelle. Pas de seconde fiche ni changement artificiel.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | 0b — paire de YubiKey interchangeables | RUNTIME | NOT_RUN : cartes, comptes et secours indépendants non accessibles ici | Propriétaire après accord d'authentification ; [fiche](../recettes/lot-0b-interchangeabilite.md) (`docs/recettes/lot-0b-interchangeabilite.md`) |
+
+## Item suivant — lot 3, récupération age/SOPS
+
+P0 : validateur et fiche relus ; `AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_recovery_backup_attestation.py -q` :
+10 tests PASS, dates calendaires canoniques, doublons contradictoires et
+valeurs non booléennes refusés. Correctifs historiques conservés, aucun
+défaut supplémentaire reproduit. Une attestation n'est pas une restauration ;
+fiches existantes conservées et preuve du jour portée dans la roadmap.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| 3 — récupération age/SOPS | RUNTIME | NOT_RUN : supports indépendants et secrets non disponibles sur devbox | Propriétaire après accord de restauration isolée ; [fiche](../recettes/lot-3-recuperation-age-sops.md) (`docs/recettes/lot-3-recuperation-age-sops.md`) |
