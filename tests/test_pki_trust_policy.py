@@ -42,6 +42,20 @@ class PkiTrustPolicy(unittest.TestCase):
         self.assertEqual(m.evaluate(OK | {"eku": []}), "BAD_EKU")
         self.assertEqual(m.evaluate(OK | {"eku": ["clientAuth", "clientAuth"]}), "BAD_EKU")
 
+    def test_structured_eku_is_refused_without_exception(self):
+        for value in ([{}], [[]], ["clientAuth", {}], [None], [True]):
+            with self.subTest(eku=value):
+                self.assertEqual(self.run_cli(json.dumps(OK | {"eku": value})),
+                                 (1, "PKI_TRUST_POLICY_REFUSED:BAD_EKU"))
+
+    def test_duplicate_json_fields_are_refused(self):
+        for prefix in ('"audit_enabled":false,', '"leaf_ttl_days":9999,',
+                       '"eku":["serverAuth"],', '"schema":"vault-pki-trust/v1",'):
+            with self.subTest(prefix=prefix):
+                content = "{" + prefix + json.dumps(OK)[1:]
+                self.assertEqual(self.run_cli(content),
+                                 (1, "PKI_TRUST_POLICY_REFUSED:UNREADABLE"))
+
     def test_ttl_and_crl_bounds(self):
         self.assertEqual(m.evaluate(OK | {"leaf_ttl_days": 1825}), "TTL_ORDER")
         self.assertEqual(m.evaluate(OK | {"root_ttl_days": 1000}), "TTL_ORDER")

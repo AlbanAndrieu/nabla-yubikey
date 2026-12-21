@@ -14,10 +14,10 @@
 
 ## Contrôle hors ligne
 
-`just pki-trust-policy <fichier.json>` valide une déclaration au schéma fermé `vault-pki-trust/v1` (huit booléens obligatoires, trois TTL en jours, délai CRL, liste d'EKU). Sortie `PKI_TRUST_POLICY_OK` ou `PKI_TRUST_POLICY_REFUSED:<raison>`. C'est une déclaration humaine : elle ne prouve pas l'état réel de la CA.
+`just pki-trust-policy <fichier.json>` valide une déclaration au schéma fermé `vault-pki-trust/v1` (huit booléens obligatoires, trois TTL en jours, délai CRL, liste d'EKU). Sortie `PKI_TRUST_POLICY_OK` ou `PKI_TRUST_POLICY_REFUSED:<raison>`. Les champs répétés sont refusés, même identiques, et les EKU non textuels sont rejetés sans exception. C'est une déclaration humaine : elle ne prouve pas l'état réel de la CA.
 
 ## Hors périmètre / non fait
 
 - Approbation de cet ADR : propriétaire (DÉCISION).
-- CA et CRL validées en labo isolé : NOT_RUN (RUNTIME).
+- CA et CRL validées en labo isolé : NOT_RUN (RUNTIME), [fiche de réception P1](../recettes/pki-p1-confiance.md).
 - Le certificat professionnel reste sous la PKI d'entreprise ; aucune CA personnelle dans Entra ID sans validation IAM.

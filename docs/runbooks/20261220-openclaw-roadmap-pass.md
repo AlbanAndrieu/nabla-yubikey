@@ -280,3 +280,28 @@ Aucune nouvelle sonde ni extension aux données identifiantes.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P0 | RUNTIME | NOT_RUN : cartes et revue PKI privées indisponibles sur devbox | Propriétaire après accord PIV ; [fiche](../recettes/pki-p0-inventaire.md) (`docs/recettes/pki-p0-inventaire.md`) |
+
+
+## Passe du 21 décembre — P1 confiance PKI
+
+Premier item non parqué, `docs/roadmap-vault-pki.md:25` : éviter qu'une
+politique de confiance ambiguë paraisse valide. Quatre doublons JSON
+acceptés à tort et trois exceptions sur EKU structurés reproduits avant
+correction. Le validateur refuse désormais tous les champs répétés et
+contrôle les types avant de dédupliquer les usages.
+
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_pki_trust_policy.py -v` :
+avant FAIL (4 échecs, 3 erreurs), après PASS (8 tests).
+Aucune donnée réelle, aucun appel Vault ou carte ; les déclarations restent
+une preuve de format, pas une preuve de confiance opérationnelle.
+
+Consolidation : ligne P1 et ADR actualisées, fiche unique indexée sans
+recopie des procédures. Base master `01688e4` (PR #26 fusionnée) ; les lots
+antérieurs restent historiques. Priorité aux réceptions P0 avant mise en
+application PKI. Robustesse améliorée au même périmètre, sans dépendance
+ajoutée ; performance NOT_RUN, aucune lenteur reproduite. Coder reprendra
+une optimisation seulement sur mesure d'un besoin de cet item.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P1 | RUNTIME | NOT_RUN : laboratoire Vault isolé et preuves CA/CRL indisponibles sur devbox | Propriétaire et mainteneur laboratoire après accord ; [fiche](../recettes/pki-p1-confiance.md) (`docs/recettes/pki-p1-confiance.md`) |
