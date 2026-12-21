@@ -22,6 +22,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 | P2 | [Catalogue de conformité](recettes/catalogue-conformite.md) (`docs/recettes/catalogue-conformite.md`) | Propriétaire et mainteneur catalogue | NOT_RUN |
 | P0 | [Inventaire PIV PKI](recettes/pki-p0-inventaire.md) (`docs/recettes/pki-p0-inventaire.md`) | Propriétaire | NOT_RUN |
 
+| P1 | [Confiance PKI](recettes/pki-p1-confiance.md) (`docs/recettes/pki-p1-confiance.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent
