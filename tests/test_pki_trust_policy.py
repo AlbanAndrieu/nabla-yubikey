@@ -43,7 +43,7 @@ class PkiTrustPolicy(unittest.TestCase):
         self.assertEqual(m.evaluate(OK | {"eku": ["clientAuth", "clientAuth"]}), "BAD_EKU")
 
     def test_eku_structured_values_refused(self):
-        for value in (["clientAuth", {}], ["clientAuth", []], ["clientAuth", 1]):
+        for value in (["clientAuth", {}], ["clientAuth", []], ["clientAuth", 1], [None], [True]):
             with self.subTest(value=value):
                 self.assertEqual(m.evaluate(OK | {"eku": value}), "BAD_EKU")
 

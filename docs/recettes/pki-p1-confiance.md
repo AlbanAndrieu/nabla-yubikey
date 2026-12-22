@@ -26,11 +26,14 @@ expurgée conforme à l'ADR et des certificats/CRL publics déjà disponibles :
 just pki-trust-policy "$DECLARATION_PKI"
 openssl verify -CAfile "$ROOT_CA_PUBLIC" "$INTERMEDIATE_CA_PUBLIC"
 openssl crl -in "$CRL_PUBLIC" -noout -verify -CAfile "$INTERMEDIATE_CA_PUBLIC"
-openssl verify -CAfile "$ROOT_CA_PUBLIC" -untrusted "$INTERMEDIATE_CA_PUBLIC" -CRLfile "$CRL_PUBLIC" -crl_check "$LEAF_PUBLIC"
+openssl verify -CAfile "$ROOT_CA_PUBLIC" -untrusted "$INTERMEDIATE_CA_PUBLIC" -CRLfile "$CRL_PUBLIC" -crl_check -purpose sslclient "$LEAF_PUBLIC"
 ```
 
 Le dernier contrôle doit être exécuté sur un certificat valide puis sur un
-certificat déjà révoqué du labo. Les chemins et sorties restent privés.
+certificat déjà révoqué du labo. Le refus attendu est l'erreur OpenSSL 23
+(certificat révoqué) ; une autre erreur ne prouve pas la révocation.
+`-purpose sslclient` vérifie l'usage clientAuth exigé par l'ADR.
+Les chemins et sorties restent privés.
 Vérifier séparément l'accessibilité des points CA/CRL depuis les validateurs
 cibles selon les procédures approuvées du labo ; aucune adresse publique ou
 nouvelle exposition réseau n'est créée par cette fiche.

@@ -102,8 +102,10 @@ class CertLifecycle(unittest.TestCase):
             self.assertEqual(m.evaluate("public", "ca", "crl"), "CHAIN_INVALID")
 
     def test_checkend_execution_error_is_not_expiration(self):
-        with patch.object(m, "_openssl", side_effect=[(0, ""), (127, "")]):
-            self.assertEqual(m.expiry_state("public.pem"), "CERT_UNREADABLE")
+        # Code d'erreur OpenSSL, commande absente ou processus tué : jamais une échéance.
+        for code in (2, 127, -9):
+            with self.subTest(code=code), patch.object(m, "_openssl", side_effect=[(0, ""), (code, "")]):
+                self.assertEqual(m.expiry_state("public.pem"), "CERT_UNREADABLE")
 
     def test_cli_exit_codes(self):
         out = io.StringIO()
