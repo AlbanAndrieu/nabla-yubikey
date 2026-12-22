@@ -28,7 +28,7 @@ def check(path: Path) -> str | None:
         m = re.search(rf"^## Scénario : {re.escape(name)}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
         if not m:
             return f"scénario absent {name}"
-        if not re.search(r"Exercice[^\n]*(NOT_RUN|DONE)", m.group(1)):
+        if not re.search(r"\bExercice(?: de restauration)?[ \t]*:[ \t]*(?:NOT_RUN|DONE)\b", m.group(1)):
             return f"exercice non déclaré {name}"
     if "## Garde-fous" not in text:
         return "garde-fous absents"

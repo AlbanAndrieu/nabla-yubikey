@@ -343,7 +343,9 @@ aucun ordonnanceur concurrent ni optimisation sans mesure ajoutés.
 Code existant relu, cinq scénarios et garde-fous présents.
 `AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_pki_recovery_runbook.py -v` :
 PASS (6 tests) ; `just pki-recovery-runbook` : PKI_RECOVERY_RUNBOOK_OK.
-Aucun nouveau défaut reproduit ni réalisation historique revendiquée.
+Reprise du 22/12 (sauvegarde `2d5898d7`, commit `8be7830`) : le contrôle
+acceptait `NOT_DONE`, `UNDONE`, `DONE_UNKNOWN` et `NOT_RUN_EXTRA` ; il exige
+désormais « Exercice : NOT_RUN|DONE » entier. Avant FAIL (4 sous-cas), après PASS (7 tests).
 Fiche et ligne P4 consolidées ; procédures existantes liées, pas dupliquées.
 Pas de refactoring artificiel ; performance NOT_RUN, aucune lenteur constatée.
 
