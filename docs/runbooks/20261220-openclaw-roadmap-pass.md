@@ -280,3 +280,90 @@ Aucune nouvelle sonde ni extension aux données identifiantes.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | P0 | RUNTIME | NOT_RUN : cartes et revue PKI privées indisponibles sur devbox | Propriétaire après accord PIV ; [fiche](../recettes/pki-p0-inventaire.md) (`docs/recettes/pki-p0-inventaire.md`) |
+
+
+## Passe du 21 décembre — P1 confiance PKI
+
+Premier item non parqué, `docs/roadmap-vault-pki.md:25` : empêcher une
+politique contradictoire de déclarer à tort une confiance PKI conforme.
+Quatre doublons JSON contradictoires donnaient `PKI_TRUST_POLICY_OK` ;
+deux EKU structurés provoquaient une exception non maîtrisée. Refus des
+doublons dès le décodage et contrôle des types avant déduplication.
+
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_pki_trust_policy.py -v` :
+avant FAIL (4 échecs, 2 erreurs), après PASS (8 tests). Aucun matériel,
+Vault ou réseau appelé. Le choix réversible conserve l'ADR PROPOSED et
+son schéma fermé, sans élargissement des usages autorisés.
+
+Consolidation : statuts P1 et fiche indexée ; anciennes réalisations P2–P4
+conservées comme historiques ; une seule procédure de confiance, pas de
+validateur concurrent. Priorité à la chaîne/CRL du labo avant déploiement.
+Robustesse améliorée, performance NOT_RUN : aucune lenteur observée,
+optimisation à reprendre par coder seulement si un défaut mesurable apparaît.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P1 | RUNTIME | NOT_RUN : labo PKI, CA/CRL et audit réels indisponibles sur devbox | Propriétaire et mainteneur PKI après revue ; [fiche](../recettes/pki-p1-confiance.md) (`docs/recettes/pki-p1-confiance.md`) |
+
+
+## Item suivant du 21 décembre — P2 chaîne CSR / certificat
+
+Le contrôle acceptait clientAuth accompagné de serverAuth, contraire à
+l'ADR P1. Un certificat de test jetable a reproduit ce faux accord.
+Les usages étendus sont maintenant comparés exactement à la liste P1.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_piv_csr_cert_chain.py -v` :
+avant FAIL (1), après PASS (8 tests). CSR, CA et clés entièrement synthétiques,
+aucune carte ni requête Vault. Ligne P2 et index consolidés, pas de procédure
+de mutation ajoutée ; priorité à la réception P1 avant essai P2 matériel.
+Pas de refactoring supplémentaire utile ni de mesure de performance.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P2 | RUNTIME | NOT_RUN : carte de test, Vault et attestation matérielle indisponibles ici | Propriétaire après accords séparés ; [fiche](../recettes/pki-p2-chaine.md) (`docs/recettes/pki-p2-chaine.md`) |
+
+
+## Item suivant du 21 décembre — P3 cycle de vie
+
+Un nom contenant « revoked » produisait REVOKED même après une vérification
+réussie ; une erreur d'exécution OpenSSL produisait EXPIRED. Deux échecs
+reproduits avant correction. Les codes structurés de vérification remplacent
+la recherche de mots dans le sujet ; une erreur d'exécution reste illisible.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_piv_cert_lifecycle.py -v` :
+avant FAIL (2), après PASS (7 tests). La révocation cryptographique synthétique
+reste testée, aucune CRL réelle publiée. Statut, index et fiche consolidés ;
+aucun ordonnanceur concurrent ni optimisation sans mesure ajoutés.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P3 | RUNTIME | NOT_RUN : renouvellement, publication CRL et audit du labo indisponibles ici | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-p3-cycle-vie.md) (`docs/recettes/pki-p3-cycle-vie.md`) |
+
+
+## Item suivant du 21 décembre — P4 reprise PKI
+
+Code existant relu, cinq scénarios et garde-fous présents.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_pki_recovery_runbook.py -v` :
+PASS (6 tests) ; `just pki-recovery-runbook` : PKI_RECOVERY_RUNBOOK_OK.
+Reprise du 22/12 (sauvegarde `2d5898d7`, commit `8be7830`) : le contrôle
+acceptait `NOT_DONE`, `UNDONE`, `DONE_UNKNOWN` et `NOT_RUN_EXTRA` ; il exige
+désormais « Exercice : NOT_RUN|DONE » entier. Avant FAIL (4 sous-cas), après PASS (7 tests).
+Fiche et ligne P4 consolidées ; procédures existantes liées, pas dupliquées.
+Pas de refactoring artificiel ; performance NOT_RUN, aucune lenteur constatée.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| P4 | RUNTIME | NOT_RUN : Vault, cartes et sauvegardes indisponibles ici ; vue nabla-site-alban hors périmètre | Propriétaire et mainteneurs PKI/site après revue ; [fiche](../recettes/pki-p4-reprise.md) (`docs/recettes/pki-p4-reprise.md`) |
+
+
+## Item suivant du 21 décembre — comparaison GPG de la paire
+
+P0 : trois faux accords reproduits sur verdict positif suffixé, répété ou
+contradictoire. Le comparateur exige maintenant un verdict exact unique et
+refuse un verdict d'absence. `AGENT_EXECUTION_MODE=offline python3 -m unittest
+discover -s tests -p test_gpg_diagnostic_runs_compare.py -v` : avant FAIL
+(3 sous-cas), après PASS (6 tests). Uniquement fichiers synthétiques, aucun
+GnuPG réel. Ligne de roadmap, fiche et index consolidés ; comparaison réutilisée,
+pas de diagnostic concurrent. Performance NOT_RUN, aucun besoin mesuré.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Comparer le résultat avec chacune des deux clés, u | RUNTIME | NOT_RUN : cartes et GnuPG réels absents sur devbox | Propriétaire après accord de lecture ; [fiche](../recettes/gpg-comparaison-paire.md) (`docs/recettes/gpg-comparaison-paire.md`) |

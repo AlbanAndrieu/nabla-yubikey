@@ -42,6 +42,29 @@ class PkiTrustPolicy(unittest.TestCase):
         self.assertEqual(m.evaluate(OK | {"eku": []}), "BAD_EKU")
         self.assertEqual(m.evaluate(OK | {"eku": ["clientAuth", "clientAuth"]}), "BAD_EKU")
 
+    def test_eku_structured_values_refused(self):
+        for value in (["clientAuth", {}], ["clientAuth", []], ["clientAuth", 1], [None], [True]):
+            with self.subTest(value=value):
+                self.assertEqual(m.evaluate(OK | {"eku": value}), "BAD_EKU")
+
+    def test_duplicate_json_fields_refused(self):
+        # Each override is a public PKI declaration field, not a credential.
+        # Test both conflicting and identical duplicates (last-wins JSON parsers
+        # would silently accept them).
+        conflicting_fields = {
+            "audit_enabled": False,
+            "leaf_ttl_days": 999,
+            "eku": ["serverAuth"],
+            "schema": "other",
+        }
+        for overrides in (conflicting_fields, OK):
+            for name, value in overrides.items():
+                with self.subTest(name=name, identical=value == OK[name]):
+                    duplicate = json.dumps({name: value})[:-1]
+                    content = duplicate + "," + json.dumps(OK)[1:]
+                    self.assertEqual(self.run_cli(content),
+                                     (1, "PKI_TRUST_POLICY_REFUSED:UNREADABLE"))
+
     def test_ttl_and_crl_bounds(self):
         self.assertEqual(m.evaluate(OK | {"leaf_ttl_days": 1825}), "TTL_ORDER")
         self.assertEqual(m.evaluate(OK | {"root_ttl_days": 1000}), "TTL_ORDER")

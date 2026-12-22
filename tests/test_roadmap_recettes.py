@@ -4,7 +4,9 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNBOOK = ROOT / "docs/runbooks/20261220-openclaw-roadmap-pass.md"
+# Même règle que le moteur pass-triage (nabla-openclaw) : seuls les parquages du dernier
+# runbook de passe comptent. Une nouvelle trace sans eux rouvrirait les items déjà parqués.
+RUNBOOK = sorted((ROOT / "docs/runbooks").glob("*roadmap*.md"))[-1]
 SECTIONS = ("Item", "Préconditions", "Commandes", "Critères d'acceptation", "Reçu")
 
 

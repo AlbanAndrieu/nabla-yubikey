@@ -14,7 +14,7 @@
 
 ## Contrôle hors ligne
 
-`just pki-trust-policy <fichier.json>` valide une déclaration au schéma fermé `vault-pki-trust/v1` (huit booléens obligatoires, trois TTL en jours, délai CRL, liste d'EKU). Sortie `PKI_TRUST_POLICY_OK` ou `PKI_TRUST_POLICY_REFUSED:<raison>`. C'est une déclaration humaine : elle ne prouve pas l'état réel de la CA.
+`just pki-trust-policy <fichier.json>` valide une déclaration au schéma fermé `vault-pki-trust/v1` (huit booléens obligatoires, trois TTL en jours, délai CRL, liste d'EKU). Sortie `PKI_TRUST_POLICY_OK` ou `PKI_TRUST_POLICY_REFUSED:<raison>`. Les champs JSON répétés (même identiques) et les valeurs EKU non textuelles sont refusés sans exposer leur contenu. [Réception en labo](../recettes/pki-p1-confiance.md). C'est une déclaration humaine : elle ne prouve pas l'état réel de la CA.
 
 ## Hors périmètre / non fait
 

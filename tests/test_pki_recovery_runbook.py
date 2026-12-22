@@ -31,6 +31,12 @@ class RecoveryRunbookTest(unittest.TestCase):
     def test_exercise_must_be_declared(self):
         self.assertIn("exercice non déclaré", self.mutated(lambda t: t.replace("Exercice : NOT_RUN", "Fait", 1)))
 
+    def test_ambiguous_exercise_status_refused(self):
+        for status in ("NOT_DONE", "DONE_UNKNOWN", "NOT_RUN_EXTRA", "UNDONE"):
+            with self.subTest(status=status):
+                self.assertIn("exercice non déclaré", self.mutated(
+                    lambda t: t.replace("Exercice : NOT_RUN", f"Exercice : {status}", 1)))
+
     def test_private_key_refused(self):
         self.assertEqual("clé privée", self.mutated(lambda t: t + "\n-----BEGIN " + "PRIVATE KEY-----\n"))
 

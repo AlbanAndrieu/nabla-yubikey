@@ -21,6 +21,11 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 | P1 | [Sauvegarde indépendante](recettes/sauvegarde-independante.md) (`docs/recettes/sauvegarde-independante.md`) | Propriétaire et mainteneur Ansible | NOT_RUN |
 | P2 | [Catalogue de conformité](recettes/catalogue-conformite.md) (`docs/recettes/catalogue-conformite.md`) | Propriétaire et mainteneur catalogue | NOT_RUN |
 | P0 | [Inventaire PIV PKI](recettes/pki-p0-inventaire.md) (`docs/recettes/pki-p0-inventaire.md`) | Propriétaire | NOT_RUN |
+| P1 | [Confiance PKI](recettes/pki-p1-confiance.md) (`docs/recettes/pki-p1-confiance.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
+| P2 | [Chaîne CSR / certificat](recettes/pki-p2-chaine.md) (`docs/recettes/pki-p2-chaine.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
+| P3 | [Cycle de vie PKI](recettes/pki-p3-cycle-vie.md) (`docs/recettes/pki-p3-cycle-vie.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
+| P4 | [Reprise PKI](recettes/pki-p4-reprise.md) (`docs/recettes/pki-p4-reprise.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
+| P0 | [Comparaison GPG de la paire](recettes/gpg-comparaison-paire.md) (`docs/recettes/gpg-comparaison-paire.md`) | Propriétaire | NOT_RUN |
 
 ## Décisions séparées
 
