@@ -38,8 +38,8 @@ Statut: CODED
       et les périphériques lecteurs. Les logs doivent être nettoyés avant partage.
       Part code (CODED) : `diagnose-gpg-smartcard.sh --readonly` résume les journaux
       pcscd et gpg-agent. **CODED / TESTED 24/12** : cinq fuites synthétiques
-      reproduites puis corrigées ; seuls les compteurs et cinq catégories fixes
-      sont affichés, jamais le texte libre des journaux ni le chemin GnuPG.
+      reproduites puis corrigées ; seuls les compteurs et cinq occurrences au plus
+      parmi quatre catégories fixes sont affichés, jamais le texte libre des journaux ni le chemin GnuPG.
       `tests/test_gpg_diagnostic_journal.py` : 9 tests hors ligne PASS.
       [Fiche de réception](recettes/gpg-journaux-services.md), lecture réelle **NOT_RUN**.
 - [ ] Après sauvegarde de `scdaemon.conf`, tester sur poste une seule variable
