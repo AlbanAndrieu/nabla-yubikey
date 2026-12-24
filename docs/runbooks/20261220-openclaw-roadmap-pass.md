@@ -385,4 +385,4 @@ Performance NOT_RUN : aucune lenteur reproduite ; coder reprendra si mesurée.
 
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
-| Inspecter systemctl status pcscd.service, journalc | RUNTIME | NOT_RUN : services et lecteurs Workstation indisponibles sur devbox | Propriétaire après accord de lecture ; docs/recettes/gpg-journaux-services.md |
+| Inspecter systemctl status pcscd.service, journalc | RUNTIME | NOT_RUN : services et lecteurs Workstation indisponibles sur devbox | Propriétaire après accord de lecture ; [fiche](../recettes/gpg-journaux-services.md) (`docs/recettes/gpg-journaux-services.md`) |
