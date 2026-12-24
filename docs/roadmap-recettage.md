@@ -26,6 +26,7 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 | P3 | [Cycle de vie PKI](recettes/pki-p3-cycle-vie.md) (`docs/recettes/pki-p3-cycle-vie.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
 | P4 | [Reprise PKI](recettes/pki-p4-reprise.md) (`docs/recettes/pki-p4-reprise.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
 | P0 | [Comparaison GPG de la paire](recettes/gpg-comparaison-paire.md) (`docs/recettes/gpg-comparaison-paire.md`) | Propriétaire | NOT_RUN |
+| P0 | [Journaux GPG et services](recettes/gpg-journaux-services.md) (`docs/recettes/gpg-journaux-services.md`) | Propriétaire sur Workstation | NOT_RUN |
 
 ## Décisions séparées
 

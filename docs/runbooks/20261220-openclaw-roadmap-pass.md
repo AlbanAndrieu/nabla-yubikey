@@ -367,3 +367,22 @@ pas de diagnostic concurrent. Performance NOT_RUN, aucun besoin mesuré.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Comparer le résultat avec chacune des deux clés, u | RUNTIME | NOT_RUN : cartes et GnuPG réels absents sur devbox | Propriétaire après accord de lecture ; [fiche](../recettes/gpg-comparaison-paire.md) (`docs/recettes/gpg-comparaison-paire.md`) |
+
+
+## Passe du 24 décembre — P0 journaux GPG et services
+
+Premier item ouvert non parqué dans la roadmap GPG : inspection pcscd,
+gpg-agent et lecteurs. Cinq fuites synthétiques reproduites (chemin hors home,
+IPv6, série alphanumérique, texte libre et séquence de terminal). Remplacement
+du masquage partiel par quatre catégories fermées ; cinq dernières occurrences
+au plus, compteur conservé. Le chemin GnuPG n'est plus affiché non plus.
+Tests hermétiques : gpg, gpgconf, systemctl et journalctl simulés ; aucun accès
+hôte ou carte. `test_gpg_diagnostic_journal.py` : avant FAIL (5 sous-cas), après
+PASS (9 tests) ; `bash -n` PASS. Fiche indexée et ligne P0 consolidée.
+Les réalisations PKI/comparaison déjà sur master ne sont pas celles de cette passe.
+Aucun diagnostic concurrent ajouté ; priorité à la réception P0 sur Workstation.
+Performance NOT_RUN : aucune lenteur reproduite ; coder reprendra si mesurée.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Inspecter systemctl status pcscd.service, journalc | RUNTIME | NOT_RUN : services et lecteurs Workstation indisponibles sur devbox | Propriétaire après accord de lecture ; docs/recettes/gpg-journaux-services.md |
