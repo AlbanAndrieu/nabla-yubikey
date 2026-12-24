@@ -1,6 +1,6 @@
 # Roadmap — extraction YubiKey / age / SOPS (30 octobre 2026)
 
-> Réconciliation mise à jour le 2026-12-21 (base master `01688e4`, PR #26 fusionnée) : les lots et réceptions du 20/12 sont historiques. Cette passe renforce P1 de la [roadmap PKI](roadmap-vault-pki.md), sans déploiement ; [fiches de réception Workstation](roadmap-recettage.md) toutes **NOT_RUN** ([trace](runbooks/20261220-openclaw-roadmap-pass.md)).
+> Réconciliation mise à jour le 2026-12-24 (base master `98ea682`, PR #27 fusionnée) : PKI et comparaison de paire livrées précédemment sont historiques. Cette passe corrige la confidentialité des journaux P0 de la [roadmap GPG](workstation-yubikey-gpg-vault-roadmap.md), sans déploiement ; [fiches de réception Workstation](roadmap-recettage.md) toutes **NOT_RUN** ([trace](runbooks/20261220-openclaw-roadmap-pass.md)).
 
 > **Source de vérité cible :** `nabla-yubikey`. Cette roadmap suit uniquement le code client et les procédures matérielles. L'infrastructure NFS/ZFS et les exports appartiennent à `nabla-compose` ; les dépendances Ubuntu à `ansible-workstation`. Le dépôt public ne contient aucun secret. **Aucune opération sur la carte n'est autorisée par ce document.**
 

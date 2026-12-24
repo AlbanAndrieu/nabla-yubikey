@@ -367,3 +367,78 @@ pas de diagnostic concurrent. Performance NOT_RUN, aucun besoin mesuré.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Comparer le résultat avec chacune des deux clés, u | RUNTIME | NOT_RUN : cartes et GnuPG réels absents sur devbox | Propriétaire après accord de lecture ; [fiche](../recettes/gpg-comparaison-paire.md) (`docs/recettes/gpg-comparaison-paire.md`) |
+
+
+## Passe du 24 décembre — P0 journaux GPG et services
+
+Premier item ouvert non parqué dans la roadmap GPG : inspection pcscd,
+gpg-agent et lecteurs. Cinq fuites synthétiques reproduites (chemin hors home,
+IPv6, série alphanumérique, texte libre et séquence de terminal). Remplacement
+du masquage partiel par quatre catégories fermées ; cinq dernières occurrences
+au plus, compteur conservé. Le chemin GnuPG n'est plus affiché non plus.
+Tests hermétiques : gpg, gpgconf, systemctl et journalctl simulés ; aucun accès
+hôte ou carte. `test_gpg_diagnostic_journal.py` : avant FAIL (5 sous-cas), après
+PASS (9 tests) ; `bash -n` PASS. Fiche indexée et ligne P0 consolidée.
+Les réalisations PKI/comparaison déjà sur master ne sont pas celles de cette passe.
+Aucun diagnostic concurrent ajouté ; priorité à la réception P0 sur Workstation.
+Performance NOT_RUN : aucune lenteur reproduite ; coder reprendra si mesurée.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Inspecter systemctl status pcscd.service, journalc | RUNTIME | NOT_RUN : services et lecteurs Workstation indisponibles sur devbox | Propriétaire après accord de lecture ; [fiche](../recettes/gpg-journaux-services.md) (`docs/recettes/gpg-journaux-services.md`) |
+
+
+## Item suivant du 24 décembre — transports GPG
+
+Deux erreurs reproduites : les profils pouvaient se chevaucher et un arrêt
+en échec n'interrompait pas la comparaison. Arrêt borné de l'agent jetable
+avant chaque profil suivant ; aucune action sur l'agent principal.
+`test_gpg_transport_one_variable.py` : avant FAIL (2), après PASS (5 tests),
+`bash -n` PASS. Aucun service réel arrêté : commandes entièrement simulées.
+Ligne P0, index et fiche consolidés ; une seule procédure de comparaison.
+Pas d'optimisation sans mesure ; priorité à la réception matérielle séparée.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Après sauvegarde de scdaemon.conf, tester sur post | RUNTIME | NOT_RUN : carte et PC/SC Workstation absents de la devbox | Propriétaire après accord matériel ; [fiche](../recettes/gpg-transports-isoles.md) (`docs/recettes/gpg-transports-isoles.md`) |
+
+
+## Item suivant du 24 décembre — rollback GPG local
+
+Code existant relu, sans duplication de procédure : rollback géré refuse
+les dérives et compare la baseline ; vérification carte distincte nécessaire.
+`test_yubikey_keepassxc_diagnostic_contract.py` : PASS (41 tests), dont les
+contrats du rollback géré, du test transactionnel et du profil partagé.
+Ces tests de contrats ne valent pas restauration réelle. Fiche et index liés,
+ligne P0 consolidée ; pas de mutation matérielle ni de correctif artificiel.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Définir un rollback local documenté et retester gp | RUNTIME | NOT_RUN : configuration, sauvegarde et carte privées absentes ; accord de restauration locale requis | Propriétaire ; [fiche](../recettes/gpg-rollback-local.md) (`docs/recettes/gpg-rollback-local.md`) |
+
+
+## Item suivant du 24 décembre — sous-clés et destinataires
+
+Diagnostic pass relu : `test_pass_gpg_key_readonly.py` PASS (11 tests).
+Il refuse ambiguïtés et ne publie pas les identifiants ; couverture limitée
+à pass, pas de succès inventé pour Git-crypt/PostgreSQL. L'inventaire des
+métadonnées publiques et configurations exactes nécessite la Workstation
+et le mainteneur des sauvegardes ; pas de nouvelle lecture de secrets codée.
+Fiche, index et ligne P0 consolidés ; conserver un diagnostic unique.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Identifier les sous-clés de signature, de chiffrem | RUNTIME | NOT_RUN : métadonnées publiques et configurations réelles absentes de la devbox | Propriétaire et mainteneur sauvegardes ; [fiche](../recettes/gpg-destinataires.md) (`docs/recettes/gpg-destinataires.md`) |
+
+
+## Item suivant du 24 décembre — sauvegarde privée GPG
+
+Runbook et attestation existants relus, pas de nouveau code d'export secret.
+`test_recovery_backup_attestation.py` : PASS (10 tests) ; limites déclaratives
+rappelées. Réception GPG distincte de la récupération age/SOPS, liée à la
+procédure existante sans duplication ni permission implicite de keytocard.
+Fiche, index et ligne P0 consolidés ; matériel et secrets restent privés.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Réaliser une sauvegarde privée hors ligne de GPG e | RUNTIME | NOT_RUN : secrets et supports indépendants réservés au propriétaire | Propriétaire après accord de restauration ; [fiche](../recettes/gpg-sauvegarde-restauration.md) (`docs/recettes/gpg-sauvegarde-restauration.md`) |

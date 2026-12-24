@@ -37,16 +37,26 @@ Statut: CODED
 - [ ] Inspecter `systemctl status pcscd.service`, `journalctl --user -u gpg-agent`
       et les périphériques lecteurs. Les logs doivent être nettoyés avant partage.
       Part code (CODED) : `diagnose-gpg-smartcard.sh --readonly` résume les journaux
-      pcscd et gpg-agent (5 erreurs max, chemins/séries/hex/mails/IP masqués ;
-      `tests/test_gpg_diagnostic_journal.py`). Lecture réelle sur poste NOT_RUN.
+      pcscd et gpg-agent. **CODED / TESTED 24/12** : cinq fuites synthétiques
+      reproduites puis corrigées ; seuls les compteurs et cinq catégories fixes
+      sont affichés, jamais le texte libre des journaux ni le chemin GnuPG.
+      `tests/test_gpg_diagnostic_journal.py` : 9 tests hors ligne PASS.
+      [Fiche de réception](recettes/gpg-journaux-services.md), lecture réelle **NOT_RUN**.
 - [ ] Après sauvegarde de `scdaemon.conf`, tester sur poste une seule variable
       à la fois : sélection du lecteur, puis option CCID/PCSC. Ne jamais désactiver
       un service système utilisé par d'autres applications sans étude d'impact.
       Part code (CODED) : `compare-gpg-card-transports.sh` isole une variable par profil
       temporaire (`pcsc` = `disable-ccid`, `ccid` = vide, `pcsc-shared` seul en plus) et ne
       touche jamais le `scdaemon.conf` réel (`tests/test_gpg_transport_one_variable.py`).
-      Sauvegarde et essai sur le poste réel NOT_RUN.
+      **CODED / TESTED 24/12** : arrêt borné de l'agent temporaire avant
+      le profil suivant ; arrêt non confirmé bloquant (2 échecs reproduits,
+      5 tests hors ligne PASS). [Fiche](recettes/gpg-transports-isoles.md).
+      Sauvegarde et essai sur le poste réel **NOT_RUN**.
 - [ ] Définir un rollback local documenté et retester `gpg --card-status`.
+      Contrats existants revérifiés le 24/12 : `test_yubikey_keepassxc_diagnostic_contract.py`
+      **41 tests hors ligne PASS** (dont rollback géré et essai transactionnel).
+      [Fiche de réception](recettes/gpg-rollback-local.md) : restauration du fichier
+      et lecture carte distinctes, toutes deux **NOT_RUN** sur poste réel.
 
 **Critère de fin :** la carte répond depuis GnuPG sur les deux YubiKeys;
 les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
@@ -55,8 +65,14 @@ les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
 
 - [ ] Identifier les sous-clés de signature, de chiffrement et les destinataires
       exacts de Git-crypt et des sauvegardes PostgreSQL.
+      Diagnostic pass existant revérifié le 24/12 : **11 tests hors ligne PASS**,
+      limité à un destinataire racine (pas une couverture Git-crypt/PostgreSQL).
+      [Inventaire local préparé](recettes/gpg-destinataires.md), réception **NOT_RUN**.
 - [ ] Réaliser une sauvegarde privée hors ligne de GPG et une restauration contrôlée,
       avant tout `keytocard`.
+      Attestation existante revérifiée le 24/12 : **10 tests hors ligne PASS** ;
+      elle ne prouve pas la restauration GPG. [Fiche dédiée](recettes/gpg-sauvegarde-restauration.md),
+      sauvegarde/restauration privées **NOT_RUN**, réservées au propriétaire.
 - [ ] Confirmer `git commit -S` et `git verify-commit`, `git-crypt unlock`
       depuis une copie et déchiffrer/restaurer une sauvegarde PostgreSQL isolée.
 - [ ] Concevoir deux identités matérielles utilisables après panne d'une seule clé.

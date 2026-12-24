@@ -24,16 +24,16 @@ case "${1:---readonly}" in
   --check      séance matérielle supervisée : peut démarrer scdaemon'; exit 0 ;;
   *) echo 'Unknown option' >&2; exit 2 ;;
 esac
-# Journaux nettoyés : jamais de ligne brute (séries, empreintes, chemins, IP).
+# Sortie sur liste fermée : aucun fragment arbitraire du journal n'est partagé.
+# Les données brutes restent à consulter localement par l'opérateur autorisé.
 sanitize_log() {
-  sed -E \
-    -e 's#(/home|/Users)/[^[:space:]]+#<chemin>#g' \
-    -e 's#/run/user/[0-9]+#/run/user/<uid>#g' \
-    -e 's/[0-9A-Fa-f]{16,}/<hex>/g' \
-    -e 's/[0-9]{6,}/<num>/g' \
-    -e 's/[[:alnum:]._+-]+@[[:alnum:].-]+/<mail>/g' \
-    -e 's/([0-9]{1,3}\.){3}[0-9]{1,3}/<ip>/g' \
-    -e 's/^[A-Z][a-z]{2} [ 0-9]{2} [0-9:]{8} [^ ]+ //'
+  awk '{
+    line = tolower($0)
+    if (line ~ /no such device/) print "DEVICE_UNAVAILABLE"
+    else if (line ~ /denied|refused/) print "ACCESS_REFUSED"
+    else if (line ~ /timeout/) print "TIMEOUT"
+    else print "ERROR_REPORTED"
+  }'
 }
 journal_summary() {
   local label="$1"; shift
@@ -48,7 +48,7 @@ journal_summary() {
   if [[ -z "${errs}" ]]; then
     ok "${label} : aucune erreur dans les 200 dernières lignes"
   else
-    warn "${label} : $(printf '%s\n' "${errs}" | wc -l | tr -d ' ') ligne(s) d'erreur (5 dernières, nettoyées)"
+    warn "${label} : $(printf '%s\n' "${errs}" | wc -l | tr -d ' ') ligne(s) d'erreur (5 dernières, catégories seules)"
     printf '%s\n' "${errs}" | tail -n 5 | sanitize_log | sed 's/^/   | /'
   fi
 }
@@ -58,7 +58,11 @@ for tool in gpg gpgconf gpg-connect-agent ykman systemctl; do
 done
 if command -v gpg >/dev/null; then gpg --version | head -n 2; fi
 if command -v gpgconf >/dev/null; then
-  printf 'GPG homedir: %s\n' "$(gpgconf --list-dirs homedir)"
+  if gpgconf --list-dirs homedir >/dev/null 2>&1; then
+    ok 'Répertoire GnuPG déterminé (chemin masqué)'
+  else
+    warn 'Répertoire GnuPG indéterminé'
+  fi
 fi
 heading 'Services utilisateur et PCSC'
 if command -v systemctl >/dev/null; then

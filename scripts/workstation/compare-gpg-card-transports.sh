@@ -24,7 +24,7 @@ cleanup() {
   trap - EXIT INT TERM
   for profile in pcsc ccid pcsc-shared; do
     if [[ -d "${work}/${profile}" ]]; then
-      GNUPGHOME="${work}/${profile}" gpgconf --kill gpg-agent >/dev/null 2>&1 || true
+      GNUPGHOME="${work}/${profile}" timeout 8 gpgconf --kill gpg-agent >/dev/null 2>&1 || true
     fi
   done
   rm -rf -- "${work}"
@@ -59,6 +59,12 @@ for transport in "${transports[@]}"; do
     else
       echo "⚠️ ${transport}: card access failed (details suppressed)"
     fi
+  fi
+  # Libérer l'agent du seul profil temporaire avant de tester un autre transport.
+  # Sinon PC/SC peut retenir le lecteur et fausser la comparaison CCID.
+  if ! GNUPGHOME="${profile}" timeout 8 gpgconf --kill gpg-agent >/dev/null 2>&1; then
+    echo "⚠️ ${transport}: arrêt de l'agent temporaire non confirmé ; comparaison interrompue" >&2
+    exit 1
   fi
 done
 echo '✅ Temporary GnuPG profiles will be removed; primary profile unchanged.'

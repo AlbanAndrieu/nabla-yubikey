@@ -13,10 +13,13 @@ FAKE_GPG = """#!/bin/sh
   stat -c 'MODE %a' "$GNUPGHOME/scdaemon.conf"; } >> "$GPG_FAKE_LOG"
 exit 0
 """
-FAKE_GPGCONF = "#!/bin/sh\nexit 0\n"
+FAKE_GPGCONF = """#!/bin/sh
+printf 'STOP %s\n' "$(basename "$GNUPGHOME")" >> "$GPG_FAKE_LOG"
+exit "${GPG_FAKE_STOP_EXIT:-0}"
+"""
 
 
-def run(mode):
+def run(mode, stop_exit=0):
     with tempfile.TemporaryDirectory() as d:
         for name, body in (("gpg", FAKE_GPG), ("gpgconf", FAKE_GPGCONF)):
             p = Path(d, name)
@@ -29,7 +32,7 @@ def run(mode):
         tmp.mkdir()
         log = Path(d, "log")
         env = {**os.environ, "PATH": f"{d}:{os.environ['PATH']}",
-               "GPG_FAKE_LOG": str(log), "TMPDIR": str(tmp), "HOME": str(home)}
+               "GPG_FAKE_LOG": str(log), "GPG_FAKE_STOP_EXIT": str(stop_exit), "TMPDIR": str(tmp), "HOME": str(home)}
         r = subprocess.run(["bash", str(SCRIPT), mode], env=env,
                            capture_output=True, text=True, timeout=60)
         text = log.read_text() if log.exists() else ""
@@ -44,6 +47,18 @@ class OneVariableAtATime(unittest.TestCase):
         self.assertIn("PROFILE pcsc\ndisable-ccid\nMODE 600\n", log)
         self.assertIn("PROFILE ccid\nMODE 600\n", log)  # profil vide
         self.assertNotIn("pcsc-shared\n", log)
+        self.assertEqual(original, "reader-port original\n")
+        self.assertEqual(leftovers, [])
+
+    def test_previous_agent_stops_before_next_profile(self):
+        r, log, _, _ = run("--run")
+        self.assertEqual(r.returncode, 0)
+        self.assertLess(log.index("STOP pcsc\n"), log.index("PROFILE ccid\n"))
+
+    def test_failed_stop_prevents_next_profile(self):
+        r, log, original, leftovers = run("--run", stop_exit=1)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertNotIn("PROFILE ccid", log)
         self.assertEqual(original, "reader-port original\n")
         self.assertEqual(leftovers, [])
 
