@@ -53,6 +53,10 @@ Statut: CODED
       5 tests hors ligne PASS). [Fiche](recettes/gpg-transports-isoles.md).
       Sauvegarde et essai sur le poste réel **NOT_RUN**.
 - [ ] Définir un rollback local documenté et retester `gpg --card-status`.
+      Contrats existants revérifiés le 24/12 : `test_yubikey_keepassxc_diagnostic_contract.py`
+      **41 tests hors ligne PASS** (dont rollback géré et essai transactionnel).
+      [Fiche de réception](recettes/gpg-rollback-local.md) : restauration du fichier
+      et lecture carte distinctes, toutes deux **NOT_RUN** sur poste réel.
 
 **Critère de fin :** la carte répond depuis GnuPG sur les deux YubiKeys;
 les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.

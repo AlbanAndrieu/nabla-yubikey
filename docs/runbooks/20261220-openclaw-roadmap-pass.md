@@ -401,3 +401,17 @@ Pas d'optimisation sans mesure ; priorité à la réception matérielle séparé
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Après sauvegarde de scdaemon.conf, tester sur post | RUNTIME | NOT_RUN : carte et PC/SC Workstation absents de la devbox | Propriétaire après accord matériel ; [fiche](../recettes/gpg-transports-isoles.md) (`docs/recettes/gpg-transports-isoles.md`) |
+
+
+## Item suivant du 24 décembre — rollback GPG local
+
+Code existant relu, sans duplication de procédure : rollback géré refuse
+les dérives et compare la baseline ; vérification carte distincte nécessaire.
+`test_yubikey_keepassxc_diagnostic_contract.py` : PASS (41 tests), dont les
+contrats du rollback géré, du test transactionnel et du profil partagé.
+Ces tests de contrats ne valent pas restauration réelle. Fiche et index liés,
+ligne P0 consolidée ; pas de mutation matérielle ni de correctif artificiel.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Définir un rollback local documenté et retester gp | RUNTIME | NOT_RUN : configuration, sauvegarde et carte privées absentes ; accord de restauration locale requis | Propriétaire ; [fiche](../recettes/gpg-rollback-local.md) (`docs/recettes/gpg-rollback-local.md`) |

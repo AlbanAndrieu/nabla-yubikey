@@ -28,6 +28,7 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 | P0 | [Comparaison GPG de la paire](recettes/gpg-comparaison-paire.md) (`docs/recettes/gpg-comparaison-paire.md`) | Propriétaire | NOT_RUN |
 | P0 | [Journaux GPG et services](recettes/gpg-journaux-services.md) (`docs/recettes/gpg-journaux-services.md`) | Propriétaire sur Workstation | NOT_RUN |
 | P0 | [Transports GPG isolés](recettes/gpg-transports-isoles.md) (`docs/recettes/gpg-transports-isoles.md`) | Propriétaire sur Workstation | NOT_RUN |
+| P0 | [Rollback GPG local](recettes/gpg-rollback-local.md) (`docs/recettes/gpg-rollback-local.md`) | Propriétaire sur Workstation | NOT_RUN |
 
 ## Décisions séparées
 
