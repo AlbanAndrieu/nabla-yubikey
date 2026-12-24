@@ -429,3 +429,16 @@ Fiche, index et ligne P0 consolidés ; conserver un diagnostic unique.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Identifier les sous-clés de signature, de chiffrem | RUNTIME | NOT_RUN : métadonnées publiques et configurations réelles absentes de la devbox | Propriétaire et mainteneur sauvegardes ; [fiche](../recettes/gpg-destinataires.md) (`docs/recettes/gpg-destinataires.md`) |
+
+
+## Item suivant du 24 décembre — sauvegarde privée GPG
+
+Runbook et attestation existants relus, pas de nouveau code d'export secret.
+`test_recovery_backup_attestation.py` : PASS (10 tests) ; limites déclaratives
+rappelées. Réception GPG distincte de la récupération age/SOPS, liée à la
+procédure existante sans duplication ni permission implicite de keytocard.
+Fiche, index et ligne P0 consolidés ; matériel et secrets restent privés.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Réaliser une sauvegarde privée hors ligne de GPG e | RUNTIME | NOT_RUN : secrets et supports indépendants réservés au propriétaire | Propriétaire après accord de restauration ; [fiche](../recettes/gpg-sauvegarde-restauration.md) (`docs/recettes/gpg-sauvegarde-restauration.md`) |

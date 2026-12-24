@@ -70,6 +70,9 @@ les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
       [Inventaire local préparé](recettes/gpg-destinataires.md), réception **NOT_RUN**.
 - [ ] Réaliser une sauvegarde privée hors ligne de GPG et une restauration contrôlée,
       avant tout `keytocard`.
+      Attestation existante revérifiée le 24/12 : **10 tests hors ligne PASS** ;
+      elle ne prouve pas la restauration GPG. [Fiche dédiée](recettes/gpg-sauvegarde-restauration.md),
+      sauvegarde/restauration privées **NOT_RUN**, réservées au propriétaire.
 - [ ] Confirmer `git commit -S` et `git verify-commit`, `git-crypt unlock`
       depuis une copie et déchiffrer/restaurer une sauvegarde PostgreSQL isolée.
 - [ ] Concevoir deux identités matérielles utilisables après panne d'une seule clé.
