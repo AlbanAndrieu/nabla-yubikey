@@ -386,3 +386,18 @@ Performance NOT_RUN : aucune lenteur reproduite ; coder reprendra si mesurée.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Inspecter systemctl status pcscd.service, journalc | RUNTIME | NOT_RUN : services et lecteurs Workstation indisponibles sur devbox | Propriétaire après accord de lecture ; [fiche](../recettes/gpg-journaux-services.md) (`docs/recettes/gpg-journaux-services.md`) |
+
+
+## Item suivant du 24 décembre — transports GPG
+
+Deux erreurs reproduites : les profils pouvaient se chevaucher et un arrêt
+en échec n'interrompait pas la comparaison. Arrêt borné de l'agent jetable
+avant chaque profil suivant ; aucune action sur l'agent principal.
+`test_gpg_transport_one_variable.py` : avant FAIL (2), après PASS (5 tests),
+`bash -n` PASS. Aucun service réel arrêté : commandes entièrement simulées.
+Ligne P0, index et fiche consolidés ; une seule procédure de comparaison.
+Pas d'optimisation sans mesure ; priorité à la réception matérielle séparée.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Après sauvegarde de scdaemon.conf, tester sur post | RUNTIME | NOT_RUN : carte et PC/SC Workstation absents de la devbox | Propriétaire après accord matériel ; [fiche](../recettes/gpg-transports-isoles.md) (`docs/recettes/gpg-transports-isoles.md`) |
