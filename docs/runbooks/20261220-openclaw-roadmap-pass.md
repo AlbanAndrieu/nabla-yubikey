@@ -415,3 +415,17 @@ ligne P0 consolidée ; pas de mutation matérielle ni de correctif artificiel.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Définir un rollback local documenté et retester gp | RUNTIME | NOT_RUN : configuration, sauvegarde et carte privées absentes ; accord de restauration locale requis | Propriétaire ; [fiche](../recettes/gpg-rollback-local.md) (`docs/recettes/gpg-rollback-local.md`) |
+
+
+## Item suivant du 24 décembre — sous-clés et destinataires
+
+Diagnostic pass relu : `test_pass_gpg_key_readonly.py` PASS (11 tests).
+Il refuse ambiguïtés et ne publie pas les identifiants ; couverture limitée
+à pass, pas de succès inventé pour Git-crypt/PostgreSQL. L'inventaire des
+métadonnées publiques et configurations exactes nécessite la Workstation
+et le mainteneur des sauvegardes ; pas de nouvelle lecture de secrets codée.
+Fiche, index et ligne P0 consolidés ; conserver un diagnostic unique.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Identifier les sous-clés de signature, de chiffrem | RUNTIME | NOT_RUN : métadonnées publiques et configurations réelles absentes de la devbox | Propriétaire et mainteneur sauvegardes ; [fiche](../recettes/gpg-destinataires.md) (`docs/recettes/gpg-destinataires.md`) |

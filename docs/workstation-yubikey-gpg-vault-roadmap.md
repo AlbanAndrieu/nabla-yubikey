@@ -65,6 +65,9 @@ les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
 
 - [ ] Identifier les sous-clés de signature, de chiffrement et les destinataires
       exacts de Git-crypt et des sauvegardes PostgreSQL.
+      Diagnostic pass existant revérifié le 24/12 : **11 tests hors ligne PASS**,
+      limité à un destinataire racine (pas une couverture Git-crypt/PostgreSQL).
+      [Inventaire local préparé](recettes/gpg-destinataires.md), réception **NOT_RUN**.
 - [ ] Réaliser une sauvegarde privée hors ligne de GPG et une restauration contrôlée,
       avant tout `keytocard`.
 - [ ] Confirmer `git commit -S` et `git verify-commit`, `git-crypt unlock`

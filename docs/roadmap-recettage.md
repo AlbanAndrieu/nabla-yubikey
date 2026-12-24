@@ -29,6 +29,7 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 | P0 | [Journaux GPG et services](recettes/gpg-journaux-services.md) (`docs/recettes/gpg-journaux-services.md`) | Propriétaire sur Workstation | NOT_RUN |
 | P0 | [Transports GPG isolés](recettes/gpg-transports-isoles.md) (`docs/recettes/gpg-transports-isoles.md`) | Propriétaire sur Workstation | NOT_RUN |
 | P0 | [Rollback GPG local](recettes/gpg-rollback-local.md) (`docs/recettes/gpg-rollback-local.md`) | Propriétaire sur Workstation | NOT_RUN |
+| P0 | [Sous-clés et destinataires GPG](recettes/gpg-destinataires.md) (`docs/recettes/gpg-destinataires.md`) | Propriétaire et mainteneur sauvegardes | NOT_RUN |
 
 ## Décisions séparées
 
