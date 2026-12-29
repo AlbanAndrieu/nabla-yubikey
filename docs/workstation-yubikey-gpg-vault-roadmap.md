@@ -80,6 +80,10 @@ les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
 - [ ] Concevoir deux identités matérielles utilisables après panne d'une seule clé.
       Une clé privée déjà installée sur la carte ne s'exporte pas; des clés de secours
       doivent provenir d'un escrow hors ligne ou d'une architecture de destinataires multiples.
+      **29/12 : conception conservatrice explicitée**, sans mutation ; six
+      tests hermétiques du comparateur PASS, aucune capacité cryptographique
+      déduite. [Matrice privée et critères](recettes/gpg-identites-secours.md),
+      réception **NOT_RUN**.
 
 **Critère de fin :** signature Git et restauration PostgreSQL opérationnelles
 avec preuve de récupération indépendante du matériel.

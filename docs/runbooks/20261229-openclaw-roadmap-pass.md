@@ -166,3 +166,16 @@ Priorité : sauvegarde GPG reçue avant signature/déchiffrement privés.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Confirmer git commit -S et git verify-commit, git- | RUNTIME | NOT_RUN : clés, dépôts privés et sauvegardes réelles absents de la devbox | Propriétaire et mainteneur sauvegardes ; [fiche](../recettes/gpg-signature-restauration.md) (`docs/recettes/gpg-signature-restauration.md`) |
+
+## Item suivant — identités de secours
+
+Conception conservatrice documentée : matrice privée par consommateur,
+identités actuelles conservées, aucun transfert ni nouveau destinataire.
+Comparateur existant relu ; six tests `test_gpg_diagnostic_runs_compare.py`
+PASS hors ligne. Pas de défaut reproduit ni de nouveau comparateur. Statut
+et index consolidés ; dépendance distincte de la seule présence des cartes.
+Priorité : prouver restauration indépendante avant toute mutation.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Concevoir deux identités matérielles utilisables a | RUNTIME | NOT_RUN : cartes et configuration privée des consommateurs absentes | Propriétaire après accords ; [fiche](../recettes/gpg-identites-secours.md) (`docs/recettes/gpg-identites-secours.md`) |
