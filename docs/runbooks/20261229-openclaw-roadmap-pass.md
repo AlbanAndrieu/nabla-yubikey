@@ -91,3 +91,23 @@ procédure existante réutilisée, pas d'essai matériel automatique.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Après sauvegarde de scdaemon.conf, tester sur post | RUNTIME | NOT_RUN : sauvegarde privée et essai carte réservés au propriétaire | Propriétaire après accord ; [fiche](../recettes/gpg-transports-isoles.md) (`docs/recettes/gpg-transports-isoles.md`) |
+
+## Item suivant — rollback local
+
+Procédure et scripts relus ; aucun défaut nouveau reproduit. Les tests
+`test_managed_pcsc_shared_apply_rollback_contract` et
+`test_transactional_reader_port_trial_safety` de
+`tests/test_yubikey_keepassxc_diagnostic_contract.py` passent via unittest
+(`-k rollback` et `-k transactional_reader`). Portée : syntaxe, aide et
+contrats statiques, pas un retour arrière réel. Fiche, index et ligne de
+roadmap consolidés ; aucune nouvelle commande de mutation implémentée.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Définir un rollback local documenté et retester gp | RUNTIME | NOT_RUN : configuration privée et restauration réservées au propriétaire | Propriétaire après accord ; [fiche](../recettes/gpg-rollback-local.md) (`docs/recettes/gpg-rollback-local.md`) |
+
+## Alerte hors dépôt
+
+Alerte de budget transmise au référent infra selon le protocole autorisé ;
+réponse reçue : « DÉJÀ ». Ce reçu n'atteste aucune résolution. Aucun changement
+infra ni hausse de quota entrepris ; pas de détail de budget privé publié.

@@ -52,6 +52,9 @@ Statut: CODED
       configuration originale préservée et nettoyage). Sauvegarde et essai sur
       le poste réel NOT_RUN : [fiche](recettes/gpg-transports-isoles.md).
 - [ ] Définir un rollback local documenté et retester `gpg --card-status`.
+      Procédure et scripts existants : **CODED**, deux contrats statiques
+      revérifiés PASS le 29/12 ; restauration réelle **NOT_RUN**,
+      [fiche](recettes/gpg-rollback-local.md).
 
 **Critère de fin :** la carte répond depuis GnuPG sur les deux YubiKeys;
 les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
