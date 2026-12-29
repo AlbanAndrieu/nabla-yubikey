@@ -111,3 +111,18 @@ roadmap consolidés ; aucune nouvelle commande de mutation implémentée.
 Alerte de budget transmise au référent infra selon le protocole autorisé ;
 réponse reçue : « DÉJÀ ». Ce reçu n'atteste aucune résolution. Aucun changement
 infra ni hausse de quota entrepris ; pas de détail de budget privé publié.
+
+## Item suivant — sous-clés et destinataires
+
+Le diagnostic existant `inspect-pass-gpg-key-readonly.py` ne couvre que le
+destinataire racine de pass. Relecture et commande `AGENT_EXECUTION_MODE=offline
+python3 -m unittest discover -s tests -p test_pass_gpg_key_readonly.py -v` :
+11 tests PASS, données entièrement simulées. Aucun inventaire Git-crypt ou
+PostgreSQL déduit de ce résultat. La dépendance est la configuration privée
+réelle des consommateurs, pas un choix d'algorithme à inventer ici. Fiche
+et ligne roadmap précisent ces limites, sans nouveau collecteur HOME ni
+commande de lecture de secrets. Aucun défaut supplémentaire reproduit.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Identifier les sous-clés de signature, de chiffrem | RUNTIME | NOT_RUN : correspondance privée des destinataires et configurations des consommateurs inaccessible | Propriétaire et mainteneur sauvegardes après accord ; [fiche](../recettes/gpg-identites-destinataires.md) (`docs/recettes/gpg-identites-destinataires.md`) |

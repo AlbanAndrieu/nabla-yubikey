@@ -63,6 +63,9 @@ les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
 
 - [ ] Identifier les sous-clés de signature, de chiffrement et les destinataires
       exacts de Git-crypt et des sauvegardes PostgreSQL.
+      **29/12 : limites clarifiées** : les 11 tests hermétiques du diagnostic
+      `pass` passent mais ne couvrent pas ces consommateurs ; inventaire
+      privé **NOT_RUN**, [fiche](recettes/gpg-identites-destinataires.md).
 - [ ] Réaliser une sauvegarde privée hors ligne de GPG et une restauration contrôlée,
       avant tout `keytocard`.
 - [ ] Confirmer `git commit -S` et `git verify-commit`, `git-crypt unlock`

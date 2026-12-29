@@ -33,6 +33,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P0 | [Retour arrière GPG](recettes/gpg-rollback-local.md) (`docs/recettes/gpg-rollback-local.md`) | Propriétaire sur Workstation | NOT_RUN |
 
+| P0 | [Sous-clés et destinataires GPG](recettes/gpg-identites-destinataires.md) (`docs/recettes/gpg-identites-destinataires.md`) | Propriétaire et mainteneur sauvegardes | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent
