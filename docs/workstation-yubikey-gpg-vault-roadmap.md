@@ -91,6 +91,9 @@ avec preuve de récupération indépendante du matériel.
 ### P1 — PKI Nabla Root CA et futur Vault / OpenBao
 
 - [ ] Recenser les consommateurs historiques de la CA PIV expirée.
+      **29/12 : six tests hermétiques PIV PASS**, inventaire de slots seulement,
+      aucun consommateur inféré. [Matrice de réception privée](recettes/pki-consommateurs-historiques.md),
+      configurations réelles **NOT_RUN**.
 - [ ] Vérifier si un fichier CA historique existe et correspond à la clé publique
       PIV; sa présence n'est pas une preuve de sauvegarde valide.
 - [ ] Concevoir une **nouvelle** CA racine hors ligne avec `pathlen` compatible

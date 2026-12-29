@@ -179,3 +179,15 @@ Priorité : prouver restauration indépendante avant toute mutation.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Concevoir deux identités matérielles utilisables a | RUNTIME | NOT_RUN : cartes et configuration privée des consommateurs absentes | Propriétaire après accords ; [fiche](../recettes/gpg-identites-secours.md) (`docs/recettes/gpg-identites-secours.md`) |
+
+## Item suivant — consommateurs historiques PKI
+
+Inventaire PIV relu : six tests `test_yubikey_piv_slots_readonly.py` PASS,
+commandes simulées uniquement. Il ne couvre pas les consommateurs ; matrice
+privée et critères préparés, aucun nouveau scan hôte/réseau. Statuts et index
+consolidés, inventaire des applications distinct de celui des slots.
+Priorité : confirmer le périmètre privé avant toute migration de confiance.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Recenser les consommateurs historiques de la CA PI | RUNTIME | NOT_RUN : configurations privées des applications et certificats historiques indisponibles | Propriétaire et mainteneurs PKI/applications ; [fiche](../recettes/pki-consommateurs-historiques.md) (`docs/recettes/pki-consommateurs-historiques.md`) |

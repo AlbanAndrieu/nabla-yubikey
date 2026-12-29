@@ -43,6 +43,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P0 | [Identités GPG de secours](recettes/gpg-identites-secours.md) (`docs/recettes/gpg-identites-secours.md`) | Propriétaire et mainteneur sauvegardes | NOT_RUN |
 
+| P1 | [Consommateurs CA historique](recettes/pki-consommateurs-historiques.md) (`docs/recettes/pki-consommateurs-historiques.md`) | Propriétaire et mainteneurs PKI/applications | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent
