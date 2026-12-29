@@ -1,6 +1,6 @@
 # Réceptions Workstation — nabla-yubikey
 
-[Roadmap principale](roadmap.md) · [Trace de passe](runbooks/20261220-openclaw-roadmap-pass.md)
+[Roadmap principale](roadmap.md) · [Trace de passe](runbooks/20261229-openclaw-roadmap-pass.md)
 
 Réceptions ouvertes, toutes **NOT_RUN**. Les fiches préparent le travail
 sur Workstation : elles n'autorisent ni accès matériel automatique ni mutation.
