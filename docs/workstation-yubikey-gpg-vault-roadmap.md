@@ -48,7 +48,9 @@ Statut: CODED
       Part code (CODED) : `compare-gpg-card-transports.sh` isole une variable par profil
       temporaire (`pcsc` = `disable-ccid`, `ccid` = vide, `pcsc-shared` seul en plus) et ne
       touche jamais le `scdaemon.conf` réel (`tests/test_gpg_transport_one_variable.py`).
-      Sauvegarde et essai sur le poste réel NOT_RUN.
+      **29/12 : TESTED hors ligne**, trois tests PASS (profils isolés, permissions,
+      configuration originale préservée et nettoyage). Sauvegarde et essai sur
+      le poste réel NOT_RUN : [fiche](recettes/gpg-transports-isoles.md).
 - [ ] Définir un rollback local documenté et retester `gpg --card-status`.
 
 **Critère de fin :** la carte répond depuis GnuPG sur les deux YubiKeys;

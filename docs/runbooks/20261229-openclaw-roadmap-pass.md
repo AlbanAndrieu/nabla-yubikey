@@ -78,3 +78,16 @@ coder ne la reprendra que sur lenteur reproduite.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Inspecter systemctl status pcscd.service, journalc | RUNTIME | NOT_RUN : lecture du poste et des journaux réels non autorisée sur devbox | Propriétaire après accord de lecture ; [fiche](../recettes/gpg-journaux-hote.md) (`docs/recettes/gpg-journaux-hote.md`) |
+
+## Item suivant — une seule variable de transport
+
+Code relu : profils séparés, configuration originale intacte, permissions
+700/600 et nettoyage ciblé présents. `AGENT_EXECUTION_MODE=offline python3
+-m unittest discover -s tests -p test_gpg_transport_one_variable.py -v` :
+PASS (3 tests), toutes commandes GPG simulées. Aucun défaut supplémentaire
+reproduit, pas de refactoring artificiel. Statut, fiche et index consolidés ;
+procédure existante réutilisée, pas d'essai matériel automatique.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Après sauvegarde de scdaemon.conf, tester sur post | RUNTIME | NOT_RUN : sauvegarde privée et essai carte réservés au propriétaire | Propriétaire après accord ; [fiche](../recettes/gpg-transports-isoles.md) (`docs/recettes/gpg-transports-isoles.md`) |

@@ -29,6 +29,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P0 | [Journaux hôte GPG/PCSC](recettes/gpg-journaux-hote.md) (`docs/recettes/gpg-journaux-hote.md`) | Propriétaire sur Workstation | NOT_RUN |
 
+| P0 | [Transports GPG isolés](recettes/gpg-transports-isoles.md) (`docs/recettes/gpg-transports-isoles.md`) | Propriétaire sur Workstation | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent
