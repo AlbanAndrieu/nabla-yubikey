@@ -56,3 +56,25 @@ pas la réparation locale reproduite.
 | P3 | RUNTIME | NOT_RUN : renouvellement, publication CRL et audit du labo indisponibles ici | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-p3-cycle-vie.md) (`docs/recettes/pki-p3-cycle-vie.md`) |
 | P4 | RUNTIME | NOT_RUN : Vault, cartes et sauvegardes indisponibles ici ; vue nabla-site-alban hors périmètre | Propriétaire et mainteneurs PKI/site après revue ; [fiche](../recettes/pki-p4-reprise.md) (`docs/recettes/pki-p4-reprise.md`) |
 | Comparer le résultat avec chacune des deux clés, u | RUNTIME | NOT_RUN : cartes et GnuPG réels absents sur devbox | Propriétaire après accord de lecture ; [fiche](../recettes/gpg-comparaison-paire.md) (`docs/recettes/gpg-comparaison-paire.md`) |
+
+## Item suivant — journaux hôte GPG/PCSC
+
+P0, roadmap GPG ligne 37 : deux fuites de chemins synthétiques reproduites
+(homedir GPG et chemins `/srv` / `/mnt` dans les journaux). Le diagnostic
+masque désormais tous les chemins absolus et n'interroge plus le homedir
+pour l'afficher. La fixture intercepte GPG, gpgconf et systemctl et isole
+GNUPGHOME ; aucune lecture hôte réelle dans ces tests.
+
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p test_gpg_diagnostic_journal.py -v` :
+avant FAIL (2), après PASS (6). `bash -n` sur le diagnostic : PASS.
+L'expurgation par motifs ne garantit pas la suppression de toute donnée
+personnelle dans du texte arbitraire : revue opérateur avant tout partage.
+
+Consolidation : statut et fiche mis à jour, index complété ; même diagnostic,
+pas de second collecteur. Priorité aux réceptions P0 et au refus de sorties
+sensibles. Aucun problème de performance mesuré, optimisation NOT_RUN ;
+coder ne la reprendra que sur lenteur reproduite.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Inspecter systemctl status pcscd.service, journalc | RUNTIME | NOT_RUN : lecture du poste et des journaux réels non autorisée sur devbox | Propriétaire après accord de lecture ; [fiche](../recettes/gpg-journaux-hote.md) (`docs/recettes/gpg-journaux-hote.md`) |
