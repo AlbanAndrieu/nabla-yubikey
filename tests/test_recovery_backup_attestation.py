@@ -5,10 +5,12 @@ import datetime as dt
 import importlib.util
 import io
 import json
+import os
 from contextlib import redirect_stdout
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SOURCE = (Path(__file__).resolve().parents[1] /
           "scripts/workstation/verify-recovery-backup-attestation.py")
@@ -83,6 +85,21 @@ class Attestation(unittest.TestCase):
                 code = m.main([str(path)], TODAY)
             self.assertEqual(code, 1)
             self.assertIn("ATTESTATION_UNREADABLE", output.getvalue())
+
+    def test_size_limit_survives_file_growth_after_stat(self):
+        # Simule une taille périmée : la lecture elle-même doit rester bornée.
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "grown.json"
+            path.write_text(json.dumps(OK) + " " * m.MAX_BYTES)
+            metadata = list(path.stat())
+            metadata[6] = 1
+            output = io.StringIO()
+            with patch.object(m.Path, "stat", return_value=os.stat_result(metadata)), \
+                 redirect_stdout(output):
+                code = m.main([str(path)], TODAY)
+            self.assertEqual(code, 1)
+            self.assertEqual(output.getvalue(),
+                             "RECOVERY_BACKUP_NOT_INDEPENDENT:ATTESTATION_UNREADABLE\n")
 
     def test_source_has_no_hardware_or_network_calls(self):
         text = SOURCE.read_text(encoding="utf-8")

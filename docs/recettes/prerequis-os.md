@@ -3,7 +3,7 @@
 ## Item
 
 P1 — Proposer à Ansible la liste minimale de prérequis OS sans les installer
- automatiquement. [Roadmap Workstation](../roadmap-workstation-yubikey.md).
+automatiquement. [Roadmap Workstation](../roadmap-workstation-yubikey.md).
 La matrice existante couvre PC/SC, OpenSC, FIDO2 et ykman ; sa vérification
 hors ligne ne prouve ni les versions ni l'installation des bibliothèques.
 

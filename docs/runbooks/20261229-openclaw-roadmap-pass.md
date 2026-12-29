@@ -133,3 +133,24 @@ aucune lenteur observée, reprise par coder uniquement sur mesure utile.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Proposer à Ansible la liste minimale de prérequis  | RUNTIME | NOT_RUN : poste et dépôt OS hors périmètre de la devbox ; versions et adoption non vérifiées | Mainteneur ansible-workstation après revue ; [fiche](../recettes/prerequis-os.md) (`docs/recettes/prerequis-os.md`) |
+
+## Item suivant — sauvegarde privée GPG
+
+P0, roadmap GPG : restauration avant tout transfert de clé. Défaut reproduit
+sur le validateur de déclaration : un fichier grossi après `stat` était lu
+sans borne et accepté. Lecture limitée à 4097 octets puis refus au-delà de
+4096 ; aucun changement du schéma. Test avec métadonnée périmée simulée :
+FAIL (code 0), puis PASS (code 1 expurgé). Commande :
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p
+test_recovery_backup_attestation.py -v`, 11 PASS. Le cas exploratoire de
+JSON imbriqué ne reproduisait pas de rupture et n'est pas conservé.
+Consolidation : roadmap de sauvegarde générique mise à jour, fiche GPG
+séparée car une attestation générique n'inventorie pas les identités ;
+réutilisation du validateur et du runbook, aucun export automatisé ajouté.
+Recommandation : recevoir les identités privées et restaurer hors trousseau
+actif avant toute décision matérielle. Performance NOT_RUN : robustesse
+bornée privilégiée, aucune lenteur mesurée ; coder reprend sur mesure utile.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Réaliser une sauvegarde privée hors ligne de GPG e | RUNTIME | NOT_RUN : identités, secrets et supports privés indisponibles sur devbox | Propriétaire après accords ; [fiche](../recettes/gpg-sauvegarde-privee.md) (`docs/recettes/gpg-sauvegarde-privee.md`) |

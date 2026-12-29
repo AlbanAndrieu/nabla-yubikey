@@ -37,6 +37,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P1 | [Prérequis OS proposés](recettes/prerequis-os.md) (`docs/recettes/prerequis-os.md`) | Mainteneur ansible-workstation | NOT_RUN |
 
+| P0 | [Sauvegarde GPG privée](recettes/gpg-sauvegarde-privee.md) (`docs/recettes/gpg-sauvegarde-privee.md`) | Propriétaire et mainteneur sauvegardes | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent

@@ -67,7 +67,11 @@ les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
       `pass` passent mais ne couvrent pas ces consommateurs ; inventaire
       privé **NOT_RUN**, [fiche](recettes/gpg-identites-destinataires.md).
 - [ ] Réaliser une sauvegarde privée hors ligne de GPG et une restauration contrôlée,
-      avant tout `keytocard`.
+      avant tout `keytocard`. **29/12 : CODED / TESTED hors ligne** : lecture
+      de l'attestation bornée même si le fichier grandit après le contrôle de
+      taille (régression rouge puis 11 tests PASS). Le validateur ne prouve
+      pas la restauration GPG ; [fiche privée](recettes/gpg-sauvegarde-privee.md),
+      réception **NOT_RUN**.
 - [ ] Confirmer `git commit -S` et `git verify-commit`, `git-crypt unlock`
       depuis une copie et déchiffrer/restaurer une sauvegarde PostgreSQL isolée.
 - [ ] Concevoir deux identités matérielles utilisables après panne d'une seule clé.

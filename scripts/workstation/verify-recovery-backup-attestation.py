@@ -78,7 +78,12 @@ def main(argv: list[str] | None = None, today: dt.date | None = None) -> int:
     try:
         if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_BYTES:
             raise ValueError
-        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        # Borner aussi la lecture : le fichier peut grandir après le stat.
+        with path.open("rb") as stream:
+            raw = stream.read(MAX_BYTES + 1)
+        if len(raw) > MAX_BYTES:
+            raise ValueError
+        data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
     except (OSError, ValueError):
         print("RECOVERY_BACKUP_NOT_INDEPENDENT:ATTESTATION_UNREADABLE")
         return 1
