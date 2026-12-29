@@ -35,6 +35,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P0 | [Sous-clés et destinataires GPG](recettes/gpg-identites-destinataires.md) (`docs/recettes/gpg-identites-destinataires.md`) | Propriétaire et mainteneur sauvegardes | NOT_RUN |
 
+| P1 | [Prérequis OS proposés](recettes/prerequis-os.md) (`docs/recettes/prerequis-os.md`) | Mainteneur ansible-workstation | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent

@@ -117,3 +117,19 @@ commande de lecture de secrets. Aucun défaut supplémentaire reproduit.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Identifier les sous-clés de signature, de chiffrem | RUNTIME | NOT_RUN : correspondance privée des destinataires et configurations des consommateurs inaccessible | Propriétaire et mainteneur sauvegardes après accord ; [fiche](../recettes/gpg-identites-destinataires.md) (`docs/recettes/gpg-identites-destinataires.md`) |
+
+## Item suivant — prérequis OS proposés à Ansible
+
+P1, première ligne ouverte non parquée de la roadmap Workstation (ligne 19).
+Code existant relu et conservé : présence PATH uniquement, aucun binaire
+exécuté, statut NO-GO constant, versions réservées au mainteneur OS.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p
+test_os_prerequisites_proposal.py -v` : PASS, 7 tests. Aucun défaut reproduit ;
+pas de nouveau collecteur ni d'installation. Statuts et fiche consolidés ;
+pas de doublon créé. Priorité de reprise : adoption dans le dépôt OS,
+indépendante des réceptions matérielles P0. Optimisation non exécutée :
+aucune lenteur observée, reprise par coder uniquement sur mesure utile.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Proposer à Ansible la liste minimale de prérequis  | RUNTIME | NOT_RUN : poste et dépôt OS hors périmètre de la devbox ; versions et adoption non vérifiées | Mainteneur ansible-workstation après revue ; [fiche](../recettes/prerequis-os.md) (`docs/recettes/prerequis-os.md`) |
