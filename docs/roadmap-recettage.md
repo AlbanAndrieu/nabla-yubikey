@@ -1,6 +1,6 @@
 # Réceptions Workstation — nabla-yubikey
 
-[Roadmap principale](roadmap.md) · [Trace de passe](runbooks/20261220-openclaw-roadmap-pass.md)
+[Roadmap principale](roadmap.md) · [Trace de passe](runbooks/20261229-openclaw-roadmap-pass.md)
 
 Réceptions ouvertes, toutes **NOT_RUN**. Les fiches préparent le travail
 sur Workstation : elles n'autorisent ni accès matériel automatique ni mutation.
@@ -26,6 +26,14 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 | P3 | [Cycle de vie PKI](recettes/pki-p3-cycle-vie.md) (`docs/recettes/pki-p3-cycle-vie.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
 | P4 | [Reprise PKI](recettes/pki-p4-reprise.md) (`docs/recettes/pki-p4-reprise.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
 | P0 | [Comparaison GPG de la paire](recettes/gpg-comparaison-paire.md) (`docs/recettes/gpg-comparaison-paire.md`) | Propriétaire | NOT_RUN |
+
+| P0 | [Journaux hôte GPG/PCSC](recettes/gpg-journaux-hote.md) (`docs/recettes/gpg-journaux-hote.md`) | Propriétaire sur Workstation | NOT_RUN |
+
+| P0 | [Transports GPG isolés](recettes/gpg-transports-isoles.md) (`docs/recettes/gpg-transports-isoles.md`) | Propriétaire sur Workstation | NOT_RUN |
+
+| P0 | [Retour arrière GPG](recettes/gpg-rollback-local.md) (`docs/recettes/gpg-rollback-local.md`) | Propriétaire sur Workstation | NOT_RUN |
+
+| P0 | [Sous-clés et destinataires GPG](recettes/gpg-identites-destinataires.md) (`docs/recettes/gpg-identites-destinataires.md`) | Propriétaire et mainteneur sauvegardes | NOT_RUN |
 
 ## Décisions séparées
 
