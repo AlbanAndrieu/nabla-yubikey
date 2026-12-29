@@ -38,15 +38,23 @@ Statut: CODED
       et les périphériques lecteurs. Les logs doivent être nettoyés avant partage.
       Part code (CODED) : `diagnose-gpg-smartcard.sh --readonly` résume les journaux
       pcscd et gpg-agent (5 erreurs max, chemins/séries/hex/mails/IP masqués ;
-      `tests/test_gpg_diagnostic_journal.py`). Lecture réelle sur poste NOT_RUN.
+      `tests/test_gpg_diagnostic_journal.py`). **29/12 : CODED / TESTED** : chemins
+      absolus hors HOME également masqués et homedir GPG non publié ; deux
+      régressions rouges puis six tests PASS, commandes hôte simulées.
+      Lecture réelle sur poste NOT_RUN : [fiche](recettes/gpg-journaux-hote.md).
 - [ ] Après sauvegarde de `scdaemon.conf`, tester sur poste une seule variable
       à la fois : sélection du lecteur, puis option CCID/PCSC. Ne jamais désactiver
       un service système utilisé par d'autres applications sans étude d'impact.
       Part code (CODED) : `compare-gpg-card-transports.sh` isole une variable par profil
       temporaire (`pcsc` = `disable-ccid`, `ccid` = vide, `pcsc-shared` seul en plus) et ne
       touche jamais le `scdaemon.conf` réel (`tests/test_gpg_transport_one_variable.py`).
-      Sauvegarde et essai sur le poste réel NOT_RUN.
+      **29/12 : TESTED hors ligne**, trois tests PASS (profils isolés, permissions,
+      configuration originale préservée et nettoyage). Sauvegarde et essai sur
+      le poste réel NOT_RUN : [fiche](recettes/gpg-transports-isoles.md).
 - [ ] Définir un rollback local documenté et retester `gpg --card-status`.
+      Procédure et scripts existants : **CODED**, deux contrats statiques
+      revérifiés PASS le 29/12 ; restauration réelle **NOT_RUN**,
+      [fiche](recettes/gpg-rollback-local.md).
 
 **Critère de fin :** la carte répond depuis GnuPG sur les deux YubiKeys;
 les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
@@ -55,6 +63,9 @@ les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
 
 - [ ] Identifier les sous-clés de signature, de chiffrement et les destinataires
       exacts de Git-crypt et des sauvegardes PostgreSQL.
+      **29/12 : limites clarifiées** : les 11 tests hermétiques du diagnostic
+      `pass` passent mais ne couvrent pas ces consommateurs ; inventaire
+      privé **NOT_RUN**, [fiche](recettes/gpg-identites-destinataires.md).
 - [ ] Réaliser une sauvegarde privée hors ligne de GPG et une restauration contrôlée,
       avant tout `keytocard`.
 - [ ] Confirmer `git commit -S` et `git verify-commit`, `git-crypt unlock`
