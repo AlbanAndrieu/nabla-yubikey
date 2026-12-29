@@ -117,3 +117,77 @@ commande de lecture de secrets. Aucun défaut supplémentaire reproduit.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Identifier les sous-clés de signature, de chiffrem | RUNTIME | NOT_RUN : correspondance privée des destinataires et configurations des consommateurs inaccessible | Propriétaire et mainteneur sauvegardes après accord ; [fiche](../recettes/gpg-identites-destinataires.md) (`docs/recettes/gpg-identites-destinataires.md`) |
+
+## Item suivant — prérequis OS proposés à Ansible
+
+P1, première ligne ouverte non parquée de la roadmap Workstation (ligne 19).
+Code existant relu et conservé : présence PATH uniquement, aucun binaire
+exécuté, statut NO-GO constant, versions réservées au mainteneur OS.
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p
+test_os_prerequisites_proposal.py -v` : PASS, 7 tests. Aucun défaut reproduit ;
+pas de nouveau collecteur ni d'installation. Statuts et fiche consolidés ;
+pas de doublon créé. Priorité de reprise : adoption dans le dépôt OS,
+indépendante des réceptions matérielles P0. Optimisation non exécutée :
+aucune lenteur observée, reprise par coder uniquement sur mesure utile.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Proposer à Ansible la liste minimale de prérequis  | RUNTIME | NOT_RUN : poste et dépôt OS hors périmètre de la devbox ; versions et adoption non vérifiées | Mainteneur ansible-workstation après revue ; [fiche](../recettes/prerequis-os.md) (`docs/recettes/prerequis-os.md`) |
+
+## Item suivant — sauvegarde privée GPG
+
+P0, roadmap GPG : restauration avant tout transfert de clé. Défaut reproduit
+sur le validateur de déclaration : un fichier grossi après `stat` était lu
+sans borne et accepté. Lecture limitée à 4097 octets puis refus au-delà de
+4096 ; aucun changement du schéma. Test avec métadonnée périmée simulée :
+FAIL (code 0), puis PASS (code 1 expurgé). Commande :
+`AGENT_EXECUTION_MODE=offline python3 -m unittest discover -s tests -p
+test_recovery_backup_attestation.py -v`, 11 PASS. Le cas exploratoire de
+JSON imbriqué ne reproduisait pas de rupture et n'est pas conservé.
+Consolidation : roadmap de sauvegarde générique mise à jour, fiche GPG
+séparée car une attestation générique n'inventorie pas les identités ;
+réutilisation du validateur et du runbook, aucun export automatisé ajouté.
+Recommandation : recevoir les identités privées et restaurer hors trousseau
+actif avant toute décision matérielle. Performance NOT_RUN : robustesse
+bornée privilégiée, aucune lenteur mesurée ; coder reprend sur mesure utile.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Réaliser une sauvegarde privée hors ligne de GPG e | RUNTIME | NOT_RUN : identités, secrets et supports privés indisponibles sur devbox | Propriétaire après accords ; [fiche](../recettes/gpg-sauvegarde-privee.md) (`docs/recettes/gpg-sauvegarde-privee.md`) |
+
+## Item suivant — signature et restauration privée
+
+Préflight PostgreSQL relu, cinq tests hermétiques PASS avec Docker simulé
+(`test_yubikey_postgres_fixture_recovery.py`). Aucun défaut supplémentaire
+reproduit, aucune instance Docker lancée. Statuts consolidés et fiche privée
+séparée ; pas de second outil de restauration ni de preuve matérielle déduite.
+Priorité : sauvegarde GPG reçue avant signature/déchiffrement privés.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Confirmer git commit -S et git verify-commit, git- | RUNTIME | NOT_RUN : clés, dépôts privés et sauvegardes réelles absents de la devbox | Propriétaire et mainteneur sauvegardes ; [fiche](../recettes/gpg-signature-restauration.md) (`docs/recettes/gpg-signature-restauration.md`) |
+
+## Item suivant — identités de secours
+
+Conception conservatrice documentée : matrice privée par consommateur,
+identités actuelles conservées, aucun transfert ni nouveau destinataire.
+Comparateur existant relu ; six tests `test_gpg_diagnostic_runs_compare.py`
+PASS hors ligne. Pas de défaut reproduit ni de nouveau comparateur. Statut
+et index consolidés ; dépendance distincte de la seule présence des cartes.
+Priorité : prouver restauration indépendante avant toute mutation.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Concevoir deux identités matérielles utilisables a | RUNTIME | NOT_RUN : cartes et configuration privée des consommateurs absentes | Propriétaire après accords ; [fiche](../recettes/gpg-identites-secours.md) (`docs/recettes/gpg-identites-secours.md`) |
+
+## Item suivant — consommateurs historiques PKI
+
+Inventaire PIV relu : six tests `test_yubikey_piv_slots_readonly.py` PASS,
+commandes simulées uniquement. Il ne couvre pas les consommateurs ; matrice
+privée et critères préparés, aucun nouveau scan hôte/réseau. Statuts et index
+consolidés, inventaire des applications distinct de celui des slots.
+Priorité : confirmer le périmètre privé avant toute migration de confiance.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Recenser les consommateurs historiques de la CA PI | RUNTIME | NOT_RUN : configurations privées des applications et certificats historiques indisponibles | Propriétaire et mainteneurs PKI/applications ; [fiche](../recettes/pki-consommateurs-historiques.md) (`docs/recettes/pki-consommateurs-historiques.md`) |

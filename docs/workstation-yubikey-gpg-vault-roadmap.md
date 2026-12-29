@@ -67,12 +67,23 @@ les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
       `pass` passent mais ne couvrent pas ces consommateurs ; inventaire
       privé **NOT_RUN**, [fiche](recettes/gpg-identites-destinataires.md).
 - [ ] Réaliser une sauvegarde privée hors ligne de GPG et une restauration contrôlée,
-      avant tout `keytocard`.
+      avant tout `keytocard`. **29/12 : CODED / TESTED hors ligne** : lecture
+      de l'attestation bornée même si le fichier grandit après le contrôle de
+      taille (régression rouge puis 11 tests PASS). Le validateur ne prouve
+      pas la restauration GPG ; [fiche privée](recettes/gpg-sauvegarde-privee.md),
+      réception **NOT_RUN**.
 - [ ] Confirmer `git commit -S` et `git verify-commit`, `git-crypt unlock`
       depuis une copie et déchiffrer/restaurer une sauvegarde PostgreSQL isolée.
+      **29/12 : cinq tests hermétiques du préflight PostgreSQL PASS** (Docker
+      simulé), aucune signature/restauration privée déduite ; [fiche de
+      réception](recettes/gpg-signature-restauration.md), **NOT_RUN**.
 - [ ] Concevoir deux identités matérielles utilisables après panne d'une seule clé.
       Une clé privée déjà installée sur la carte ne s'exporte pas; des clés de secours
       doivent provenir d'un escrow hors ligne ou d'une architecture de destinataires multiples.
+      **29/12 : conception conservatrice explicitée**, sans mutation ; six
+      tests hermétiques du comparateur PASS, aucune capacité cryptographique
+      déduite. [Matrice privée et critères](recettes/gpg-identites-secours.md),
+      réception **NOT_RUN**.
 
 **Critère de fin :** signature Git et restauration PostgreSQL opérationnelles
 avec preuve de récupération indépendante du matériel.
@@ -80,6 +91,9 @@ avec preuve de récupération indépendante du matériel.
 ### P1 — PKI Nabla Root CA et futur Vault / OpenBao
 
 - [ ] Recenser les consommateurs historiques de la CA PIV expirée.
+      **29/12 : six tests hermétiques PIV PASS**, inventaire de slots seulement,
+      aucun consommateur inféré. [Matrice de réception privée](recettes/pki-consommateurs-historiques.md),
+      configurations réelles **NOT_RUN**.
 - [ ] Vérifier si un fichier CA historique existe et correspond à la clé publique
       PIV; sa présence n'est pas une preuve de sauvegarde valide.
 - [ ] Concevoir une **nouvelle** CA racine hors ligne avec `pathlen` compatible
