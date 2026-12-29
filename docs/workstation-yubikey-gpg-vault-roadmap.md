@@ -74,6 +74,9 @@ les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
       réception **NOT_RUN**.
 - [ ] Confirmer `git commit -S` et `git verify-commit`, `git-crypt unlock`
       depuis une copie et déchiffrer/restaurer une sauvegarde PostgreSQL isolée.
+      **29/12 : cinq tests hermétiques du préflight PostgreSQL PASS** (Docker
+      simulé), aucune signature/restauration privée déduite ; [fiche de
+      réception](recettes/gpg-signature-restauration.md), **NOT_RUN**.
 - [ ] Concevoir deux identités matérielles utilisables après panne d'une seule clé.
       Une clé privée déjà installée sur la carte ne s'exporte pas; des clés de secours
       doivent provenir d'un escrow hors ligne ou d'une architecture de destinataires multiples.

@@ -154,3 +154,15 @@ bornée privilégiée, aucune lenteur mesurée ; coder reprend sur mesure utile.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Réaliser une sauvegarde privée hors ligne de GPG e | RUNTIME | NOT_RUN : identités, secrets et supports privés indisponibles sur devbox | Propriétaire après accords ; [fiche](../recettes/gpg-sauvegarde-privee.md) (`docs/recettes/gpg-sauvegarde-privee.md`) |
+
+## Item suivant — signature et restauration privée
+
+Préflight PostgreSQL relu, cinq tests hermétiques PASS avec Docker simulé
+(`test_yubikey_postgres_fixture_recovery.py`). Aucun défaut supplémentaire
+reproduit, aucune instance Docker lancée. Statuts consolidés et fiche privée
+séparée ; pas de second outil de restauration ni de preuve matérielle déduite.
+Priorité : sauvegarde GPG reçue avant signature/déchiffrement privés.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Confirmer git commit -S et git verify-commit, git- | RUNTIME | NOT_RUN : clés, dépôts privés et sauvegardes réelles absents de la devbox | Propriétaire et mainteneur sauvegardes ; [fiche](../recettes/gpg-signature-restauration.md) (`docs/recettes/gpg-signature-restauration.md`) |

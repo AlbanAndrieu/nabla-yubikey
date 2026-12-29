@@ -39,6 +39,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P0 | [Sauvegarde GPG privée](recettes/gpg-sauvegarde-privee.md) (`docs/recettes/gpg-sauvegarde-privee.md`) | Propriétaire et mainteneur sauvegardes | NOT_RUN |
 
+| P0 | [Signature et restauration privée](recettes/gpg-signature-restauration.md) (`docs/recettes/gpg-signature-restauration.md`) | Propriétaire et mainteneur sauvegardes | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent
