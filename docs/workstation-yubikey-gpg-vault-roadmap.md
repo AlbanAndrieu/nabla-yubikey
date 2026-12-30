@@ -38,15 +38,23 @@ Statut: CODED
       et les périphériques lecteurs. Les logs doivent être nettoyés avant partage.
       Part code (CODED) : `diagnose-gpg-smartcard.sh --readonly` résume les journaux
       pcscd et gpg-agent (5 erreurs max, chemins/séries/hex/mails/IP masqués ;
-      `tests/test_gpg_diagnostic_journal.py`). Lecture réelle sur poste NOT_RUN.
+      `tests/test_gpg_diagnostic_journal.py`). **29/12 : CODED / TESTED** : chemins
+      absolus hors HOME également masqués et homedir GPG non publié ; deux
+      régressions rouges puis six tests PASS, commandes hôte simulées.
+      Lecture réelle sur poste NOT_RUN : [fiche](recettes/gpg-journaux-hote.md).
 - [ ] Après sauvegarde de `scdaemon.conf`, tester sur poste une seule variable
       à la fois : sélection du lecteur, puis option CCID/PCSC. Ne jamais désactiver
       un service système utilisé par d'autres applications sans étude d'impact.
       Part code (CODED) : `compare-gpg-card-transports.sh` isole une variable par profil
       temporaire (`pcsc` = `disable-ccid`, `ccid` = vide, `pcsc-shared` seul en plus) et ne
       touche jamais le `scdaemon.conf` réel (`tests/test_gpg_transport_one_variable.py`).
-      Sauvegarde et essai sur le poste réel NOT_RUN.
+      **29/12 : TESTED hors ligne**, trois tests PASS (profils isolés, permissions,
+      configuration originale préservée et nettoyage). Sauvegarde et essai sur
+      le poste réel NOT_RUN : [fiche](recettes/gpg-transports-isoles.md).
 - [ ] Définir un rollback local documenté et retester `gpg --card-status`.
+      Procédure et scripts existants : **CODED**, deux contrats statiques
+      revérifiés PASS le 29/12 ; restauration réelle **NOT_RUN**,
+      [fiche](recettes/gpg-rollback-local.md).
 
 **Critère de fin :** la carte répond depuis GnuPG sur les deux YubiKeys;
 les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
@@ -55,13 +63,27 @@ les logs ne contiennent plus d'erreur bloquante. Pas de rotation de PINs.
 
 - [ ] Identifier les sous-clés de signature, de chiffrement et les destinataires
       exacts de Git-crypt et des sauvegardes PostgreSQL.
+      **29/12 : limites clarifiées** : les 11 tests hermétiques du diagnostic
+      `pass` passent mais ne couvrent pas ces consommateurs ; inventaire
+      privé **NOT_RUN**, [fiche](recettes/gpg-identites-destinataires.md).
 - [ ] Réaliser une sauvegarde privée hors ligne de GPG et une restauration contrôlée,
-      avant tout `keytocard`.
+      avant tout `keytocard`. **29/12 : CODED / TESTED hors ligne** : lecture
+      de l'attestation bornée même si le fichier grandit après le contrôle de
+      taille (régression rouge puis 11 tests PASS). Le validateur ne prouve
+      pas la restauration GPG ; [fiche privée](recettes/gpg-sauvegarde-privee.md),
+      réception **NOT_RUN**.
 - [ ] Confirmer `git commit -S` et `git verify-commit`, `git-crypt unlock`
       depuis une copie et déchiffrer/restaurer une sauvegarde PostgreSQL isolée.
+      **29/12 : cinq tests hermétiques du préflight PostgreSQL PASS** (Docker
+      simulé), aucune signature/restauration privée déduite ; [fiche de
+      réception](recettes/gpg-signature-restauration.md), **NOT_RUN**.
 - [ ] Concevoir deux identités matérielles utilisables après panne d'une seule clé.
       Une clé privée déjà installée sur la carte ne s'exporte pas; des clés de secours
       doivent provenir d'un escrow hors ligne ou d'une architecture de destinataires multiples.
+      **29/12 : conception conservatrice explicitée**, sans mutation ; six
+      tests hermétiques du comparateur PASS, aucune capacité cryptographique
+      déduite. [Matrice privée et critères](recettes/gpg-identites-secours.md),
+      réception **NOT_RUN**.
 
 **Critère de fin :** signature Git et restauration PostgreSQL opérationnelles
 avec preuve de récupération indépendante du matériel.
@@ -69,6 +91,9 @@ avec preuve de récupération indépendante du matériel.
 ### P1 — PKI Nabla Root CA et futur Vault / OpenBao
 
 - [ ] Recenser les consommateurs historiques de la CA PIV expirée.
+      **29/12 : six tests hermétiques PIV PASS**, inventaire de slots seulement,
+      aucun consommateur inféré. [Matrice de réception privée](recettes/pki-consommateurs-historiques.md),
+      configurations réelles **NOT_RUN**.
 - [ ] Vérifier si un fichier CA historique existe et correspond à la clé publique
       PIV; sa présence n'est pas une preuve de sauvegarde valide.
 - [ ] Concevoir une **nouvelle** CA racine hors ligne avec `pathlen` compatible
