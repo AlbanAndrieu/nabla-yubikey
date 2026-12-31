@@ -269,3 +269,13 @@ Déverrouillage manuel conservé, aucune modification PAM ni nouveau service.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | GNOME Keyring | RUNTIME | NOT_RUN : session graphique et trousseau privés hors devbox | Propriétaire et mainteneur ansible-workstation ; [fiche](../recettes/gnome-keyring-independant.md) (`docs/recettes/gnome-keyring-independant.md`) |
+
+## Réception préparée le 31/12 — allocation PIV82
+
+Plan existant réutilisé, dix tests hermétiques revérifiés. Lecture matérielle
+séparée de la génération, seule cette dernière est une décision réservée.
+Aucune version installée ni opération du plan exécutée sur carte.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| 82 | RUNTIME | NOT_RUN : état actuel de la carte absent ; génération séparée dans PIV82-ALLOCATION | Propriétaire ; [fiche](../recettes/piv82-premiere-identite.md) (`docs/recettes/piv82-premiere-identite.md`) |

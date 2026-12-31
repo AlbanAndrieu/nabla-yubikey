@@ -1612,7 +1612,7 @@ prouve pas systématiquement qu'un slot ne contient aucune clé.
 
 | Slot proposé | Intention | Décision |
 | --- | --- | --- |
-| `82` | Première identité age pour SOPS | **Conditionnel** : après preuve qu'il est libre |
+| `82` | Première identité age pour SOPS | **Conditionnel** : après preuve qu'il est libre ; 31/12, plan hors matériel revérifié, [réception](recettes/piv82-premiere-identite.md) NOT_RUN ; génération seule **OWNER_WAIT**, [PIV82-ALLOCATION](owner-questions.md) |
 | `83` | Domaine cryptographique distinct / future rotation | Réserve conditionnelle |
 | `84`–`95` | Rotations et déchiffrement historique | Ne pas provisionner par défaut |
 | Seconde YubiKey, premier retired libre | Autre destinataire age, capacité de récupération | Identité indépendante et testée séparément |
