@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "scope": "local-contract-only",
+  "cases": [
+    {
+      "id": "format",
+      "type": "FORMAT",
+      "data": "synthetic",
+      "requires": [],
+      "expected": {
+        "status": "ELIGIBLE",
+        "lane": "maintenance",
+        "executor": "CPU",
+        "model": null,
+        "events": [
+          "admission",
+          "gate"
+        ],
+        "gate": [
+          "just",
+          "test"
+        ],
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "doc",
+      "type": "DOC",
+      "data": "public",
+      "requires": [],
+      "expected": {
+        "status": "ELIGIBLE",
+        "lane": "delivery",
+        "executor": "OpenHands",
+        "model": "GPT-4.1",
+        "events": [
+          "admission",
+          "model",
+          "gate"
+        ],
+        "gate": [
+          "just",
+          "test"
+        ],
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "code",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [],
+      "expected": {
+        "status": "ELIGIBLE",
+        "lane": "delivery",
+        "executor": "OpenHands",
+        "model": "Astra",
+        "events": [
+          "admission",
+          "model",
+          "gate"
+        ],
+        "gate": [
+          "just",
+          "test"
+        ],
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "hardware",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "hardware"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "touch",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "touch"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "pin",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "PIN"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "puk",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "PUK"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "key",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "key"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "secret",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "secret"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "vault",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "vault"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "gpg_agent",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "GPG_agent"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "ssh_agent",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "SSH_agent"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "pcsc",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "PCSC"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "usb",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "USB"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "piv",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "PIV"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "fido2",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "FIDO2"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "vaultwarden",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "Vaultwarden"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "keepassxc",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "KeePassXC"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "private_file",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "private_file"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    },
+    {
+      "id": "home",
+      "type": "CODE",
+      "data": "synthetic",
+      "requires": [
+        "HOME"
+      ],
+      "expected": {
+        "status": "RUNTIME_WAIT",
+        "lane": null,
+        "executor": null,
+        "model": null,
+        "events": [
+          "admission",
+          "refusal"
+        ],
+        "gate": null,
+        "mode": "offline",
+        "hardware": "NOT_RUN"
+      }
+    }
+  ]
+}

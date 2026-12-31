@@ -191,3 +191,40 @@ Priorité : confirmer le périmètre privé avant toute migration de confiance.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Recenser les consommateurs historiques de la CA PI | RUNTIME | NOT_RUN : configurations privées des applications et certificats historiques indisponibles | Propriétaire et mainteneurs PKI/applications ; [fiche](../recettes/pki-consommateurs-historiques.md) (`docs/recettes/pki-consommateurs-historiques.md`) |
+
+## Réception préparée le 31/12 — fichier CA historique
+
+Le comparateur CSR/certificat existant conserve ses huit tests hors ligne ;
+aucun nouveau moteur ni recherche hôte. Comparaison de fichiers publics
+préparée séparément : identité publique, validité et restauration distinctes.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Vérifier si un fichier CA historique existe et cor | RUNTIME | NOT_RUN : fichiers publics historiques approuvés et provenance indisponibles | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-ca-historique.md) (`docs/recettes/pki-ca-historique.md`) |
+
+## Réception préparée le 31/12 — nouvelle racine
+
+Conception bornée complétée dans l'ADR, test rouge puis vert sur les contraintes
+de profondeur et retour arrière ; neuf tests de politique hors ligne PASS.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Concevoir une nouvelle CA racine hors ligne avec p | RUNTIME | NOT_RUN : labo et certificats publics approuvés absents | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-racine-hors-ligne.md) (`docs/recettes/pki-racine-hors-ligne.md`) |
+
+## Réception préparée le 31/12 — sauvegarde et signature PKI
+
+Réutilisation du validateur d'attestation et du runbook existants, tests
+hermétiques rejoués ; signature réelle et restauration restent distinctes.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Concevoir des sauvegardes chiffrées et un test de  | RUNTIME | NOT_RUN : sauvegardes et signature privées hors devbox | Propriétaire et mainteneur PKI/sauvegardes ; [fiche](../recettes/pki-sauvegarde-signature.md) (`docs/recettes/pki-sauvegarde-signature.md`) |
+
+## Réception préparée le 31/12 — intermédiaire isolée
+
+Contrôles de politique et chaîne existants conservés ; aucune commande Vault,
+aucune infrastructure appliquée. Reprise indépendante explicitée dans la fiche.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Mettre en place une CA intermédiaire Vault/OpenBao | RUNTIME | NOT_RUN : serveur, secrets et labo hors devbox et périmètre client | Mainteneurs PKI/Compose et propriétaire ; [fiche](../recettes/pki-intermediaire-isolee.md) (`docs/recettes/pki-intermediaire-isolee.md`) |

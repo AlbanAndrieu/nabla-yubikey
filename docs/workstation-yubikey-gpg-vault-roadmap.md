@@ -96,11 +96,24 @@ avec preuve de récupération indépendante du matériel.
       configurations réelles **NOT_RUN**.
 - [ ] Vérifier si un fichier CA historique existe et correspond à la clé publique
       PIV; sa présence n'est pas une preuve de sauvegarde valide.
+      **31/12 : huit tests hermétiques du contrôle CSR/certificat PASS** ;
+      comparaison publique DER préparée dans la [fiche](recettes/pki-ca-historique.md),
+      fichiers historiques et provenance réelle **NOT_RUN**. Aucun accès carte.
 - [ ] Concevoir une **nouvelle** CA racine hors ligne avec `pathlen` compatible
       avec la CA intermédiaire de Vault et rotation/révocation documentées.
+      **31/12 : conception complétée**, racine pathlen:1 et intermédiaire
+      pathlen:0, rotation/retour arrière dans l’ADR ; neuf tests de politique
+      hors ligne PASS. [Réception isolée](recettes/pki-racine-hors-ligne.md)
+      **NOT_RUN** ; aucune émission ni activation autorisée.
 - [ ] Concevoir des sauvegardes chiffrées et un test de signature hors ligne.
+      **31/12 : validateurs d’attestation et runbook existants revérifiés** ;
+      conception et critères dans la [fiche](recettes/pki-sauvegarde-signature.md),
+      restauration/signature privées **NOT_RUN**. Aucun second outil ajouté.
 - [ ] Mettre en place une CA intermédiaire Vault/OpenBao séparée,
       sans dépendance circulaire au déverrouillage de Vault.
+      **31/12 : contrôles client réutilisés et conception sans dépendance
+      circulaire précisée**, [fiche](recettes/pki-intermediaire-isolee.md) ;
+      serveur et réception **NOT_RUN**, mainteneurs PKI/Compose.
 
 **Critère de fin :** test d'émission, chaîne complète validée,
 récupération hors ligne démontrée; ancien slot 9A conservé jusqu'à décision.

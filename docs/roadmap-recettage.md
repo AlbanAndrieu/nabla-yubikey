@@ -45,6 +45,14 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P1 | [Consommateurs CA historique](recettes/pki-consommateurs-historiques.md) (`docs/recettes/pki-consommateurs-historiques.md`) | Propriétaire et mainteneurs PKI/applications | NOT_RUN |
 
+| P1 | [Correspondance CA historique](recettes/pki-ca-historique.md) (`docs/recettes/pki-ca-historique.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
+
+| P1 | [Racine hors ligne](recettes/pki-racine-hors-ligne.md) (`docs/recettes/pki-racine-hors-ligne.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
+
+| P1 | [Sauvegarde et signature PKI](recettes/pki-sauvegarde-signature.md) (`docs/recettes/pki-sauvegarde-signature.md`) | Propriétaire et mainteneur PKI/sauvegardes | NOT_RUN |
+
+| P1 | [Intermédiaire isolée](recettes/pki-intermediaire-isolee.md) (`docs/recettes/pki-intermediaire-isolee.md`) | Mainteneurs PKI/Compose et propriétaire | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent
