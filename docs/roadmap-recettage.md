@@ -59,6 +59,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P2 | [age multi-destinataires](recettes/age-destinataires-multiples.md) (`docs/recettes/age-destinataires-multiples.md`) | Propriétaire sur Workstation | NOT_RUN |
 
+| P2 | [GNOME Keyring indépendant](recettes/gnome-keyring-independant.md) (`docs/recettes/gnome-keyring-independant.md`) | Propriétaire et mainteneur ansible-workstation | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent

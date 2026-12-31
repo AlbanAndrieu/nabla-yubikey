@@ -260,3 +260,12 @@ aucun nouvel outil. Réception distincte de la restauration age/SOPS.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | age-plugin-yubikey | RUNTIME | NOT_RUN : cartes et identités privées absentes | Propriétaire ; [fiche](../recettes/age-destinataires-multiples.md) (`docs/recettes/age-destinataires-multiples.md`) |
+
+## Réception préparée le 31/12 — GNOME Keyring
+
+Étude sans automatisation : login FIDO2 et secret du trousseau indépendants.
+Déverrouillage manuel conservé, aucune modification PAM ni nouveau service.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| GNOME Keyring | RUNTIME | NOT_RUN : session graphique et trousseau privés hors devbox | Propriétaire et mainteneur ansible-workstation ; [fiche](../recettes/gnome-keyring-independant.md) (`docs/recettes/gnome-keyring-independant.md`) |

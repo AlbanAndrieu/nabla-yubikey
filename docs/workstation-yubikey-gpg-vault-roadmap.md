@@ -136,6 +136,10 @@ récupération hors ligne démontrée; ancien slot 9A conservé jusqu'à décisi
       du collecteur existant, aucune écriture. [Réception multi-destinataires](recettes/age-destinataires-multiples.md)
       **NOT_RUN**, aucune compatibilité matérielle déduite.
 - [ ] GNOME Keyring : étudier l'auto-unlock sans dépendance circulaire au login FIDO2.
+      **31/12 : conception complétée**, déverrouillage manuel indépendant
+      conservé par défaut ; signature FIDO2 distincte du mot de passe du
+      trousseau. [Matrice de réception](recettes/gnome-keyring-independant.md)
+      **NOT_RUN**, aucune automatisation ni modification PAM.
 
 ## Procédure manuelle et retour arrière pour scdaemon
 
