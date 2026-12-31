@@ -20,6 +20,13 @@ OK = {name: True for name in m.BOOLEANS} | {
 
 
 class PkiTrustPolicy(unittest.TestCase):
+    def test_root_design_preserves_single_intermediate_and_rollback(self):
+        adr = (SOURCE.parents[2] / "docs/adr/adr-vault-pki-trust-20261214.md").read_text()
+        for marker in ("pathlen:1", "pathlen:0", "keyCertSign", "cRLSign",
+                       "ancienne CA expirée", "aucune activation automatique"):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, adr)
+
     def test_valid(self):
         self.assertEqual(m.evaluate(OK), "OK")
 

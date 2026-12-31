@@ -47,6 +47,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P1 | [Correspondance CA historique](recettes/pki-ca-historique.md) (`docs/recettes/pki-ca-historique.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
 
+| P1 | [Racine hors ligne](recettes/pki-racine-hors-ligne.md) (`docs/recettes/pki-racine-hors-ligne.md`) | Propriétaire et mainteneur PKI | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent

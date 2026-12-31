@@ -201,3 +201,12 @@ préparée séparément : identité publique, validité et restauration distinct
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Vérifier si un fichier CA historique existe et cor | RUNTIME | NOT_RUN : fichiers publics historiques approuvés et provenance indisponibles | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-ca-historique.md) (`docs/recettes/pki-ca-historique.md`) |
+
+## Réception préparée le 31/12 — nouvelle racine
+
+Conception bornée complétée dans l'ADR, test rouge puis vert sur les contraintes
+de profondeur et retour arrière ; neuf tests de politique hors ligne PASS.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Concevoir une nouvelle CA racine hors ligne avec p | RUNTIME | NOT_RUN : labo et certificats publics approuvés absents | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-racine-hors-ligne.md) (`docs/recettes/pki-racine-hors-ligne.md`) |

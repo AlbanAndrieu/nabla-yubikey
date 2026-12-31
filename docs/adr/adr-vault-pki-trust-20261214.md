@@ -12,6 +12,24 @@
 6. **Sauvegarde/reprise** : sauvegardes de la CA et procédure unseal/restore Vault chiffrées, séparées, vérifiées.
 7. **ACL et audit** : moindre privilège sur `pki/sign/<role>` ; journal d'audit activé.
 
+## Profondeur et transition conservatrices
+
+Défaut de conception appliqué : une seule CA intermédiaire, racine
+`basicConstraints=critical,CA:TRUE,pathlen:1`, intermédiaire
+`basicConstraints=critical,CA:TRUE,pathlen:0` ; `keyCertSign` et `cRLSign`
+requis sur les deux. La feuille reste `CA:FALSE`. Ce choix borné est
+contestable si un second niveau intermédiaire est réellement nécessaire ;
+il demanderait une nouvelle revue, pas une extension silencieuse.
+
+Ne pas réutiliser l'ancienne CA expirée ni modifier son slot 9A. La nouvelle
+chaîne reste isolée tant que noms, EKU, TTL, CRL, restauration et révocation
+ne sont pas reçus. Rotation : préparer la nouvelle chaîne indépendamment,
+recevoir les validateurs, puis migrer par consommateur avec suivi des
+certificats anciens ; révocation et retrait de confiance sont des actions
+séparées approuvées. Retour arrière : arrêter la migration, conserver les
+artefacts et revenir à la configuration connue du consommateur, jamais
+réactiver une CA expirée. Il n'y a aucune activation automatique.
+
 ## Contrôle hors ligne
 
 `just pki-trust-policy <fichier.json>` valide une déclaration au schéma fermé `vault-pki-trust/v1` (huit booléens obligatoires, trois TTL en jours, délai CRL, liste d'EKU). Sortie `PKI_TRUST_POLICY_OK` ou `PKI_TRUST_POLICY_REFUSED:<raison>`. Les champs JSON répétés (même identiques) et les valeurs EKU non textuelles sont refusés sans exposer leur contenu. [Réception en labo](../recettes/pki-p1-confiance.md). C'est une déclaration humaine : elle ne prouve pas l'état réel de la CA.

@@ -101,6 +101,10 @@ avec preuve de récupération indépendante du matériel.
       fichiers historiques et provenance réelle **NOT_RUN**. Aucun accès carte.
 - [ ] Concevoir une **nouvelle** CA racine hors ligne avec `pathlen` compatible
       avec la CA intermédiaire de Vault et rotation/révocation documentées.
+      **31/12 : conception complétée**, racine pathlen:1 et intermédiaire
+      pathlen:0, rotation/retour arrière dans l’ADR ; neuf tests de politique
+      hors ligne PASS. [Réception isolée](recettes/pki-racine-hors-ligne.md)
+      **NOT_RUN** ; aucune émission ni activation autorisée.
 - [ ] Concevoir des sauvegardes chiffrées et un test de signature hors ligne.
 - [ ] Mettre en place une CA intermédiaire Vault/OpenBao séparée,
       sans dépendance circulaire au déverrouillage de Vault.
