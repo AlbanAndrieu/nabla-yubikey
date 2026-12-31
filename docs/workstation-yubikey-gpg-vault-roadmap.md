@@ -121,9 +121,25 @@ récupération hors ligne démontrée; ancien slot 9A conservé jusqu'à décisi
 ### P2 — SSH, PAM, age, keyring
 
 - [ ] SSH FIDO2/PIV : identités distinctes par clé et recovery.
+      **31/12 : CODED / TESTED hors ligne** : quatre faux accords reproduits
+      puis corrigés ; `IdentityFile none` n'est plus un secours, transfert
+      d'agent GitHub absent/ambigu/activé refusé. 21 tests de configuration
+      et 14 tests de signature simulée PASS. Identités publiques distinctes,
+      connexion de chaque carte et secours restent **NOT_RUN** dans la
+      [fiche dédiée](recettes/ssh-identites-secours.md). PIV non inféré de FIDO2.
 - [ ] PAM U2F : enregistrer deux clés avant de rendre la vérification obligatoire.
+      **31/12 : quatre tests hermétiques du contrat PAM PASS**, aucune
+      mutation de configuration ; [réception des deux clés](recettes/pam-deux-cles.md)
+      **NOT_RUN**, mainteneur ansible-workstation et propriétaire.
 - [ ] age-plugin-yubikey : identifier les slots PIV libres, tester des destinataires multiples.
+      **31/12 : six tests hermétiques de l’inventaire PIV PASS** ; réutilisation
+      du collecteur existant, aucune écriture. [Réception multi-destinataires](recettes/age-destinataires-multiples.md)
+      **NOT_RUN**, aucune compatibilité matérielle déduite.
 - [ ] GNOME Keyring : étudier l'auto-unlock sans dépendance circulaire au login FIDO2.
+      **31/12 : conception complétée**, déverrouillage manuel indépendant
+      conservé par défaut ; signature FIDO2 distincte du mot de passe du
+      trousseau. [Matrice de réception](recettes/gnome-keyring-independant.md)
+      **NOT_RUN**, aucune automatisation ni modification PAM.
 
 ## Procédure manuelle et retour arrière pour scdaemon
 
@@ -1596,7 +1612,7 @@ prouve pas systématiquement qu'un slot ne contient aucune clé.
 
 | Slot proposé | Intention | Décision |
 | --- | --- | --- |
-| `82` | Première identité age pour SOPS | **Conditionnel** : après preuve qu'il est libre |
+| `82` | Première identité age pour SOPS | **Conditionnel** : après preuve qu'il est libre ; 31/12, plan hors matériel revérifié, [réception](recettes/piv82-premiere-identite.md) NOT_RUN ; génération seule **OWNER_WAIT**, [PIV82-ALLOCATION](owner-questions.md) |
 | `83` | Domaine cryptographique distinct / future rotation | Réserve conditionnelle |
 | `84`–`95` | Rotations et déchiffrement historique | Ne pas provisionner par défaut |
 | Seconde YubiKey, premier retired libre | Autre destinataire age, capacité de récupération | Identité indépendante et testée séparément |

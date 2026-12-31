@@ -69,7 +69,8 @@ def file_key_offered(options: dict[str, list[str]] | None) -> str:
     if options is None:
         return "UNKNOWN"
     files = options.get("identityfile", [])
-    return "FILE_KEY_OFFERED" if any(not is_sk(path) for path in files) else "FILE_KEY_MISSING"
+    # IdentityFile none désactive l'identité : ce n'est pas un secours logiciel.
+    return "FILE_KEY_OFFERED" if any(path != "none" and not is_sk(path) for path in files) else "FILE_KEY_MISSING"
 
 
 def forward_agent(options: dict[str, list[str]] | None) -> str:
@@ -160,6 +161,8 @@ def assess(report: dict) -> list[str]:
     # Agent keys are tried in agent order: an offered file key signs without PIN when a YubiKey is absent.
     if report["github_file_key"] != "FILE_KEY_MISSING":
         blocking.append(f"GITHUB_{report['github_file_key']}")
+    if report["github_agent_forwarding"] != "NOT_FORWARDED":
+        blocking.append(f"GITHUB_{report['github_agent_forwarding']}")
     for host in SERVER_HOSTS:
         if report["server_identity"][host] != "FILE_KEY_OFFERED":
             blocking.append(f"{host.upper()}_{report['server_identity'][host]}")
@@ -192,6 +195,7 @@ def snapshot() -> dict:
         "mode": "SSH_FIDO2_LOCAL_CONFIG_ONLY",
         "github_identity": identity_order(github_options),
         "github_file_key": file_key_offered(github_options),
+        "github_agent_forwarding": forward_agent(github_options),
         "server_identity": {host: file_key_offered(opts) for host, opts in servers.items()},
         "server_agent_forwarding": {host: forward_agent(opts) for host, opts in servers.items()},
         "agent_askpass": askpass_state(session_environment(), agent_environment()),

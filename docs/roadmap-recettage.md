@@ -53,6 +53,16 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P1 | [Intermédiaire isolée](recettes/pki-intermediaire-isolee.md) (`docs/recettes/pki-intermediaire-isolee.md`) | Mainteneurs PKI/Compose et propriétaire | NOT_RUN |
 
+| P2 | [Identités SSH et secours](recettes/ssh-identites-secours.md) (`docs/recettes/ssh-identites-secours.md`) | Propriétaire sur Workstation et mainteneur de chaque cible | NOT_RUN |
+
+| P2 | [PAM U2F avec deux clés](recettes/pam-deux-cles.md) (`docs/recettes/pam-deux-cles.md`) | Mainteneur ansible-workstation et propriétaire | NOT_RUN |
+
+| P2 | [age multi-destinataires](recettes/age-destinataires-multiples.md) (`docs/recettes/age-destinataires-multiples.md`) | Propriétaire sur Workstation | NOT_RUN |
+
+| P2 | [GNOME Keyring indépendant](recettes/gnome-keyring-independant.md) (`docs/recettes/gnome-keyring-independant.md`) | Propriétaire et mainteneur ansible-workstation | NOT_RUN |
+
+| P2 | [PIV82 première identité](recettes/piv82-premiere-identite.md) (`docs/recettes/piv82-premiere-identite.md`) | Propriétaire sur Workstation | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent

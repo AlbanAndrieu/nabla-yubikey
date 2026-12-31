@@ -228,3 +228,54 @@ aucune infrastructure appliquée. Reprise indépendante explicitée dans la fich
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Mettre en place une CA intermédiaire Vault/OpenBao | RUNTIME | NOT_RUN : serveur, secrets et labo hors devbox et périmètre client | Mainteneurs PKI/Compose et propriétaire ; [fiche](../recettes/pki-intermediaire-isolee.md) (`docs/recettes/pki-intermediaire-isolee.md`) |
+
+## Réception préparée le 31/12 — identités SSH et secours
+
+Quatre faux accords reproduits puis corrigés : `IdentityFile none` n'est
+pas un secours logiciel ; transfert d'agent GitHub activé, absent ou ambigu
+refusé. 21 tests de configuration et 14 de signature simulée PASS. Aucun
+accès carte ni réseau SSH. Fiche et index consolidés, résultats FIDO2/PIV
+séparés, pas de nouvel outil ni migration d'identité. Priorité à la réception
+de chaque carte seule puis du secours, sans connexion maîtresse réutilisée.
+Performance NOT_RUN : aucune lenteur reproduite ; coder reprend sur mesure utile.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| SSH FIDO2/PIV | RUNTIME | NOT_RUN : cartes, identités et cibles privées hors devbox | Propriétaire et mainteneur de chaque cible ; [fiche](../recettes/ssh-identites-secours.md) (`docs/recettes/ssh-identites-secours.md`) |
+
+## Réception préparée le 31/12 — PAM U2F
+
+Quatre tests hermétiques du contrat PAM revérifiés, aucune mutation autorisée.
+Fiche matérielle distincte du contrat inter-dépôts ; pas de nouvel outil.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| PAM U2F | RUNTIME | NOT_RUN : hôte, cartes et configuration privée absents | Mainteneur ansible-workstation et propriétaire ; [fiche](../recettes/pam-deux-cles.md) (`docs/recettes/pam-deux-cles.md`) |
+
+## Réception préparée le 31/12 — age multi-destinataires
+
+Six tests hermétiques de l'inventaire PIV revérifiés ; collecteur réutilisé,
+aucun nouvel outil. Réception distincte de la restauration age/SOPS.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| age-plugin-yubikey | RUNTIME | NOT_RUN : cartes et identités privées absentes | Propriétaire ; [fiche](../recettes/age-destinataires-multiples.md) (`docs/recettes/age-destinataires-multiples.md`) |
+
+## Réception préparée le 31/12 — GNOME Keyring
+
+Étude sans automatisation : login FIDO2 et secret du trousseau indépendants.
+Déverrouillage manuel conservé, aucune modification PAM ni nouveau service.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| GNOME Keyring | RUNTIME | NOT_RUN : session graphique et trousseau privés hors devbox | Propriétaire et mainteneur ansible-workstation ; [fiche](../recettes/gnome-keyring-independant.md) (`docs/recettes/gnome-keyring-independant.md`) |
+
+## Réception préparée le 31/12 — allocation PIV82
+
+Plan existant réutilisé, dix tests hermétiques revérifiés. Lecture matérielle
+séparée de la génération, seule cette dernière est une décision réservée.
+Aucune version installée ni opération du plan exécutée sur carte.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| 82 | RUNTIME | NOT_RUN : état actuel de la carte absent ; génération séparée dans PIV82-ALLOCATION | Propriétaire ; [fiche](../recettes/piv82-premiere-identite.md) (`docs/recettes/piv82-premiere-identite.md`) |
