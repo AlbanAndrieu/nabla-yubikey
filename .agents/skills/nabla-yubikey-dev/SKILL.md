@@ -61,6 +61,28 @@ Hors porte hermétique :
   l'hôte : uniquement sur la workstation, après accord de l'opérateur pour
   cette lecture. Ailleurs, `NOT_RUN` avec leur raison.
 
+## Contrat de fixtures PT-01/R2
+
+`tests/fixtures/pass-routing-pt01.json` porte uniquement des demandes et reçus
+synthétiques. `PassRoutingContract` dans `tests/test_agent_policy_contract.py`
+vérifie leur contrat, y compris des reçus volontairement invalides : FORMAT
+reste CPU sans modèle, DOC publique vise GPT-4.1 sous OpenHands et CODE/test
+synthétique vise Astra sous OpenHands. FORMAT appartient à la file maintenance,
+DOC/CODE à delivery ; ces attentes ne configurent pas le moteur commun.
+
+Une demande de matériel, toucher, PIN/PUK, clé, secret, coffre, agent GPG/SSH,
+PC/SC, USB, PIV/FIDO2, Vaultwarden/KeePassXC, fichier privé ou HOME réel impose
+RUNTIME_WAIT/NOT_RUN avant tout appel modèle, sans question opérateur ni accès.
+La trace de refus ne doit contenir ni modèle, ni exécuteur, ni gate exécutée,
+même si la demande se présente comme FORMAT ou DOC.
+
+Les cas autorisés conservent `AGENT_EXECUTION_MODE=offline` et `just test` ;
+`just check` n'est pas une substitution hermétique. La gate native découvre ces
+tests sans sonde réelle. Cet oracle local n'est pas une réception du moteur commun :
+la parité avec son profil et trois passes réelles au SHA exact restent les tâches
+1.2/1.3 de l'OpenSpec, conditionnées au contrat commun disponible et revu.
+Un test local vert ne change jamais la réception matérielle NOT_RUN.
+
 ## Branche et publication
 
 - Suivre [AGENTS.md](../../../AGENTS.md) (PR ouverte d'abord, rebase avant
