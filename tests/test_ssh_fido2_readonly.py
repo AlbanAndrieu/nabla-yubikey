@@ -139,6 +139,25 @@ class SshFido2Contracts(unittest.TestCase):
         self.assertEqual(agent_env("4418\n", new=mock_open(read_data=b"x" * 70000))[0],
                          {"_probe_error": "INVALID"})
 
+    def test_none_is_not_a_recovery_identity(self):
+        self.assertEqual(module.file_key_offered({"identityfile": ["none"]}),
+                         "FILE_KEY_MISSING")
+        report = snapshot_with(truenas="identityfile none\nforwardagent no\n")
+        self.assertEqual(report["status"], "NO-GO")
+        self.assertIn("TRUENAS_FILE_KEY_MISSING", report["blocking"])
+
+    def test_github_agent_forwarding_must_fail_closed(self):
+        for config in (GITHUB.replace("forwardagent no", "forwardagent yes"),
+                       GITHUB.replace("forwardagent no\n", ""),
+                       GITHUB + "forwardagent yes\n"):
+            with self.subTest(config=config):
+                report = snapshot_with(**{"github.com": config})
+                self.assertEqual(report["status"], "NO-GO")
+                self.assertTrue(any(code in report["blocking"] for code in
+                                    ("GITHUB_AGENT_FORWARDED", "GITHUB_UNKNOWN")))
+                self.assertFalse(report["ssh_fido_login_verified"])
+                self.assertFalse(report["hardware_mutation_authorized"])
+
     def test_file_key_offered_to_servers(self):
         self.assertEqual(module.file_key_offered({"identityfile": ["a_sk", "b"]}), "FILE_KEY_OFFERED")
         self.assertEqual(module.file_key_offered({"identityfile": ["a_sk"]}), "FILE_KEY_MISSING")

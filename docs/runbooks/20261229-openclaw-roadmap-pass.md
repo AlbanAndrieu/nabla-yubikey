@@ -191,3 +191,91 @@ Priorité : confirmer le périmètre privé avant toute migration de confiance.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Recenser les consommateurs historiques de la CA PI | RUNTIME | NOT_RUN : configurations privées des applications et certificats historiques indisponibles | Propriétaire et mainteneurs PKI/applications ; [fiche](../recettes/pki-consommateurs-historiques.md) (`docs/recettes/pki-consommateurs-historiques.md`) |
+
+## Réception préparée le 31/12 — fichier CA historique
+
+Le comparateur CSR/certificat existant conserve ses huit tests hors ligne ;
+aucun nouveau moteur ni recherche hôte. Comparaison de fichiers publics
+préparée séparément : identité publique, validité et restauration distinctes.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Vérifier si un fichier CA historique existe et cor | RUNTIME | NOT_RUN : fichiers publics historiques approuvés et provenance indisponibles | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-ca-historique.md) (`docs/recettes/pki-ca-historique.md`) |
+
+## Réception préparée le 31/12 — nouvelle racine
+
+Conception bornée complétée dans l'ADR, test rouge puis vert sur les contraintes
+de profondeur et retour arrière ; neuf tests de politique hors ligne PASS.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Concevoir une nouvelle CA racine hors ligne avec p | RUNTIME | NOT_RUN : labo et certificats publics approuvés absents | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-racine-hors-ligne.md) (`docs/recettes/pki-racine-hors-ligne.md`) |
+
+## Réception préparée le 31/12 — sauvegarde et signature PKI
+
+Réutilisation du validateur d'attestation et du runbook existants, tests
+hermétiques rejoués ; signature réelle et restauration restent distinctes.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Concevoir des sauvegardes chiffrées et un test de  | RUNTIME | NOT_RUN : sauvegardes et signature privées hors devbox | Propriétaire et mainteneur PKI/sauvegardes ; [fiche](../recettes/pki-sauvegarde-signature.md) (`docs/recettes/pki-sauvegarde-signature.md`) |
+
+## Réception préparée le 31/12 — intermédiaire isolée
+
+Contrôles de politique et chaîne existants conservés ; aucune commande Vault,
+aucune infrastructure appliquée. Reprise indépendante explicitée dans la fiche.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Mettre en place une CA intermédiaire Vault/OpenBao | RUNTIME | NOT_RUN : serveur, secrets et labo hors devbox et périmètre client | Mainteneurs PKI/Compose et propriétaire ; [fiche](../recettes/pki-intermediaire-isolee.md) (`docs/recettes/pki-intermediaire-isolee.md`) |
+
+## Réception préparée le 31/12 — identités SSH et secours
+
+Quatre faux accords reproduits puis corrigés : `IdentityFile none` n'est
+pas un secours logiciel ; transfert d'agent GitHub activé, absent ou ambigu
+refusé. 21 tests de configuration et 14 de signature simulée PASS. Aucun
+accès carte ni réseau SSH. Fiche et index consolidés, résultats FIDO2/PIV
+séparés, pas de nouvel outil ni migration d'identité. Priorité à la réception
+de chaque carte seule puis du secours, sans connexion maîtresse réutilisée.
+Performance NOT_RUN : aucune lenteur reproduite ; coder reprend sur mesure utile.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| SSH FIDO2/PIV | RUNTIME | NOT_RUN : cartes, identités et cibles privées hors devbox | Propriétaire et mainteneur de chaque cible ; [fiche](../recettes/ssh-identites-secours.md) (`docs/recettes/ssh-identites-secours.md`) |
+
+## Réception préparée le 31/12 — PAM U2F
+
+Quatre tests hermétiques du contrat PAM revérifiés, aucune mutation autorisée.
+Fiche matérielle distincte du contrat inter-dépôts ; pas de nouvel outil.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| PAM U2F | RUNTIME | NOT_RUN : hôte, cartes et configuration privée absents | Mainteneur ansible-workstation et propriétaire ; [fiche](../recettes/pam-deux-cles.md) (`docs/recettes/pam-deux-cles.md`) |
+
+## Réception préparée le 31/12 — age multi-destinataires
+
+Six tests hermétiques de l'inventaire PIV revérifiés ; collecteur réutilisé,
+aucun nouvel outil. Réception distincte de la restauration age/SOPS.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| age-plugin-yubikey | RUNTIME | NOT_RUN : cartes et identités privées absentes | Propriétaire ; [fiche](../recettes/age-destinataires-multiples.md) (`docs/recettes/age-destinataires-multiples.md`) |
+
+## Réception préparée le 31/12 — GNOME Keyring
+
+Étude sans automatisation : login FIDO2 et secret du trousseau indépendants.
+Déverrouillage manuel conservé, aucune modification PAM ni nouveau service.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| GNOME Keyring | RUNTIME | NOT_RUN : session graphique et trousseau privés hors devbox | Propriétaire et mainteneur ansible-workstation ; [fiche](../recettes/gnome-keyring-independant.md) (`docs/recettes/gnome-keyring-independant.md`) |
+
+## Réception préparée le 31/12 — allocation PIV82
+
+Plan existant réutilisé, dix tests hermétiques revérifiés. Lecture matérielle
+séparée de la génération, seule cette dernière est une décision réservée.
+Aucune version installée ni opération du plan exécutée sur carte.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| 82 | RUNTIME | NOT_RUN : état actuel de la carte absent ; génération séparée dans PIV82-ALLOCATION | Propriétaire ; [fiche](../recettes/piv82-premiere-identite.md) (`docs/recettes/piv82-premiere-identite.md`) |
