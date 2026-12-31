@@ -228,3 +228,17 @@ aucune infrastructure appliquée. Reprise indépendante explicitée dans la fich
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Mettre en place une CA intermédiaire Vault/OpenBao | RUNTIME | NOT_RUN : serveur, secrets et labo hors devbox et périmètre client | Mainteneurs PKI/Compose et propriétaire ; [fiche](../recettes/pki-intermediaire-isolee.md) (`docs/recettes/pki-intermediaire-isolee.md`) |
+
+## Réception préparée le 31/12 — identités SSH et secours
+
+Quatre faux accords reproduits puis corrigés : `IdentityFile none` n'est
+pas un secours logiciel ; transfert d'agent GitHub activé, absent ou ambigu
+refusé. 21 tests de configuration et 14 de signature simulée PASS. Aucun
+accès carte ni réseau SSH. Fiche et index consolidés, résultats FIDO2/PIV
+séparés, pas de nouvel outil ni migration d'identité. Priorité à la réception
+de chaque carte seule puis du secours, sans connexion maîtresse réutilisée.
+Performance NOT_RUN : aucune lenteur reproduite ; coder reprend sur mesure utile.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| SSH FIDO2/PIV | RUNTIME | NOT_RUN : cartes, identités et cibles privées hors devbox | Propriétaire et mainteneur de chaque cible ; [fiche](../recettes/ssh-identites-secours.md) (`docs/recettes/ssh-identites-secours.md`) |

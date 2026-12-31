@@ -121,6 +121,12 @@ récupération hors ligne démontrée; ancien slot 9A conservé jusqu'à décisi
 ### P2 — SSH, PAM, age, keyring
 
 - [ ] SSH FIDO2/PIV : identités distinctes par clé et recovery.
+      **31/12 : CODED / TESTED hors ligne** : quatre faux accords reproduits
+      puis corrigés ; `IdentityFile none` n'est plus un secours, transfert
+      d'agent GitHub absent/ambigu/activé refusé. 21 tests de configuration
+      et 14 tests de signature simulée PASS. Identités publiques distinctes,
+      connexion de chaque carte et secours restent **NOT_RUN** dans la
+      [fiche dédiée](recettes/ssh-identites-secours.md). PIV non inféré de FIDO2.
 - [ ] PAM U2F : enregistrer deux clés avant de rendre la vérification obligatoire.
 - [ ] age-plugin-yubikey : identifier les slots PIV libres, tester des destinataires multiples.
 - [ ] GNOME Keyring : étudier l'auto-unlock sans dépendance circulaire au login FIDO2.
