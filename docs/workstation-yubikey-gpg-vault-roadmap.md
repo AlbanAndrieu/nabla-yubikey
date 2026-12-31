@@ -106,6 +106,9 @@ avec preuve de récupération indépendante du matériel.
       hors ligne PASS. [Réception isolée](recettes/pki-racine-hors-ligne.md)
       **NOT_RUN** ; aucune émission ni activation autorisée.
 - [ ] Concevoir des sauvegardes chiffrées et un test de signature hors ligne.
+      **31/12 : validateurs d’attestation et runbook existants revérifiés** ;
+      conception et critères dans la [fiche](recettes/pki-sauvegarde-signature.md),
+      restauration/signature privées **NOT_RUN**. Aucun second outil ajouté.
 - [ ] Mettre en place une CA intermédiaire Vault/OpenBao séparée,
       sans dépendance circulaire au déverrouillage de Vault.
 

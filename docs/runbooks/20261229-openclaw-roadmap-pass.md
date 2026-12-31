@@ -210,3 +210,12 @@ de profondeur et retour arrière ; neuf tests de politique hors ligne PASS.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Concevoir une nouvelle CA racine hors ligne avec p | RUNTIME | NOT_RUN : labo et certificats publics approuvés absents | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-racine-hors-ligne.md) (`docs/recettes/pki-racine-hors-ligne.md`) |
+
+## Réception préparée le 31/12 — sauvegarde et signature PKI
+
+Réutilisation du validateur d'attestation et du runbook existants, tests
+hermétiques rejoués ; signature réelle et restauration restent distinctes.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Concevoir des sauvegardes chiffrées et un test de  | RUNTIME | NOT_RUN : sauvegardes et signature privées hors devbox | Propriétaire et mainteneur PKI/sauvegardes ; [fiche](../recettes/pki-sauvegarde-signature.md) (`docs/recettes/pki-sauvegarde-signature.md`) |
