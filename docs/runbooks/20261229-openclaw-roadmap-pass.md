@@ -251,3 +251,12 @@ Fiche matérielle distincte du contrat inter-dépôts ; pas de nouvel outil.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | PAM U2F | RUNTIME | NOT_RUN : hôte, cartes et configuration privée absents | Mainteneur ansible-workstation et propriétaire ; [fiche](../recettes/pam-deux-cles.md) (`docs/recettes/pam-deux-cles.md`) |
+
+## Réception préparée le 31/12 — age multi-destinataires
+
+Six tests hermétiques de l'inventaire PIV revérifiés ; collecteur réutilisé,
+aucun nouvel outil. Réception distincte de la restauration age/SOPS.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| age-plugin-yubikey | RUNTIME | NOT_RUN : cartes et identités privées absentes | Propriétaire ; [fiche](../recettes/age-destinataires-multiples.md) (`docs/recettes/age-destinataires-multiples.md`) |

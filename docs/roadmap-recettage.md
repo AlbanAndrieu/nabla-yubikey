@@ -57,6 +57,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P2 | [PAM U2F avec deux clés](recettes/pam-deux-cles.md) (`docs/recettes/pam-deux-cles.md`) | Mainteneur ansible-workstation et propriétaire | NOT_RUN |
 
+| P2 | [age multi-destinataires](recettes/age-destinataires-multiples.md) (`docs/recettes/age-destinataires-multiples.md`) | Propriétaire sur Workstation | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent

@@ -132,6 +132,9 @@ récupération hors ligne démontrée; ancien slot 9A conservé jusqu'à décisi
       mutation de configuration ; [réception des deux clés](recettes/pam-deux-cles.md)
       **NOT_RUN**, mainteneur ansible-workstation et propriétaire.
 - [ ] age-plugin-yubikey : identifier les slots PIV libres, tester des destinataires multiples.
+      **31/12 : six tests hermétiques de l’inventaire PIV PASS** ; réutilisation
+      du collecteur existant, aucune écriture. [Réception multi-destinataires](recettes/age-destinataires-multiples.md)
+      **NOT_RUN**, aucune compatibilité matérielle déduite.
 - [ ] GNOME Keyring : étudier l'auto-unlock sans dépendance circulaire au login FIDO2.
 
 ## Procédure manuelle et retour arrière pour scdaemon
