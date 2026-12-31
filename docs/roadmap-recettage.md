@@ -51,6 +51,8 @@ Commencer par les P0 ; une preuve historique ne vaut pas réception courante.
 
 | P1 | [Sauvegarde et signature PKI](recettes/pki-sauvegarde-signature.md) (`docs/recettes/pki-sauvegarde-signature.md`) | Propriétaire et mainteneur PKI/sauvegardes | NOT_RUN |
 
+| P1 | [Intermédiaire isolée](recettes/pki-intermediaire-isolee.md) (`docs/recettes/pki-intermediaire-isolee.md`) | Mainteneurs PKI/Compose et propriétaire | NOT_RUN |
+
 ## Décisions séparées
 
 PIN/contact, restauration isolée, authentification et lectures hôte exigent

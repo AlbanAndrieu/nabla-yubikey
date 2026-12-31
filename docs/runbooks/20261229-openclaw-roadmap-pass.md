@@ -219,3 +219,12 @@ hermétiques rejoués ; signature réelle et restauration restent distinctes.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Concevoir des sauvegardes chiffrées et un test de  | RUNTIME | NOT_RUN : sauvegardes et signature privées hors devbox | Propriétaire et mainteneur PKI/sauvegardes ; [fiche](../recettes/pki-sauvegarde-signature.md) (`docs/recettes/pki-sauvegarde-signature.md`) |
+
+## Réception préparée le 31/12 — intermédiaire isolée
+
+Contrôles de politique et chaîne existants conservés ; aucune commande Vault,
+aucune infrastructure appliquée. Reprise indépendante explicitée dans la fiche.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Mettre en place une CA intermédiaire Vault/OpenBao | RUNTIME | NOT_RUN : serveur, secrets et labo hors devbox et périmètre client | Mainteneurs PKI/Compose et propriétaire ; [fiche](../recettes/pki-intermediaire-isolee.md) (`docs/recettes/pki-intermediaire-isolee.md`) |
