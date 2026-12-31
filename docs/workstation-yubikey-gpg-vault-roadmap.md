@@ -96,6 +96,9 @@ avec preuve de récupération indépendante du matériel.
       configurations réelles **NOT_RUN**.
 - [ ] Vérifier si un fichier CA historique existe et correspond à la clé publique
       PIV; sa présence n'est pas une preuve de sauvegarde valide.
+      **31/12 : huit tests hermétiques du contrôle CSR/certificat PASS** ;
+      comparaison publique DER préparée dans la [fiche](recettes/pki-ca-historique.md),
+      fichiers historiques et provenance réelle **NOT_RUN**. Aucun accès carte.
 - [ ] Concevoir une **nouvelle** CA racine hors ligne avec `pathlen` compatible
       avec la CA intermédiaire de Vault et rotation/révocation documentées.
 - [ ] Concevoir des sauvegardes chiffrées et un test de signature hors ligne.

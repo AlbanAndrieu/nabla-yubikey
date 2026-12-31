@@ -191,3 +191,13 @@ Priorité : confirmer le périmètre privé avant toute migration de confiance.
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | Recenser les consommateurs historiques de la CA PI | RUNTIME | NOT_RUN : configurations privées des applications et certificats historiques indisponibles | Propriétaire et mainteneurs PKI/applications ; [fiche](../recettes/pki-consommateurs-historiques.md) (`docs/recettes/pki-consommateurs-historiques.md`) |
+
+## Réception préparée le 31/12 — fichier CA historique
+
+Le comparateur CSR/certificat existant conserve ses huit tests hors ligne ;
+aucun nouveau moteur ni recherche hôte. Comparaison de fichiers publics
+préparée séparément : identité publique, validité et restauration distinctes.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| Vérifier si un fichier CA historique existe et cor | RUNTIME | NOT_RUN : fichiers publics historiques approuvés et provenance indisponibles | Propriétaire et mainteneur PKI ; [fiche](../recettes/pki-ca-historique.md) (`docs/recettes/pki-ca-historique.md`) |
