@@ -128,6 +128,9 @@ récupération hors ligne démontrée; ancien slot 9A conservé jusqu'à décisi
       connexion de chaque carte et secours restent **NOT_RUN** dans la
       [fiche dédiée](recettes/ssh-identites-secours.md). PIV non inféré de FIDO2.
 - [ ] PAM U2F : enregistrer deux clés avant de rendre la vérification obligatoire.
+      **31/12 : quatre tests hermétiques du contrat PAM PASS**, aucune
+      mutation de configuration ; [réception des deux clés](recettes/pam-deux-cles.md)
+      **NOT_RUN**, mainteneur ansible-workstation et propriétaire.
 - [ ] age-plugin-yubikey : identifier les slots PIV libres, tester des destinataires multiples.
 - [ ] GNOME Keyring : étudier l'auto-unlock sans dépendance circulaire au login FIDO2.
 

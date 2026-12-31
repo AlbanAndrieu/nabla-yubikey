@@ -242,3 +242,12 @@ Performance NOT_RUN : aucune lenteur reproduite ; coder reprend sur mesure utile
 | item | classe | blocage | fiche de recette ou question |
 | --- | --- | --- | --- |
 | SSH FIDO2/PIV | RUNTIME | NOT_RUN : cartes, identités et cibles privées hors devbox | Propriétaire et mainteneur de chaque cible ; [fiche](../recettes/ssh-identites-secours.md) (`docs/recettes/ssh-identites-secours.md`) |
+
+## Réception préparée le 31/12 — PAM U2F
+
+Quatre tests hermétiques du contrat PAM revérifiés, aucune mutation autorisée.
+Fiche matérielle distincte du contrat inter-dépôts ; pas de nouvel outil.
+
+| item | classe | blocage | fiche de recette ou question |
+| --- | --- | --- | --- |
+| PAM U2F | RUNTIME | NOT_RUN : hôte, cartes et configuration privée absents | Mainteneur ansible-workstation et propriétaire ; [fiche](../recettes/pam-deux-cles.md) (`docs/recettes/pam-deux-cles.md`) |
